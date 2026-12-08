@@ -1,0 +1,4352 @@
+[
+ {
+  "id": "nva5b42555",
+  "topic": "safe-driving",
+  "question": "Doubling your speed multiplies your stopping distance by:",
+  "options": [
+   "Stopping distance remains constant",
+   "Twice as much",
+   "Three times as much",
+   "Four times as much"
+  ],
+  "answer": 3,
+  "explanation": "The handbook says that doubling your speed makes your braking distance four times as long.",
+  "source": "nv-dmv-quiz",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=41",
+  "sourceLabel": "Nevada Driver Handbook p. 41, Stopping",
+  "sourceQuote": "It becomes four times as long.",
+  "originUrl": "https://dmv.nv.gov/dlquiz.htm",
+  "originLabel": "Nevada DMV practice Class C quiz"
+ },
+ {
+  "id": "nv3767493c",
+  "topic": "signs",
+  "question": "A flashing red light at a traffic signal means:",
+  "options": [
+   "You may proceed with caution",
+   "You must come to a complete stop",
+   "The light is about to change"
+  ],
+  "answer": 1,
+  "explanation": "A flashing red light means a full stop, the same as a stop sign.",
+  "source": "nv-dmv-quiz",
+  "image": "signs/signal-flashing-red.svg",
+  "imageAlt": "Traffic signal showing a flashing red light",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=30",
+  "sourceLabel": "Nevada Driver Handbook p. 30, Signals",
+  "sourceQuote": "A flashing red light means that drivers must come to a full stop.",
+  "originUrl": "https://dmv.nv.gov/dlquiz.htm",
+  "originLabel": "Nevada DMV practice Class C quiz"
+ },
+ {
+  "id": "nvb3c77cfa",
+  "topic": "safe-driving",
+  "question": "Infant car seats should always be installed facing the _________ of the vehicle.",
+  "options": [
+   "Front",
+   "Rear",
+   "Closest door",
+   "Responsible adult"
+  ],
+  "answer": 1,
+  "explanation": "Infants ride facing the rear, which supports the head, neck and spine.",
+  "source": "nv-dmv-quiz",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=26",
+  "sourceLabel": "Nevada Driver Handbook p. 26, Traveling with Babies and Children",
+  "sourceQuote": "Always buckle up infants facing the rear of the car.",
+  "originUrl": "https://dmv.nv.gov/dlquiz.htm",
+  "originLabel": "Nevada DMV practice Class C quiz"
+ },
+ {
+  "id": "nv6b0d62b3",
+  "topic": "parking",
+  "question": "When parking next to a sidewalk with your vehicle facing uphill, you should park with your front wheels:",
+  "options": [
+   "Turned to the left, towards traffic",
+   "Turned to the right, towards the curb",
+   "Straight ahead",
+   "It doesn't matter if the parking brake is on"
+  ],
+  "answer": 0,
+  "explanation": "Facing uphill with a curb, turn the front wheels away from the curb so the car rolls back into it.",
+  "source": "nv-dmv-quiz",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=49",
+  "sourceLabel": "Nevada Driver Handbook p. 49, Parking on a Hill",
+  "sourceQuote": "When headed uphill and there is a curb, turn your front tires away from the curb.",
+  "originUrl": "https://dmv.nv.gov/dlquiz.htm",
+  "originLabel": "Nevada DMV practice Class C quiz"
+ },
+ {
+  "id": "nv2e1eb494",
+  "topic": "emergencies",
+  "question": "When you see any vehicle parked at the side of the road with flashing lights illuminated, you should:",
+  "options": [
+   "Stop and investigate",
+   "Slow down to see what's happening",
+   "Speed up before traffic congests around the incident",
+   "Slow down and move one lane away from them if safe to do so"
+  ],
+  "answer": 3,
+  "explanation": "Slow down and, if possible, drive in a lane that is not next to the stopped vehicle.",
+  "source": "nv-dmv-quiz",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=61",
+  "sourceLabel": "Nevada Driver Handbook p. 61, Approaching a Stopped Emergency Vehicle",
+  "sourceQuote": "If possible, drive in a lane that is not adjacent to the lane in which the emergency vehicle is stopped",
+  "originUrl": "https://dmv.nv.gov/dlquiz.htm",
+  "originLabel": "Nevada DMV practice Class C quiz"
+ },
+ {
+  "id": "nv0c20131f",
+  "topic": "right-of-way",
+  "question": "When approaching a roundabout, you should:",
+  "options": [
+   "Always come to a complete stop before entering the roundabout",
+   "Ensure your left turn signal is illuminated until you exit the roundabout",
+   "Yield to traffic that is already in the roundabout",
+   "Exercise your right-of-way and force traffic to yield to you"
+  ],
+  "answer": 2,
+  "explanation": "Entering traffic yields to traffic already circulating.",
+  "source": "nv-dmv-quiz",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=44",
+  "sourceLabel": "Nevada Driver Handbook p. 44, Roundabouts",
+  "sourceQuote": "Entering traffic must yield the right-of-way to the traffic circulating within the roundabout.",
+  "originUrl": "https://dmv.nv.gov/dlquiz.htm",
+  "originLabel": "Nevada DMV practice Class C quiz"
+ },
+ {
+  "id": "nv31636742",
+  "topic": "right-of-way",
+  "question": "When multiple vehicles approach an intersection with no traffic signs or signals and arrive at the same time, the vehicle on your _________ should go first.",
+  "options": [
+   "Right",
+   "Left",
+   "All vehicles should wait until it is safe to proceed",
+   "Any vehicle approaching from uphill"
+  ],
+  "answer": 0,
+  "explanation": "With no signs or signals, the vehicle on your right usually goes first.",
+  "source": "nv-dmv-quiz",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=34",
+  "sourceLabel": "Nevada Driver Handbook p. 34, Right-of-Way",
+  "sourceQuote": "At an intersection where there are no traffic signs or signals, the vehicle on your right should usually go first.",
+  "originUrl": "https://dmv.nv.gov/dlquiz.htm",
+  "originLabel": "Nevada DMV practice Class C quiz"
+ },
+ {
+  "id": "nv333a4a1a",
+  "topic": "freeway",
+  "question": "How many persons must be in a vehicle to be considered “high-occupancy” for the purposes of driving in a diamond lane?",
+  "options": [
+   "2+",
+   "3+",
+   "4+",
+   "“High-occupancy” refers to cargo, not persons."
+  ],
+  "answer": 0,
+  "explanation": "HOV lanes need two or more people per vehicle.",
+  "source": "nv-dmv-quiz",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=39",
+  "sourceLabel": "Nevada Driver Handbook p. 39, Rules of HOV Lanes",
+  "sourceQuote": "2+ Persons per vehicle",
+  "originUrl": "https://dmv.nv.gov/dlquiz.htm",
+  "originLabel": "Nevada DMV practice Class C quiz"
+ },
+ {
+  "id": "nvdb1548f8",
+  "topic": "lanes",
+  "question": "A broken yellow line indicates:",
+  "options": [
+   "You may never cross over the line or pass",
+   "You may pass using the opposite lane if it is safe to do so",
+   "The start of an exit-only lane",
+   "Separate lanes of traffic moving the same direction"
+  ],
+  "answer": 1,
+  "explanation": "A broken yellow line allows passing in the opposing lane when safe.",
+  "source": "nv-dmv-quiz",
+  "image": "signs/lane-broken-yellow.svg",
+  "imageAlt": "Road with a broken yellow centerline",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=32",
+  "sourceLabel": "Nevada Driver Handbook p. 32, Highway Markings",
+  "sourceQuote": "Broken or dashed yellow lines mean you may",
+  "originUrl": "https://dmv.nv.gov/dlquiz.htm",
+  "originLabel": "Nevada DMV practice Class C quiz"
+ },
+ {
+  "id": "nv650ffa18",
+  "topic": "licenses",
+  "question": "If you receive 12 or more demerit points in any 12-month period as a result of convictions for driving-related offenses or for civil infractions, the DMV will:",
+  "options": [
+   "Suspend your license",
+   "Fine you no less than $500",
+   "Both of the above answers",
+   "Compel you to attend traffic school"
+  ],
+  "answer": 0,
+  "explanation": "12 or more points in any 12-month period suspends your license.",
+  "source": "nv-dmv-quiz",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=77",
+  "sourceLabel": "Nevada Driver Handbook p. 77, Demerit Point System",
+  "sourceQuote": "If you receive 12 or more points in any 12-month period, your license will be suspended.",
+  "originUrl": "https://dmv.nv.gov/dlquiz.htm",
+  "originLabel": "Nevada DMV practice Class C quiz",
+  "fixedOrder": true
+ },
+ {
+  "id": "nv227e496d",
+  "topic": "alcohol",
+  "question": "If you are under the age of 21 and your blood alcohol level is greater than ______% but less than .08%, law enforcement or the DMV may suspend your driving privileges immediately.",
+  "options": [
+   ".00%",
+   ".02%",
+   ".04%",
+   ".06%"
+  ],
+  "answer": 1,
+  "explanation": "Under 21, an alcohol concentration from .02% to under .08% costs you your driving privilege.",
+  "source": "nv-dmv-quiz",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=79",
+  "sourceLabel": "Nevada Driver Handbook p. 79, Illegal Per Se",
+  "sourceQuote": "If you are under the age of 21 and a chemical test shows an alcohol concentration of .02%, but less than .08%",
+  "originUrl": "https://dmv.nv.gov/dlquiz.htm",
+  "originLabel": "Nevada DMV practice Class C quiz"
+ },
+ {
+  "id": "nv5ae273be",
+  "topic": "right-of-way",
+  "question": "When being approached from behind by a funeral procession, you should:",
+  "options": [
+   "Yield, letting vehicles with headlights on pass you as a group",
+   "Maintain your speed",
+   "Turn on your hazard lights",
+   "Let the hearse pass and fall into traffic behind it"
+  ],
+  "answer": 0,
+  "explanation": "Yield and let the procession's vehicles with headlights on pass as a group.",
+  "source": "nv-dmv-quiz",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=34",
+  "sourceLabel": "Nevada Driver Handbook p. 34, Right-of-Way",
+  "sourceQuote": "Yield to funeral processions and let the vehicles with headlights on pass as a group.",
+  "originUrl": "https://dmv.nv.gov/dlquiz.htm",
+  "originLabel": "Nevada DMV practice Class C quiz"
+ },
+ {
+  "id": "nv41dbe5a6",
+  "topic": "rail-bus",
+  "question": "It is acceptable to proceed through a crosswalk in a school zone as soon as a school crossing guard is out of your path of travel.",
+  "options": [
+   "True",
+   "False"
+  ],
+  "answer": 1,
+  "explanation": "Wait until the guard is completely out of the crosswalk, not just out of your path.",
+  "source": "nv-dmv-quiz",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=33",
+  "sourceLabel": "Nevada Driver Handbook p. 33, School Areas",
+  "sourceQuote": "motorists must wait until the guard is completely out of the crosswalk before proceeding.",
+  "originUrl": "https://dmv.nv.gov/dlquiz.htm",
+  "originLabel": "Nevada DMV practice Class C quiz",
+  "fixedOrder": true
+ },
+ {
+  "id": "nvff11cc3f",
+  "topic": "lanes",
+  "question": "Which hand signal indicates your intention to turn right?",
+  "options": [
+   "Extend left arm horizontally out of open window",
+   "Extend left arm with elbow bent upward at about a 90-degree angle",
+   "Extend left arm downward, with palm of hand to the rear"
+  ],
+  "answer": 1,
+  "explanation": "Left arm bent upward signals a right turn.",
+  "source": "nv-dmv-quiz",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=45",
+  "sourceLabel": "Nevada Driver Handbook p. 45, Signaling",
+  "sourceQuote": "Right turn — Extend left arm with elbow bent upward at about a 90-degree angle",
+  "originUrl": "https://dmv.nv.gov/dlquiz.htm",
+  "originLabel": "Nevada DMV practice Class C quiz"
+ },
+ {
+  "id": "nvf8fce981",
+  "topic": "freeway",
+  "question": "When arriving at the end of a freeway onramp, your speed should be:",
+  "options": [
+   "Close to the speed of traffic on the freeway",
+   "Reduced until you can be sure you're merging into a gap in traffic",
+   "No more than 45 miles per hour",
+   "Faster than traffic so you can find a gap"
+  ],
+  "answer": 0,
+  "explanation": "Accelerate to or near the speed of freeway traffic before merging.",
+  "source": "nv-dmv-quiz",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=36",
+  "sourceLabel": "Nevada Driver Handbook p. 36, Entering a Freeway",
+  "sourceQuote": "accelerate to - or near - the speed of freeway traffic.",
+  "originUrl": "https://dmv.nv.gov/dlquiz.htm",
+  "originLabel": "Nevada DMV practice Class C quiz"
+ },
+ {
+  "id": "nvbf12fcf7",
+  "topic": "lanes",
+  "question": "You may enter a center left turn lane only if:",
+  "options": [
+   "Traffic ahead is moving 15 mph less than the posted speed limit",
+   "Traffic is stopped ahead, to ease congestion",
+   "You need to make a U-turn",
+   "You are 200 feet or less before making a left turn, or just completing a left turn from a side street into the center turn lane"
+  ],
+  "answer": 3,
+  "explanation": "You may travel up to 200 feet before turning left, or up to 50 feet after turning left onto the road.",
+  "source": "nv-dmv-quiz",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=32",
+  "sourceLabel": "Nevada Driver Handbook p. 32, Center turn lanes",
+  "sourceQuote": "Drivers may not travel more than 200 feet in a center turn lane before making a left-hand turn",
+  "originUrl": "https://dmv.nv.gov/dlquiz.htm",
+  "originLabel": "Nevada DMV practice Class C quiz"
+ },
+ {
+  "id": "nvbb8fc27e",
+  "topic": "right-of-way",
+  "question": "Pedestrians using a crosswalk are:",
+  "options": [
+   "Always to be given the right-of-way over vehicles",
+   "Obligated to move out of the path of approaching vehicles",
+   "Not allowed to walk bikes across the street",
+   "All of the above"
+  ],
+  "answer": 0,
+  "explanation": "Pedestrians in crosswalks have the right-of-way over vehicles.",
+  "source": "nv-dmv-quiz",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=34",
+  "sourceLabel": "Nevada Driver Handbook p. 34, Pedestrian Right-of-Way",
+  "sourceQuote": "Pedestrians in crosswalks and at intersections have the right-of-way over vehicles.",
+  "originUrl": "https://dmv.nv.gov/dlquiz.htm",
+  "originLabel": "Nevada DMV practice Class C quiz",
+  "fixedOrder": true
+ },
+ {
+  "id": "nvb9bd30f7",
+  "topic": "lanes",
+  "question": "You may NEVER make a U-turn:",
+  "options": [
+   "In front of a fire station",
+   "On a one-way street",
+   "At or on a railroad crossing",
+   "All of the above"
+  ],
+  "answer": 3,
+  "explanation": "All three are listed as places where a U-turn is never allowed.",
+  "source": "nv-dmv-quiz",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=46",
+  "sourceLabel": "Nevada Driver Handbook p. 46, Illegal U-Turns",
+  "sourceQuote": "In front of a fire station. Never use a fire station driveway to turn your vehicle around.",
+  "originUrl": "https://dmv.nv.gov/dlquiz.htm",
+  "originLabel": "Nevada DMV practice Class C quiz",
+  "fixedOrder": true
+ },
+ {
+  "id": "nv15267908",
+  "topic": "parking",
+  "question": "A white curb indicates:",
+  "options": [
+   "Passenger pick-up or drop-off",
+   "Loading zone",
+   "No stopping",
+   "Handicapped parking area"
+  ],
+  "answer": 0,
+  "explanation": "White curbs allow a very short stop for passengers or a mailbox.",
+  "source": "nv-dmv-quiz",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=48",
+  "sourceLabel": "Nevada Driver Handbook p. 48, Colored Curb Markings",
+  "sourceQuote": "White usually indicates you are allowed a very short stop only to take on or let off passengers",
+  "originUrl": "https://dmv.nv.gov/dlquiz.htm",
+  "originLabel": "Nevada DMV practice Class C quiz"
+ },
+ {
+  "id": "nv9b7f7f43",
+  "topic": "safe-driving",
+  "question": "The recommended tire pressure for your vehicle can be found:",
+  "options": [
+   "In the door jamb of your vehicle",
+   "In the owner's manual",
+   "Both of the above",
+   "On the sidewall of your tire"
+  ],
+  "answer": 2,
+  "explanation": "The recommended pressure is in the owner's manual and on the driver's door jamb, not the tire sidewall.",
+  "source": "nv-dmv-quiz",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=27",
+  "sourceLabel": "Nevada Driver Handbook p. 27, Tire Safety",
+  "sourceQuote": "located in the vehicle owner’s manual or the driver’s side door jamb of the vehicle.",
+  "originUrl": "https://dmv.nv.gov/dlquiz.htm",
+  "originLabel": "Nevada DMV practice Class C quiz",
+  "fixedOrder": true
+ },
+ {
+  "id": "nv78650cd2",
+  "topic": "safe-driving",
+  "question": "The only time it is considered acceptable to use a handheld device while operating a motor vehicle is:",
+  "options": [
+   "To let someone know you'll be late",
+   "To report an emergency when stopping your vehicle would be unsafe",
+   "When texting/instant messaging",
+   "To get directions to where you're going"
+  ],
+  "answer": 1,
+  "explanation": "Handheld use is allowed to report an emergency when stopping would be unsafe or impractical.",
+  "source": "nv-dmv-quiz",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=43",
+  "sourceLabel": "Nevada Driver Handbook p. 43, Cell Phones and Texting",
+  "sourceQuote": "You may use the device to report an emergency if stopping the vehicle would be inadvisable, impractical or dangerous.",
+  "originUrl": "https://dmv.nv.gov/dlquiz.htm",
+  "originLabel": "Nevada DMV practice Class C quiz"
+ },
+ {
+  "id": "nve9b12080",
+  "topic": "safe-driving",
+  "question": "Leaving children or pets in a vehicle during periods of extreme heat or cold is:",
+  "options": [
+   "Acceptable if the windows are down",
+   "Acceptable if it is only for less than 20 minutes",
+   "A misdemeanor"
+  ],
+  "answer": 2,
+  "explanation": "Violating the unattended child or pet laws is a misdemeanor.",
+  "source": "nv-dmv-quiz",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=25",
+  "sourceLabel": "Nevada Driver Handbook p. 25, Unattended Children and Pets",
+  "sourceQuote": "Violations of these laws are misdemeanor offenses.",
+  "originUrl": "https://dmv.nv.gov/dlquiz.htm",
+  "originLabel": "Nevada DMV practice Class C quiz"
+ },
+ {
+  "id": "nva5b5b316",
+  "topic": "licenses",
+  "question": "Failing to maintain insurance may result in the suspension of your driver license:",
+  "options": [
+   "True",
+   "False"
+  ],
+  "answer": 0,
+  "explanation": "Failure to maintain insurance is a listed ground for suspension.",
+  "source": "nv-dmv-quiz",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=82",
+  "sourceLabel": "Nevada Driver Handbook p. 82, Failure to Maintain Insurance",
+  "sourceQuote": "If a driver is cited by law enforcement and convicted of failure to maintain insurance.",
+  "originUrl": "https://dmv.nv.gov/dlquiz.htm",
+  "originLabel": "Nevada DMV practice Class C quiz",
+  "fixedOrder": true
+ },
+ {
+  "id": "nvc54cd95b",
+  "topic": "safe-driving",
+  "question": "When following another vehicle, you should make sure to stay at least ________ behind the vehicle in front of you.",
+  "options": [
+   "300 feet",
+   "Two seconds",
+   "Three car lengths"
+  ],
+  "answer": 1,
+  "explanation": "Two seconds is the minimum following distance; allow more at speed or in poor conditions.",
+  "source": "nv-dmv-quiz",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=42",
+  "sourceLabel": "Nevada Driver Handbook p. 42, Defensive Driving Tips",
+  "sourceQuote": "Stay behind at least two seconds.",
+  "originUrl": "https://dmv.nv.gov/dlquiz.htm",
+  "originLabel": "Nevada DMV practice Class C quiz"
+ },
+ {
+  "id": "nvb5c5cb3a",
+  "topic": "right-of-way",
+  "question": "A pedestrian who is blind or visually impaired has the right-of-way _________.",
+  "options": [
+   "At all times",
+   "Only in marked crosswalks",
+   "Only when accompanied by a guide dog or if using a white cane",
+   "Only at signalized intersections"
+  ],
+  "answer": 0,
+  "explanation": "A blind or visually impaired pedestrian using a white cane or guide animal has the right-of-way at all times.",
+  "source": "nv-dmv-quiz",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=67",
+  "sourceLabel": "Nevada Driver Handbook p. 67, Pedestrians Who are Blind or Visually Impaired",
+  "sourceQuote": "is granted the right of way at all times on any highway, street, or road in Nevada.",
+  "originUrl": "https://dmv.nv.gov/dlquiz.htm",
+  "originLabel": "Nevada DMV practice Class C quiz"
+ },
+ {
+  "id": "nve3f18227",
+  "topic": "licenses",
+  "question": "You move to Nevada from another state. How soon after becoming a resident must you apply for a Nevada license?",
+  "options": [
+   "Within 30 days",
+   "Within 10 days",
+   "Within 90 days",
+   "Within one year"
+  ],
+  "answer": 0,
+  "explanation": "New residents must apply within 30 days of becoming a resident.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=6",
+  "sourceLabel": "Nevada Driver Handbook p. 6, Getting Your Nevada Driver's License",
+  "sourceQuote": "Drivers moving into Nevada from another state must apply for a license within 30 days after becoming a resident."
+ },
+ {
+  "id": "nvd1834985",
+  "topic": "licenses",
+  "question": "How old must you be to get a regular Nevada driver license?",
+  "options": [
+   "At least 16",
+   "At least 15",
+   "At least 17",
+   "At least 18"
+  ],
+  "answer": 0,
+  "explanation": "A Nevada license requires being at least 16.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=6",
+  "sourceLabel": "Nevada Driver Handbook p. 6, Getting Your Nevada Driver's License",
+  "sourceQuote": "You must also be at least 16 years old"
+ },
+ {
+  "id": "nv4ae39863",
+  "topic": "licenses",
+  "question": "How long is a Nevada driver license valid for a first-time license holder under 65 (without limited-term documents)?",
+  "options": [
+   "Eight years",
+   "Two years",
+   "Four years",
+   "Ten years"
+  ],
+  "answer": 0,
+  "explanation": "It is valid for eight years and expires on your birthday. Drivers 65 and older get four years.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=6",
+  "sourceLabel": "Nevada Driver Handbook p. 6, Getting Your Nevada Driver's License",
+  "sourceQuote": "A first-time Nevada driver license issued to persons under age 65 will be valid for eight years"
+ },
+ {
+  "id": "nvefc51203",
+  "topic": "licenses",
+  "question": "What is the youngest age for a Class C instruction permit in Nevada?",
+  "options": [
+   "15½",
+   "14",
+   "15",
+   "16"
+  ],
+  "answer": 0,
+  "explanation": "You must be at least 15½ and pass vision and knowledge tests.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=15",
+  "sourceLabel": "Nevada Driver Handbook p. 15, Instruction Permits",
+  "sourceQuote": "Be at least 15½ years old"
+ },
+ {
+  "id": "nveee105f4",
+  "topic": "licenses",
+  "question": "How long is a Nevada instruction permit valid?",
+  "options": [
+   "One year",
+   "30 days",
+   "Six months",
+   "Two years"
+  ],
+  "answer": 0,
+  "explanation": "The permit is valid for one year and must be carried while you drive.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=15",
+  "sourceLabel": "Nevada Driver Handbook p. 15, Instruction Permits",
+  "sourceQuote": "A Nevada instruction permit is valid for one year."
+ },
+ {
+  "id": "nvf40c2eef",
+  "topic": "licenses",
+  "question": "With a Class C instruction permit, who must be in the vehicle with you?",
+  "options": [
+   "A licensed driver 21 or older with at least one year of experience, seated beside you",
+   "Any licensed driver 18 or older, in any seat",
+   "A licensed driver 25 or older with three years of experience",
+   "Any adult 21 or older, licensed or not"
+  ],
+  "answer": 0,
+  "explanation": "The supervising driver must be 21 or older, licensed for at least one year, and seated beside you.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=15",
+  "sourceLabel": "Nevada Driver Handbook p. 15, Class C Instruction Permit",
+  "sourceQuote": "Is 21 years of age or older; • Has at least one year of licensed driving experience; and • Is seated beside you."
+ },
+ {
+  "id": "nv65dfeaa8",
+  "topic": "licenses",
+  "question": "If you are under 18, how long must you hold an instruction permit before applying for a driver license?",
+  "options": [
+   "At least 6 months",
+   "At least 30 days",
+   "At least 3 months",
+   "At least 12 months"
+  ],
+  "answer": 0,
+  "explanation": "Drivers under 18 hold the permit for at least six months first.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=15",
+  "sourceLabel": "Nevada Driver Handbook p. 15, Instruction Permit Requirements",
+  "sourceQuote": "you must hold an instruction permit for at least 6 months prior to applying for a driver license."
+ },
+ {
+  "id": "nvab5e90d8",
+  "topic": "licenses",
+  "question": "How much supervised behind-the-wheel experience must most Nevada teens complete before getting a license?",
+  "options": [
+   "50 hours, including 10 at night",
+   "20 hours, including 5 at night",
+   "30 hours, with no night driving required",
+   "100 hours, including 50 at night"
+  ],
+  "answer": 0,
+  "explanation": "Teens within 30 miles of an approved driver's education school need 50 hours, 10 of them at night.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=14",
+  "sourceLabel": "Nevada Driver Handbook p. 14, Behind the Wheel Experience",
+  "sourceQuote": "required to complete 50 hours of supervised experience behind the wheel, 10 of which must be completed at night."
+ },
+ {
+  "id": "nvb9f2428b",
+  "topic": "licenses",
+  "question": "For the first 6 months after being licensed at 16 or 17, which passengers under 18 may you carry?",
+  "options": [
+   "Only immediate family members",
+   "Up to two friends",
+   "Anyone wearing a seat belt",
+   "Anyone, if a parent gave written permission"
+  ],
+  "answer": 0,
+  "explanation": "For six months, no passengers under 18 except immediate family.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=15",
+  "sourceLabel": "Nevada Driver Handbook p. 15, Passenger Restrictions and Curfews",
+  "sourceQuote": "will not be allowed to carry passengers under the age of 18 (except for immediate family members) for the first 6 months"
+ },
+ {
+  "id": "nv48002dec",
+  "topic": "licenses",
+  "question": "Unless driving to or from a scheduled event, drivers under 18 may not drive between:",
+  "options": [
+   "10 p.m. and 5 a.m.",
+   "Midnight and 4 a.m.",
+   "9 p.m. and 6 a.m.",
+   "11 p.m. and 5 a.m."
+  ],
+  "answer": 0,
+  "explanation": "The curfew is 10 p.m. to 5 a.m. and lasts until you turn 18.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=15",
+  "sourceLabel": "Nevada Driver Handbook p. 15, Passenger Restrictions and Curfews",
+  "sourceQuote": "a minor shall not operate a motor vehicle between the hours of 10 p.m. and 5 a.m. unless he/she is driving to or from a scheduled event."
+ },
+ {
+  "id": "nv380182fd",
+  "topic": "licenses",
+  "question": "How soon must you notify the DMV after changing your address or name?",
+  "options": [
+   "Within 30 days",
+   "Within 5 days",
+   "Within 90 days",
+   "At your next renewal"
+  ],
+  "answer": 0,
+  "explanation": "Nevada law gives you 30 days.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=19",
+  "sourceLabel": "Nevada Driver Handbook p. 19, Change of Address or Name",
+  "sourceQuote": "you are required to notify the DMV of any address or name change within 30 days."
+ },
+ {
+  "id": "nv6b80f07c",
+  "topic": "licenses",
+  "question": "With a Class C license, how heavy a vehicle may you tow (without a J endorsement)?",
+  "options": [
+   "10,000 pounds or less",
+   "3,500 pounds or less",
+   "15,000 pounds or less",
+   "26,000 pounds or less"
+  ],
+  "answer": 0,
+  "explanation": "Class C covers cars, vans and pickups towing 10,000 pounds or less; combinations may not exceed 70 feet.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=16",
+  "sourceLabel": "Nevada Driver Handbook p. 16, Driver License Classifications",
+  "sourceQuote": "Class C – Cars, vans, pickups; may tow a vehicle 10,000 pounds or less"
+ },
+ {
+  "id": "nv5ae94443",
+  "topic": "licenses",
+  "question": "A non-commercial Class C driver towing a combination of vehicles may not exceed a total length of:",
+  "options": [
+   "70 feet",
+   "40 feet",
+   "55 feet",
+   "90 feet"
+  ],
+  "answer": 0,
+  "explanation": "The limit is 70 feet total and 10,000 pounds GVWR or less.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=68",
+  "sourceLabel": "Nevada Driver Handbook p. 68, Towing",
+  "sourceQuote": "a total length of no more than 70 feet."
+ },
+ {
+  "id": "nve374cc60",
+  "topic": "licenses",
+  "question": "What is Nevada's minimum liability coverage for bodily injury or death of ONE person in a crash?",
+  "options": [
+   "$25,000",
+   "$15,000",
+   "$30,000",
+   "$50,000"
+  ],
+  "answer": 0,
+  "explanation": "Nevada's minimums are $25,000 for one person, $50,000 for two or more, and $20,000 for property damage.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=75",
+  "sourceLabel": "Nevada Driver Handbook p. 75, Insurance and Financial Responsibility",
+  "sourceQuote": "The minimum coverage is $25,000 for bodily injury or death of one person in any one crash"
+ },
+ {
+  "id": "nv3539589e",
+  "topic": "licenses",
+  "question": "What is Nevada's minimum liability coverage for bodily injury or death of TWO OR MORE persons in a crash?",
+  "options": [
+   "$50,000",
+   "$25,000",
+   "$60,000",
+   "$100,000"
+  ],
+  "answer": 0,
+  "explanation": "Nevada's minimums are $25,000 / $50,000 / $20,000.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=75",
+  "sourceLabel": "Nevada Driver Handbook p. 75, Insurance and Financial Responsibility",
+  "sourceQuote": "$50,000 for bodily injury or death of two or more persons in any one crash"
+ },
+ {
+  "id": "nv547bddde",
+  "topic": "licenses",
+  "question": "What is Nevada's minimum liability coverage for damage to other people's property?",
+  "options": [
+   "$20,000",
+   "$5,000",
+   "$10,000",
+   "$15,000"
+  ],
+  "answer": 0,
+  "explanation": "Property damage coverage must be at least $20,000.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=75",
+  "sourceLabel": "Nevada Driver Handbook p. 75, Insurance and Financial Responsibility",
+  "sourceQuote": "$20,000 for injury to or destruction of property of others in any one crash."
+ },
+ {
+  "id": "nv8634b3a8",
+  "topic": "licenses",
+  "question": "Which is an acceptable way to show proof of insurance in Nevada?",
+  "options": [
+   "An insurance card carried in the vehicle, or shown electronically on a mobile device",
+   "Only the original paper insurance policy",
+   "Your most recent premium payment check",
+   "A verbal statement of your insurer's name"
+  ],
+  "answer": 0,
+  "explanation": "The Evidence of Insurance Card may be carried in the vehicle or displayed electronically.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=75",
+  "sourceLabel": "Nevada Driver Handbook p. 75, Insurance and Financial Responsibility",
+  "sourceQuote": "must be carried in the vehicle or be available in an electronic format that can be displayed on a mobile electronic device."
+ },
+ {
+  "id": "nv74e834e8",
+  "topic": "licenses",
+  "question": "You cancel your Nevada vehicle insurance and do not replace it. What must you do?",
+  "options": [
+   "Cancel the registration and surrender the plates the same day",
+   "Nothing until the registration comes up for renewal",
+   "Notify the DMV within 60 days",
+   "Stop driving, but keep the plates and registration"
+  ],
+  "answer": 0,
+  "explanation": "Registered vehicles must be continuously insured, so cancel the registration and surrender the plates the same day.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=83",
+  "sourceLabel": "Nevada Driver Handbook p. 83, Liability Insurance Information",
+  "sourceQuote": "they must cancel their Nevada vehicle registration and surrender their license plates on the same day."
+ },
+ {
+  "id": "nvf8a60284",
+  "topic": "licenses",
+  "question": "New residents must register their vehicles in Nevada:",
+  "options": [
+   "Within 30 days of residency or when they get a license, whichever is earlier",
+   "Within 90 days of residency",
+   "When the out-of-state registration expires",
+   "Within one year of moving"
+  ],
+  "answer": 0,
+  "explanation": "The deadline is 30 days or the day you get your license, whichever comes first.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=83",
+  "sourceLabel": "Nevada Driver Handbook p. 83, New Resident Vehicle Registration",
+  "sourceQuote": "within 30 days of establishing residency in Nevada or at the time they obtain a driver license, whichever occurs earlier."
+ },
+ {
+  "id": "nvf8d249a7",
+  "topic": "licenses",
+  "question": "Over what period are Nevada demerit points counted toward suspension?",
+  "options": [
+   "12 months",
+   "6 months",
+   "24 months",
+   "7 years"
+  ],
+  "answer": 0,
+  "explanation": "12 or more points in any 12-month period suspends your license.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=77",
+  "sourceLabel": "Nevada Driver Handbook p. 77, Demerit Point System",
+  "sourceQuote": "Demerit points are counted during a 12-month period."
+ },
+ {
+  "id": "nv6244d608",
+  "topic": "licenses",
+  "question": "How many demerit points can an approved traffic safety course remove?",
+  "options": [
+   "Up to 3",
+   "Up to 6",
+   "All of them",
+   "1"
+  ],
+  "answer": 0,
+  "explanation": "With 3 to 11 points you may remove three, once in a 12-month period. The conviction stays on record.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=77",
+  "sourceLabel": "Nevada Driver Handbook p. 77, Demerit Point System",
+  "sourceQuote": "Attending traffic safety school removes a maximum of three demerit points."
+ },
+ {
+  "id": "nv83ad0989",
+  "topic": "licenses",
+  "question": "How often may you attend traffic school to remove demerit points?",
+  "options": [
+   "Once in a 12-month period",
+   "Once a month",
+   "As often as you like",
+   "Once in a lifetime"
+  ],
+  "answer": 0,
+  "explanation": "Point removal through traffic school is limited to once every 12 months.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=77",
+  "sourceLabel": "Nevada Driver Handbook p. 77, Demerit Point System",
+  "sourceQuote": "You may attend traffic school only once in a 12-month period to remove points from your record."
+ },
+ {
+  "id": "nv70f7858a",
+  "topic": "licenses",
+  "question": "How many demerit points is reckless driving worth?",
+  "options": [
+   "8",
+   "4",
+   "6",
+   "12"
+  ],
+  "answer": 0,
+  "explanation": "Reckless driving carries 8 points; careless driving 6.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=78",
+  "sourceLabel": "Nevada Driver Handbook p. 78, Demerit Points",
+  "sourceQuote": "Reckless driving ............................................................................................ 8"
+ },
+ {
+  "id": "nv31906be2",
+  "topic": "licenses",
+  "question": "How many demerit points is following too closely worth?",
+  "options": [
+   "4",
+   "1",
+   "2",
+   "8"
+  ],
+  "answer": 0,
+  "explanation": "Following too closely is a 4-point violation.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=78",
+  "sourceLabel": "Nevada Driver Handbook p. 78, Demerit Points",
+  "sourceQuote": "Following too closely...................................................................................... 4"
+ },
+ {
+  "id": "nvd2821469",
+  "topic": "licenses",
+  "question": "How long do DUI convictions stay on your Nevada driving record?",
+  "options": [
+   "7 years",
+   "3 years",
+   "5 years",
+   "1 year"
+  ],
+  "answer": 0,
+  "explanation": "Most violations are reportable to insurers for three years; DUI convictions stay seven.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=77",
+  "sourceLabel": "Nevada Driver Handbook p. 77, Your Driving Record",
+  "sourceQuote": "Convictions related to DUI (Driving Under the Influence) stay on your record for seven years."
+ },
+ {
+  "id": "nvea17a21b",
+  "topic": "licenses",
+  "question": "You get a traffic violation while driving in another state. What happens to your Nevada driving record?",
+  "options": [
+   "The violation is added to it",
+   "Nothing, only Nevada violations count",
+   "It is added only if you were arrested",
+   "It is added only for speeding"
+  ],
+  "answer": 0,
+  "explanation": "Out-of-state violations are added to your Nevada record.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=77",
+  "sourceLabel": "Nevada Driver Handbook p. 77, Your Driving Record",
+  "sourceQuote": "Even traffic violations that occur in other states are added to your Nevada driving record."
+ },
+ {
+  "id": "nv7b7c57f6",
+  "topic": "licenses",
+  "question": "Which of these is against the law in Nevada?",
+  "options": [
+   "Lending your driver license to someone else",
+   "Keeping your license in your phone case",
+   "Applying for a duplicate of a lost license",
+   "Renewing before the expiration date"
+  ],
+  "answer": 0,
+  "explanation": "It is illegal to give false information, alter a license, lend it, or use another person's license.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=78",
+  "sourceLabel": "Nevada Driver Handbook p. 78, Your Driving Record",
+  "sourceQuote": "It is also illegal to alter your license in any way, lend it to someone else or use another person’s license."
+ },
+ {
+  "id": "nv425fb164",
+  "topic": "safe-driving",
+  "question": "Who must wear a safety belt in a Nevada vehicle equipped with them?",
+  "options": [
+   "The driver and every passenger age six and older",
+   "Only the driver",
+   "Only the driver and front-seat passenger",
+   "Only passengers under 18"
+  ],
+  "answer": 0,
+  "explanation": "The driver and all passengers six and older must buckle up; younger or smaller children need a child restraint.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=25",
+  "sourceLabel": "Nevada Driver Handbook p. 25, Buckle Up",
+  "sourceQuote": "The driver and any passengers age six and older must wear safety belts if the vehicle is equipped with them."
+ },
+ {
+  "id": "nvc4502394",
+  "topic": "safe-driving",
+  "question": "A child under two years old must generally ride:",
+  "options": [
+   "In a rear-facing child restraint in the back seat",
+   "In a forward-facing child restraint in the back seat",
+   "In a booster seat in any seat",
+   "On an adult's lap in the back seat"
+  ],
+  "answer": 0,
+  "explanation": "Under age two, children ride rear-facing in the back seat.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=25",
+  "sourceLabel": "Nevada Driver Handbook p. 25, Buckle Up",
+  "sourceQuote": "Children under the age of two must be secured in a rear-facing child restraint system in the back seat of the motor vehicle."
+ },
+ {
+  "id": "nv4deb7ed2",
+  "topic": "safe-driving",
+  "question": "A five-year-old who is 40 inches tall must ride:",
+  "options": [
+   "In an approved child restraint system",
+   "With a lap belt only",
+   "In any seat wearing an adult belt",
+   "On an adult's lap"
+  ],
+  "answer": 0,
+  "explanation": "Children under six and under 57 inches tall must be in an approved child restraint.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=25",
+  "sourceLabel": "Nevada Driver Handbook p. 25, Buckle Up",
+  "sourceQuote": "Children under age six and those who measure less than 57 inches tall must be in an approved child restraint system"
+ },
+ {
+  "id": "nvcce39d1e",
+  "topic": "safe-driving",
+  "question": "When may two children share one safety belt?",
+  "options": [
+   "Never",
+   "If both are under six",
+   "On trips shorter than a mile",
+   "If they are in the back seat"
+  ],
+  "answer": 0,
+  "explanation": "A child should never be held in a lap or share a single belt.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=25",
+  "sourceLabel": "Nevada Driver Handbook p. 25, Buckle Up",
+  "sourceQuote": "A child should never be held in a lap or buckled with someone else into a single safety belt."
+ },
+ {
+  "id": "nvc23f8d1a",
+  "topic": "safe-driving",
+  "question": "Why should an infant never ride in the front seat of a car with a passenger-side airbag?",
+  "options": [
+   "The airbag can strike the safety seat with deadly force",
+   "The airbag will not deploy with a child seat",
+   "The seat belt will not latch",
+   "It blocks the driver's view of the mirror"
+  ],
+  "answer": 0,
+  "explanation": "An airbag deploys at about 200 mph and can smash through a rear-facing seat.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=26",
+  "sourceLabel": "Nevada Driver Handbook p. 26, Traveling with Babies and Children",
+  "sourceQuote": "Never put an infant in the front seat if the car has a passenger side airbag."
+ },
+ {
+  "id": "nv21997217",
+  "topic": "safe-driving",
+  "question": "A young child may be left in a vehicle with a significant risk to health only if supervised by someone within sight who is at least:",
+  "options": [
+   "12 years old",
+   "8 years old",
+   "10 years old",
+   "18 years old"
+  ],
+  "answer": 0,
+  "explanation": "A child 7 or younger needs a supervisor at least 12 years old, within sight.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=25",
+  "sourceLabel": "Nevada Driver Handbook p. 25, Unattended Children and Pets",
+  "sourceQuote": "unless the child is being supervised by and is within sight of a person at least 12 years old."
+ },
+ {
+  "id": "nvec8acd63",
+  "topic": "safe-driving",
+  "question": "During extreme heat, what may officials do about a dog left unattended in a vehicle?",
+  "options": [
+   "Use reasonable force to rescue it",
+   "Nothing without the owner's permission",
+   "Only wait for the owner to return",
+   "Only leave a warning note"
+  ],
+  "answer": 0,
+  "explanation": "Law enforcement, firefighters and other officials may use reasonable force to rescue the animal.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=25",
+  "sourceLabel": "Nevada Driver Handbook p. 25, Unattended Children and Pets",
+  "sourceQuote": "Law enforcement, firefighters and other officials may use reasonable force to rescue the animal."
+ },
+ {
+  "id": "nv6a23b734",
+  "topic": "safe-driving",
+  "question": "How often should you check your tires for wear and damage?",
+  "options": [
+   "Once a month and before a long road trip",
+   "Once a year",
+   "Only when the vehicle pulls to one side",
+   "Every two years at registration"
+  ],
+  "answer": 0,
+  "explanation": "Check monthly and before long trips.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=27",
+  "sourceLabel": "Nevada Driver Handbook p. 27, Tire Safety",
+  "sourceQuote": "Once every month, or before you go on a long road trip, check tires for wear and damage problems."
+ },
+ {
+  "id": "nv85554082",
+  "topic": "safe-driving",
+  "question": "Your stereo is so loud you cannot hear normal traffic sounds. What should you do?",
+  "options": [
+   "Turn the volume down until you can hear them",
+   "Keep the windows closed",
+   "Rely on your mirrors instead",
+   "Leave it, as long as you are not wearing headphones"
+  ],
+  "answer": 0,
+  "explanation": "You need to be able to hear traffic.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=27",
+  "sourceLabel": "Nevada Driver Handbook p. 27, Getting Ready to Drive",
+  "sourceQuote": "If not, reduce the volume so they can be heard."
+ },
+ {
+  "id": "nva6334c53",
+  "topic": "signs",
+  "question": "What are the three purposes of highway signs?",
+  "options": [
+   "Regulate, warn and inform",
+   "Stop, yield and merge",
+   "Advertise, direct and enforce",
+   "Count, measure and record"
+  ],
+  "answer": 0,
+  "explanation": "Signs regulate, warn and inform.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=28",
+  "sourceLabel": "Nevada Driver Handbook p. 28, Signs",
+  "sourceQuote": "Signs have three purposes: they regulate, warn, and inform."
+ },
+ {
+  "id": "nv7fea8f81",
+  "topic": "signs",
+  "question": "What does a green highway sign indicate?",
+  "options": [
+   "Direction or guidance",
+   "General warning",
+   "Road construction",
+   "A law or rule"
+  ],
+  "answer": 0,
+  "explanation": "Green signs give direction and guidance.",
+  "source": "nv-handbook",
+  "image": "signs/freeway-guide.svg",
+  "imageAlt": "A green freeway guide sign",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=28",
+  "sourceLabel": "Nevada Driver Handbook p. 28, Standard colors",
+  "sourceQuote": "Green — direction or guidance"
+ },
+ {
+  "id": "nvbe20f0fc",
+  "topic": "signs",
+  "question": "What color are signs that warn of road construction or repair?",
+  "options": [
+   "Orange",
+   "Blue",
+   "Brown",
+   "White"
+  ],
+  "answer": 0,
+  "explanation": "Orange means road construction or repair.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=28",
+  "sourceLabel": "Nevada Driver Handbook p. 28, Standard colors",
+  "sourceQuote": "Orange — road construction or repair"
+ },
+ {
+  "id": "nv25c7f96c",
+  "topic": "signs",
+  "question": "A blue highway sign tells you about:",
+  "options": [
+   "Driver services, such as food and lodging",
+   "Recreation and scenic areas",
+   "A school zone",
+   "A construction area"
+  ],
+  "answer": 0,
+  "explanation": "Blue signs point to driver services.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=28",
+  "sourceLabel": "Nevada Driver Handbook p. 28, Standard colors",
+  "sourceQuote": "Blue — driver services, such as food and"
+ },
+ {
+  "id": "nvc4d711a4",
+  "topic": "signs",
+  "question": "A brown highway sign indicates:",
+  "options": [
+   "Recreation and scenic area information",
+   "Driver services",
+   "A general warning",
+   "A regulation you must obey"
+  ],
+  "answer": 0,
+  "explanation": "Brown signs mark recreation and scenic areas.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=28",
+  "sourceLabel": "Nevada Driver Handbook p. 28, Standard colors",
+  "sourceQuote": "Brown — recreation and scenic area"
+ },
+ {
+  "id": "nv5817d200",
+  "topic": "signs",
+  "question": "What does a white highway sign usually tell you?",
+  "options": [
+   "A regulation, law or rule",
+   "A warning of a hazard",
+   "Directions to a park",
+   "A construction detour"
+  ],
+  "answer": 0,
+  "explanation": "White is the regulatory color.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=28",
+  "sourceLabel": "Nevada Driver Handbook p. 28, Standard colors",
+  "sourceQuote": "White — regulatory, law, or rule"
+ },
+ {
+  "id": "nv4c39db1c",
+  "topic": "signs",
+  "question": "A pennant-shaped sign means:",
+  "options": [
+   "No passing",
+   "Yield",
+   "School crossing",
+   "Railroad crossing ahead"
+  ],
+  "answer": 0,
+  "explanation": "The pennant is the no-passing sign.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=28",
+  "sourceLabel": "Nevada Driver Handbook p. 28, Standard shapes",
+  "sourceQuote": "Pennant — no passing"
+ },
+ {
+  "id": "nv1e8e0e3d",
+  "topic": "signs",
+  "question": "A five-sided (pentagon) sign marks:",
+  "options": [
+   "A school zone or school crossing",
+   "A route number",
+   "A railroad crossing",
+   "A no-passing zone"
+  ],
+  "answer": 0,
+  "explanation": "Pentagons are for school zones and crossings.",
+  "source": "nv-handbook",
+  "image": "signs/school-zone.svg",
+  "imageAlt": "A five-sided school sign",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=28",
+  "sourceLabel": "Nevada Driver Handbook p. 28, Standard shapes",
+  "sourceQuote": "Pentagon (5 sides) — school zones and school crossings"
+ },
+ {
+  "id": "nva4c8e9db",
+  "topic": "signs",
+  "question": "What does a round yellow sign tell you?",
+  "options": [
+   "A railroad crossing is ahead",
+   "A school is ahead",
+   "A roundabout is ahead",
+   "A hospital is nearby"
+  ],
+  "answer": 0,
+  "explanation": "The circle means railroad crossing ahead; the crossbuck marks the actual crossing.",
+  "source": "nv-handbook",
+  "image": "signs/railroad-crossing.svg",
+  "imageAlt": "A round yellow sign with a black X and two Rs",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=28",
+  "sourceLabel": "Nevada Driver Handbook p. 28, Standard shapes",
+  "sourceQuote": "Circle — railroad crossing ahead"
+ },
+ {
+  "id": "nv0970b2b8",
+  "topic": "signs",
+  "question": "An inverted (point-down) triangle sign means:",
+  "options": [
+   "Yield the right-of-way",
+   "Stop",
+   "No passing",
+   "Warning of a curve"
+  ],
+  "answer": 0,
+  "explanation": "The inverted triangle is the yield sign.",
+  "source": "nv-handbook",
+  "image": "signs/yield.svg",
+  "imageAlt": "A red and white triangle sign pointing down",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=28",
+  "sourceLabel": "Nevada Driver Handbook p. 28, Standard shapes",
+  "sourceQuote": "Inverted triangle — yield right-of-way"
+ },
+ {
+  "id": "nv760d7d8d",
+  "topic": "signs",
+  "question": "Which shape is used only for stop signs?",
+  "options": [
+   "Octagon (8 sides)",
+   "Diamond",
+   "Pentagon",
+   "Circle"
+  ],
+  "answer": 0,
+  "explanation": "An octagon means STOP.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=28",
+  "sourceLabel": "Nevada Driver Handbook p. 28, Standard shapes",
+  "sourceQuote": "Octagon (8 sides) — STOP"
+ },
+ {
+  "id": "nv7610a800",
+  "topic": "signs",
+  "question": "What does a diamond-shaped sign usually give you?",
+  "options": [
+   "A warning",
+   "A route number",
+   "A speed limit",
+   "Directions to services"
+  ],
+  "answer": 0,
+  "explanation": "Diamonds are warning signs.",
+  "source": "nv-handbook",
+  "image": "signs/warning-curve.svg",
+  "imageAlt": "A yellow diamond sign with a curved arrow",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=28",
+  "sourceLabel": "Nevada Driver Handbook p. 28, Standard shapes",
+  "sourceQuote": "Diamond — warning"
+ },
+ {
+  "id": "nved96f7a6",
+  "topic": "signs",
+  "question": "Route signs and markers are usually shaped like a:",
+  "options": [
+   "Shield",
+   "Pennant",
+   "Circle",
+   "Octagon"
+  ],
+  "answer": 0,
+  "explanation": "Shields show U.S., Interstate and state route numbers.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=29",
+  "sourceLabel": "Nevada Driver Handbook p. 29, Route signs",
+  "sourceQuote": "Route signs and markers are usually shaped like a shield"
+ },
+ {
+  "id": "nvea06f814",
+  "topic": "signs",
+  "question": "There is a stop sign but no crosswalk or stop line. Where do you stop?",
+  "options": [
+   "At the point nearest the intersection where you can see approaching traffic",
+   "Beside the stop sign, even if you cannot see",
+   "In the middle of the intersection",
+   "Wherever the vehicle ahead stopped"
+  ],
+  "answer": 0,
+  "explanation": "Without markings, stop at the point nearest the intersection with a view of the through traffic.",
+  "source": "nv-handbook",
+  "image": "signs/stop.svg",
+  "imageAlt": "A stop sign",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=29",
+  "sourceLabel": "Nevada Driver Handbook p. 29, Stop signs",
+  "sourceQuote": "slow down and stop, if necessary, at the point nearest the intersection where there is a view of approaching traffic"
+ },
+ {
+  "id": "nvdc7bcba5",
+  "topic": "signs",
+  "question": "How is a yield sign different from a stop sign?",
+  "options": [
+   "You may proceed without a full stop if it is safe",
+   "You never have to give way to anyone",
+   "You only yield to trucks",
+   "You must stop for three seconds"
+  ],
+  "answer": 0,
+  "explanation": "Slow down and give way; stop only if needed.",
+  "source": "nv-handbook",
+  "image": "signs/yield.svg",
+  "imageAlt": "A yield sign",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=29",
+  "sourceLabel": "Nevada Driver Handbook p. 29, Yield signs",
+  "sourceQuote": "Yield signs mean the same as stop signs except you may proceed without coming to a full stop if it is safe to do so."
+ },
+ {
+  "id": "nvf5ba53c7",
+  "topic": "signs",
+  "question": "The traffic lights at an intersection are not working. What must you do?",
+  "options": [
+   "Come to a full stop, yield, then proceed with caution",
+   "Treat it as a green light",
+   "Slow down and continue without stopping",
+   "Turn right and find another route"
+  ],
+  "answer": 0,
+  "explanation": "A dark signal requires a full stop; yield to pedestrians and vehicles already stopped or in the intersection.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=30",
+  "sourceLabel": "Nevada Driver Handbook p. 30, Signals",
+  "sourceQuote": "When traffic control lights are not working, drivers must come to a full stop before proceeding through the intersection."
+ },
+ {
+  "id": "nvf6467d9b",
+  "topic": "signs",
+  "question": "The light turns steady yellow before you have entered the intersection. What should you do?",
+  "options": [
+   "Stop",
+   "Speed up to get through",
+   "Continue at the same speed",
+   "Sound your horn and proceed"
+  ],
+  "answer": 0,
+  "explanation": "Stop if you have not entered; if you are already in the intersection, clear it safely.",
+  "source": "nv-handbook",
+  "image": "signs/signal-yellow.svg",
+  "imageAlt": "Traffic signal showing a solid yellow light",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=30",
+  "sourceLabel": "Nevada Driver Handbook p. 30, Signals",
+  "sourceQuote": "If a driver has not entered the intersection, they must stop."
+ },
+ {
+  "id": "nv0101fe0e",
+  "topic": "signs",
+  "question": "At a red light with no sign forbidding it, you may turn right:",
+  "options": [
+   "After a complete stop, when it is clear and safe",
+   "Without stopping if no one is coming",
+   "Only after the light turns green",
+   "Only from a one-way street"
+  ],
+  "answer": 0,
+  "explanation": "Stop completely, signal, then turn when traffic and pedestrians are clear.",
+  "source": "nv-handbook",
+  "image": "signs/signal-red.svg",
+  "imageAlt": "Traffic signal showing a solid red light",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=30",
+  "sourceLabel": "Nevada Driver Handbook p. 30, Signals",
+  "sourceQuote": "a right turn may be made on a red light after coming to a complete stop."
+ },
+ {
+  "id": "nv87171e41",
+  "topic": "signs",
+  "question": "When may you turn LEFT at a red light in Nevada (unless a sign, signal or officer says otherwise)?",
+  "options": [
+   "From a one-way street onto a one-way street with traffic moving left, after stopping",
+   "From any street, after stopping",
+   "From a two-way street onto a one-way street",
+   "Never"
+  ],
+  "answer": 0,
+  "explanation": "Only one-way to one-way (leftbound), after a full stop and yielding.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=30",
+  "sourceLabel": "Nevada Driver Handbook p. 30, Signals",
+  "sourceQuote": "Drivers may make a left turn at a red light only when you are turning from a one-way street onto another one-way street that has traffic moving to the left."
+ },
+ {
+  "id": "nv62da36be",
+  "topic": "signs",
+  "question": "What does a flashing yellow arrow mean?",
+  "options": [
+   "Yield to oncoming traffic and pedestrians, then turn when safe",
+   "Your turn is protected, so go",
+   "Stop and wait for a green arrow",
+   "Turns are prohibited"
+  ],
+  "answer": 0,
+  "explanation": "A flashing yellow arrow permits the turn only after yielding.",
+  "source": "nv-handbook",
+  "image": "signs/signal-flashing-yellow-arrow.svg",
+  "imageAlt": "Traffic signal showing a flashing yellow arrow",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=30",
+  "sourceLabel": "Nevada Driver Handbook p. 30, Signals",
+  "sourceQuote": "A flashing yellow arrow means drivers must yield to oncoming traffic and pedestrians."
+ },
+ {
+  "id": "nvd45573b9",
+  "topic": "signs",
+  "question": "You face a red arrow. May you make the movement the arrow shows?",
+  "options": [
+   "No",
+   "Yes, after stopping",
+   "Yes, if there is no traffic",
+   "Yes, if you are already signaling"
+  ],
+  "answer": 0,
+  "explanation": "A red arrow prohibits that movement.",
+  "source": "nv-handbook",
+  "image": "signs/signal-red-arrow.svg",
+  "imageAlt": "Traffic signal showing a red arrow",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=30",
+  "sourceLabel": "Nevada Driver Handbook p. 30, Signals",
+  "sourceQuote": "A red arrow means drivers cannot make the movement shown by the arrow."
+ },
+ {
+  "id": "nvbbc40da9",
+  "topic": "signs",
+  "question": "A steady yellow arrow warns you that:",
+  "options": [
+   "The signal is about to turn red, so clear the intersection",
+   "You must yield but may turn at any time",
+   "The turn lane is closed",
+   "Your turn is about to become protected"
+  ],
+  "answer": 0,
+  "explanation": "Clear the intersection; red is next.",
+  "source": "nv-handbook",
+  "image": "signs/signal-yellow-arrow.svg",
+  "imageAlt": "Traffic signal showing a yellow arrow",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=30",
+  "sourceLabel": "Nevada Driver Handbook p. 30, Signals",
+  "sourceQuote": "A yellow arrow means the signal is going to change to red and warns drivers to clear the intersection."
+ },
+ {
+  "id": "nvf27b7a88",
+  "topic": "signs",
+  "question": "When a green turn arrow is showing:",
+  "options": [
+   "Your turn is protected, but you still yield to pedestrians, bicycles and traffic already in the intersection",
+   "You never need to yield to anyone",
+   "You must stop before turning",
+   "Oncoming traffic also has a green light"
+  ],
+  "answer": 0,
+  "explanation": "The turn is protected from other traffic, but yield to anyone already there.",
+  "source": "nv-handbook",
+  "image": "signs/signal-green-arrow.svg",
+  "imageAlt": "Traffic signal showing a green arrow",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=30",
+  "sourceLabel": "Nevada Driver Handbook p. 30, Signals",
+  "sourceQuote": "they must yield to pedestrians, bicycles and traffic already in the intersection."
+ },
+ {
+  "id": "nvfdd0b068",
+  "topic": "signs",
+  "question": "What does a flashing yellow light mean?",
+  "options": [
+   "Proceed with caution",
+   "Stop, then go",
+   "The light is broken, so treat it as a four-way stop",
+   "Do not enter"
+  ],
+  "answer": 0,
+  "explanation": "Flashing yellow: proceed with caution. Flashing red: stop.",
+  "source": "nv-handbook",
+  "image": "signs/signal-flashing-yellow.svg",
+  "imageAlt": "Traffic signal showing a flashing yellow light",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=30",
+  "sourceLabel": "Nevada Driver Handbook p. 30, Signals",
+  "sourceQuote": "A flashing yellow light means drivers may proceed with caution."
+ },
+ {
+  "id": "nv19dae52a",
+  "topic": "signs",
+  "question": "What happens to traffic fines for violations in work zones?",
+  "options": [
+   "They are increased",
+   "They are reduced",
+   "They are waived at night",
+   "They stay the same"
+  ],
+  "answer": 0,
+  "explanation": "Work zone violations carry increased fines. Slow down and follow signs and flaggers.",
+  "source": "nv-handbook",
+  "image": "signs/construction.svg",
+  "imageAlt": "An orange road work sign",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=30",
+  "sourceLabel": "Nevada Driver Handbook p. 30, Construction and maintenance",
+  "sourceQuote": "Violations in work zones result in increased traffic fines."
+ },
+ {
+  "id": "nv08613638",
+  "topic": "signs",
+  "question": "A flashing upraised hand WITH a countdown timer means a pedestrian:",
+  "options": [
+   "May cross, but must finish before the countdown reaches zero",
+   "May not step off the curb",
+   "May cross at any pace",
+   "Must stop in the middle of the street"
+  ],
+  "answer": 0,
+  "explanation": "With a countdown, crossing is allowed if completed before zero.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=31",
+  "sourceLabel": "Nevada Driver Handbook p. 31, Walk and Don't Walk Signals",
+  "sourceQuote": "pedestrians may proceed across the roadway in the direction of the signal but must complete the crossing before the countdown time gets to zero."
+ },
+ {
+  "id": "nv82b2192f",
+  "topic": "signs",
+  "question": "A steady upraised hand tells a pedestrian who has not started crossing to:",
+  "options": [
+   "Not proceed across the road",
+   "Cross quickly",
+   "Cross if no cars are turning",
+   "Walk to the median and wait"
+  ],
+  "answer": 0,
+  "explanation": "Steady hand: do not start. Anyone already crossing finishes as soon as possible.",
+  "source": "nv-handbook",
+  "image": "signs/pedestrian-dont-walk.svg",
+  "imageAlt": "Pedestrian signal showing a steady upraised hand",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=31",
+  "sourceLabel": "Nevada Driver Handbook p. 31, Walk and Don't Walk Signals",
+  "sourceQuote": "upraised hand symbol is illuminated and steady, a pedestrian may not proceed to cross the roadway."
+ },
+ {
+  "id": "nvf2ddfa99",
+  "topic": "lanes",
+  "question": "What do broken white lines mark?",
+  "options": [
+   "Lanes moving in the same direction, where passing is permitted when safe",
+   "Lanes moving in opposite directions",
+   "The edge of the highway",
+   "A lane you may never leave"
+  ],
+  "answer": 0,
+  "explanation": "Broken white lines separate same-direction lanes.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=32",
+  "sourceLabel": "Nevada Driver Handbook p. 32, Highway Markings",
+  "sourceQuote": "Broken or dashed white lines are used to mark traffic lanes on roads which have more than one lane moving in the same direction."
+ },
+ {
+  "id": "nv608103fe",
+  "topic": "lanes",
+  "question": "A solid white line separates two lanes going the same direction. You should:",
+  "options": [
+   "Not change lanes or pass across it",
+   "Pass whenever it is clear",
+   "Change lanes only without signaling",
+   "Drive on top of the line"
+  ],
+  "answer": 0,
+  "explanation": "Solid white between same-direction lanes means stay in your lane.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=32",
+  "sourceLabel": "Nevada Driver Handbook p. 32, Highway Markings",
+  "sourceQuote": "When solid white lines separate lanes of traffic moving in the same direction, do not change lanes or pass."
+ },
+ {
+  "id": "nv9ea1a775",
+  "topic": "lanes",
+  "question": "What do yellow lines separate?",
+  "options": [
+   "Traffic moving in opposite directions",
+   "Traffic moving in the same direction",
+   "The road from the shoulder on the right",
+   "Parking spaces from driving lanes"
+  ],
+  "answer": 0,
+  "explanation": "Yellow separates opposing traffic.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=32",
+  "sourceLabel": "Nevada Driver Handbook p. 32, Highway Markings",
+  "sourceQuote": "Yellow lines separate lanes of traffic moving in opposite directions."
+ },
+ {
+  "id": "nvfc35e86a",
+  "topic": "lanes",
+  "question": "Where would you find a solid yellow line used as an edge line?",
+  "options": [
+   "The left edge of a multi-lane divided highway",
+   "The right edge of every road",
+   "Around a crosswalk",
+   "Across the lane at a stop sign"
+  ],
+  "answer": 0,
+  "explanation": "A solid yellow line marks the left edge on multi-lane divided highways.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=32",
+  "sourceLabel": "Nevada Driver Handbook p. 32, Highway Markings",
+  "sourceQuote": "A solid yellow line is also used to mark the left edge on multi-lane divided highways."
+ },
+ {
+  "id": "nv90fd4402",
+  "topic": "lanes",
+  "question": "Dotted white lines may indicate:",
+  "options": [
+   "A lane line extended through an intersection, or an exit-only freeway lane",
+   "A no-passing zone",
+   "A bicycle-only street",
+   "The left edge of the road"
+  ],
+  "answer": 0,
+  "explanation": "Dotted white lines extend lanes through intersections or mark exit-only lanes.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=32",
+  "sourceLabel": "Nevada Driver Handbook p. 32, Highway Markings",
+  "sourceQuote": "Dotted white lines may either indicate an extension of a lane line through an intersection or may indicate exit-only lanes on a freeway."
+ },
+ {
+  "id": "nvd6a3567c",
+  "topic": "lanes",
+  "question": "How far may you travel in a center turn lane before making a left turn?",
+  "options": [
+   "No more than 200 feet",
+   "No more than 50 feet",
+   "No more than 500 feet",
+   "As far as you like"
+  ],
+  "answer": 0,
+  "explanation": "200 feet before turning left; 50 feet after turning left onto the highway.",
+  "source": "nv-handbook",
+  "image": "signs/lane-two-way-left-turn.svg",
+  "imageAlt": "A center two-way left-turn lane",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=32",
+  "sourceLabel": "Nevada Driver Handbook p. 32, Center turn lanes",
+  "sourceQuote": "Drivers may not travel more than 200 feet in a center turn lane before making a left-hand turn"
+ },
+ {
+  "id": "nv05b1fe64",
+  "topic": "lanes",
+  "question": "After turning left into a center turn lane from a side road, how far may you travel in it before merging?",
+  "options": [
+   "No more than 50 feet",
+   "No more than 200 feet",
+   "No more than 300 feet",
+   "Until traffic stops"
+  ],
+  "answer": 0,
+  "explanation": "Merge within 50 feet.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=32",
+  "sourceLabel": "Nevada Driver Handbook p. 32, Center turn lanes",
+  "sourceQuote": "they may not travel more than 50 feet in a center lane after making a left-hand turn onto the highway before merging with traffic"
+ },
+ {
+  "id": "nv7fb585d9",
+  "topic": "lanes",
+  "question": "May you use a center left turn lane to pass another vehicle?",
+  "options": [
+   "No",
+   "Yes, if the vehicle ahead is slow",
+   "Yes, for up to 200 feet",
+   "Yes, on city streets only"
+  ],
+  "answer": 0,
+  "explanation": "Center turn lanes are not travel lanes and may not be used for passing.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=32",
+  "sourceLabel": "Nevada Driver Handbook p. 32, Center turn lanes",
+  "sourceQuote": "These are not travel lanes and may not be used for passing."
+ },
+ {
+  "id": "nvbb79c39e",
+  "topic": "rail-bus",
+  "question": "A train is coming and you are stopped at a railroad crossing. How far from the tracks must you stop?",
+  "options": [
+   "At least 15 feet",
+   "At least 5 feet",
+   "At least 50 feet",
+   "At least 100 feet"
+  ],
+  "answer": 0,
+  "explanation": "Stop at least 15 feet from the tracks.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=33",
+  "sourceLabel": "Nevada Driver Handbook p. 33, Railroad Crossings",
+  "sourceQuote": "If a train is coming, drivers must stop at least 15 feet from the tracks."
+ },
+ {
+  "id": "nvdef82ecb",
+  "topic": "rail-bus",
+  "question": "The crossing gate is down but you do not see a train. May you drive around it?",
+  "options": [
+   "No",
+   "Yes, after stopping",
+   "Yes, if you can see 1,000 feet",
+   "Yes, if other drivers are doing it"
+  ],
+  "answer": 0,
+  "explanation": "Never go around a lowered gate.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=33",
+  "sourceLabel": "Nevada Driver Handbook p. 33, Railroad Crossings",
+  "sourceQuote": "If a gate is lowered, you may not proceed around it even if a train is not visible."
+ },
+ {
+  "id": "nvc1f4d40b",
+  "topic": "rail-bus",
+  "question": "What should you NOT do while crossing railroad tracks?",
+  "options": [
+   "Shift gears",
+   "Look both ways",
+   "Use your headlights",
+   "Check your mirrors"
+  ],
+  "answer": 0,
+  "explanation": "Do not shift while on the tracks, so you do not stall.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=33",
+  "sourceLabel": "Nevada Driver Handbook p. 33, Railroad Crossings",
+  "sourceQuote": "Do not shift gears while crossing the tracks."
+ },
+ {
+  "id": "nv1d2fd102",
+  "topic": "rail-bus",
+  "question": "Your vehicle is stuck on the tracks. What should you do first?",
+  "options": [
+   "Get out immediately, then use the Blue Emergency Notification sign to alert the railroad",
+   "Stay inside and keep trying to restart",
+   "Stay inside and sound the horn",
+   "Push the vehicle while waiting for a train to slow"
+  ],
+  "answer": 0,
+  "explanation": "Leave the vehicle at once, then notify the railroad and law enforcement.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=33",
+  "sourceLabel": "Nevada Driver Handbook p. 33, Railroad Crossings",
+  "sourceQuote": "they should leave the vehicle immediately"
+ },
+ {
+  "id": "nv9f34e0b8",
+  "topic": "rail-bus",
+  "question": "There is more than one set of tracks. After a train passes, when may you cross?",
+  "options": [
+   "When you have a clear view in both directions",
+   "As soon as the last car passes",
+   "After counting to ten",
+   "When the vehicle ahead goes"
+  ],
+  "answer": 0,
+  "explanation": "A second train may be hidden; wait for a clear view both ways.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=33",
+  "sourceLabel": "Nevada Driver Handbook p. 33, Railroad Crossings",
+  "sourceQuote": "they must wait until there is a clear view in both directions before starting across."
+ },
+ {
+  "id": "nvbf18a9eb",
+  "topic": "rail-bus",
+  "question": "What does a crossbuck (X) sign require of drivers?",
+  "options": [
+   "Yield to trains",
+   "Stop for 30 seconds",
+   "Turn around",
+   "Speed up to clear the crossing"
+  ],
+  "answer": 0,
+  "explanation": "The crossbuck marks the crossing and means yield to trains.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=33",
+  "sourceLabel": "Nevada Driver Handbook p. 33, Railroad Crossings",
+  "sourceQuote": "A crossbuck sign indicates the location of a train crossing and means drivers must yield to trains."
+ },
+ {
+  "id": "nv773f2b33",
+  "topic": "rail-bus",
+  "question": "Even with no stop signal and no train coming, which vehicles must stop at a railroad crossing?",
+  "options": [
+   "Passenger buses and trucks carrying flammable or dangerous materials",
+   "All pickup trucks",
+   "Motorcycles",
+   "Vehicles with out-of-state plates"
+  ],
+  "answer": 0,
+  "explanation": "Buses and hazardous-materials trucks always stop.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=33",
+  "sourceLabel": "Nevada Driver Handbook p. 33, Railroad Crossings",
+  "sourceQuote": "passenger buses and trucks carrying flammable or dangerous materials must stop."
+ },
+ {
+  "id": "nv2df11c59",
+  "topic": "rail-bus",
+  "question": "A crossing guard is in a school zone crosswalk. When may you proceed?",
+  "options": [
+   "After the guard is completely out of the crosswalk",
+   "As soon as the guard passes your lane",
+   "When children are past the center line",
+   "After stopping for three seconds"
+  ],
+  "answer": 0,
+  "explanation": "Wait until the guard has left the crosswalk completely.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=33",
+  "sourceLabel": "Nevada Driver Handbook p. 33, School Areas",
+  "sourceQuote": "motorists must wait until the guard is completely out of the crosswalk before proceeding."
+ },
+ {
+  "id": "nv095c1a00",
+  "topic": "speed",
+  "question": "What are the posted speed limits used in Nevada school zones and school crossing areas?",
+  "options": [
+   "15 or 25 mph",
+   "10 or 20 mph",
+   "20 or 30 mph",
+   "35 mph only"
+  ],
+  "answer": 0,
+  "explanation": "School zones are 15 mph and school crossing zones 25 mph while in effect.",
+  "source": "nv-handbook",
+  "image": "signs/school-zone.svg",
+  "imageAlt": "A five-sided school sign",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=33",
+  "sourceLabel": "Nevada Driver Handbook p. 33, School Areas",
+  "sourceQuote": "In school zones, the speed limit is either 15 or 25 mph."
+ },
+ {
+  "id": "nvbf9504eb",
+  "topic": "lanes",
+  "question": "While a school zone speed limit is in effect, may you pass another vehicle going the same direction in the zone?",
+  "options": [
+   "No",
+   "Yes, if you stay under the limit",
+   "Yes, on the left only",
+   "Yes, if no children are in the road"
+  ],
+  "answer": 0,
+  "explanation": "Current law prohibits overtaking and passing in an active school zone or school crossing zone. The 2024 handbook does not yet mention this.",
+  "source": "nv-statute",
+  "sourceUrl": "https://www.leg.state.nv.us/NRS/NRS-484B.html#NRS484BSec363",
+  "sourceLabel": "Nevada Revised Statutes 484B.363, School zones",
+  "sourceQuote": "The driver of a vehicle shall not overtake and pass another vehicle traveling in the same direction in an area designated as a school zone or school crossing zone"
+ },
+ {
+  "id": "nv733280d5",
+  "topic": "lanes",
+  "question": "When may you make a U-turn in a school zone?",
+  "options": [
+   "Only when the zone is not in effect, no school is in session, or no children are present",
+   "At any time, if no signs forbid it",
+   "Only from the far left lane",
+   "Only during school hours"
+  ],
+  "answer": 0,
+  "explanation": "U-turns are barred in school zones except under those conditions.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=46",
+  "sourceLabel": "Nevada Driver Handbook p. 46, U-Turns",
+  "sourceQuote": "Nevada law prohibits the operator of a vehicle from making a U-turn in a school zone except when there are no children present"
+ },
+ {
+  "id": "nv6fcffe89",
+  "topic": "right-of-way",
+  "question": "What is the leading cause of crashes in Nevada?",
+  "options": [
+   "Failure to yield the right-of-way",
+   "Mechanical failure",
+   "Bad weather",
+   "Tire blowouts"
+  ],
+  "answer": 0,
+  "explanation": "Failure to yield leads Nevada's crash causes.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=34",
+  "sourceLabel": "Nevada Driver Handbook p. 34, Right-of-Way",
+  "sourceQuote": "Failure to yield the right-of-way is the leading cause of crashes in Nevada."
+ },
+ {
+  "id": "nv486d2b85",
+  "topic": "right-of-way",
+  "question": "What does Nevada law say about right-of-way?",
+  "options": [
+   "It does not give anyone the right-of-way; it only says who must yield",
+   "The faster vehicle has it",
+   "The larger vehicle has it",
+   "Whoever signals first has it"
+  ],
+  "answer": 0,
+  "explanation": "The law only says who must yield. Always try to avoid a crash.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=34",
+  "sourceLabel": "Nevada Driver Handbook p. 34, Right-of-Way",
+  "sourceQuote": "Nevada law does not give anyone the “right-of-way” — it only says who must yield."
+ },
+ {
+  "id": "nv429af60e",
+  "topic": "right-of-way",
+  "question": "You want to turn left, and an oncoming car going straight is already in the intersection. Who goes first?",
+  "options": [
+   "The car going straight",
+   "You, if your signal is on",
+   "Whoever is larger",
+   "You, because turning vehicles go first"
+  ],
+  "answer": 0,
+  "explanation": "Left-turning vehicles yield to through traffic already in the intersection.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=34",
+  "sourceLabel": "Nevada Driver Handbook p. 34, Right-of-Way",
+  "sourceQuote": "A vehicle going straight ahead that is already in the intersection has the right-of-way over one turning left."
+ },
+ {
+  "id": "nvb8b03d97",
+  "topic": "right-of-way",
+  "question": "You are pulling onto a main road from a private driveway. Who must you yield to?",
+  "options": [
+   "All traffic on the main road and pedestrians",
+   "Only traffic from the left",
+   "Only pedestrians",
+   "Nobody, if you signal"
+  ],
+  "answer": 0,
+  "explanation": "Yield to all main-road traffic and pedestrians.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=34",
+  "sourceLabel": "Nevada Driver Handbook p. 34, Right-of-Way",
+  "sourceQuote": "Vehicles entering a main road from a minor road, private road or driveway must yield the right-of-way to all traffic on the main road and to pedestrians."
+ },
+ {
+  "id": "nv45870fcd",
+  "topic": "right-of-way",
+  "question": "At a four-way stop, which driver goes first?",
+  "options": [
+   "The one who reached the intersection first, after stopping completely",
+   "The one on the largest road",
+   "The one turning left",
+   "The one who flashes headlights"
+  ],
+  "answer": 0,
+  "explanation": "First to arrive goes first, after a full stop.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=34",
+  "sourceLabel": "Nevada Driver Handbook p. 34, Right-of-Way",
+  "sourceQuote": "At a four-way stop, the driver reaching the intersection first gets to go first, after stopping completely."
+ },
+ {
+  "id": "nv7b739393",
+  "topic": "emergencies",
+  "question": "An emergency vehicle with siren or flashing lights approaches from behind. What should you do?",
+  "options": [
+   "Drive to the right side of the road, clear of any intersection, and stop",
+   "Stop immediately where you are",
+   "Speed up to get out of its way",
+   "Move to the left lane and slow down"
+  ],
+  "answer": 0,
+  "explanation": "Pull to the right, out of intersections, and stop until it passes.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=34",
+  "sourceLabel": "Nevada Driver Handbook p. 34, Right-of-Way",
+  "sourceQuote": "You must immediately drive to the right side of the road, clear of any intersection, and stop until the emergency vehicle has passed."
+ },
+ {
+  "id": "nv58024341",
+  "topic": "right-of-way",
+  "question": "A cyclist is riding in a bike lane that you need to cross. What must you do?",
+  "options": [
+   "Yield to the cyclist",
+   "Sound your horn so the cyclist stops",
+   "Go first if you are signaling",
+   "Speed up and cross ahead of the cyclist"
+  ],
+  "answer": 0,
+  "explanation": "Yield to cyclists on a bike path or lane.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=34",
+  "sourceLabel": "Nevada Driver Handbook p. 34, Right-of-Way",
+  "sourceQuote": "Yield right-of-way to bicyclists riding on a bike path or lane."
+ },
+ {
+  "id": "nv2c2d54f0",
+  "topic": "right-of-way",
+  "question": "Where does a crosswalk exist?",
+  "options": [
+   "Anywhere two streets intersect, even if it is not painted",
+   "Only where white lines are painted",
+   "Only where there is a walk signal",
+   "Only in business districts"
+  ],
+  "answer": 0,
+  "explanation": "Unmarked crosswalks count, including at T intersections.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=66",
+  "sourceLabel": "Nevada Driver Handbook p. 66, Pedestrians",
+  "sourceQuote": "A crosswalk exists anywhere two streets intersect, even at a “T” intersection."
+ },
+ {
+  "id": "nv216c843d",
+  "topic": "right-of-way",
+  "question": "A vehicle ahead is slowing or stopped, and you do not know why. May you pass it?",
+  "options": [
+   "Not until you slow enough to find out why it slowed or stopped",
+   "Yes, immediately in the next lane",
+   "Yes, if you sound your horn",
+   "Yes, if you stay under the speed limit"
+  ],
+  "answer": 0,
+  "explanation": "It may be stopped for a pedestrian.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=66",
+  "sourceLabel": "Nevada Driver Handbook p. 66, Pedestrians",
+  "sourceQuote": "It is illegal for motorists to overtake any vehicle that is slowing down or stopped until the motorist slows down enough to determine why the other vehicle has slowed or stopped."
+ },
+ {
+  "id": "nv34c84070",
+  "topic": "right-of-way",
+  "question": "There is no sidewalk. On which side of the road should pedestrians walk?",
+  "options": [
+   "The side facing traffic",
+   "The side with traffic at their backs",
+   "Either side",
+   "The center of the road"
+  ],
+  "answer": 0,
+  "explanation": "Walk facing traffic when there is no sidewalk.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=66",
+  "sourceLabel": "Nevada Driver Handbook p. 66, Pedestrians",
+  "sourceQuote": "If there is no sidewalk, pedestrians should walk on the side of the road facing the traffic."
+ },
+ {
+  "id": "nv15058ee6",
+  "topic": "right-of-way",
+  "question": "Why should you not stop more than five feet from the crosswalk for a blind pedestrian?",
+  "options": [
+   "The pedestrian uses the sound of your engine as a guide",
+   "It is needed to read your license plate",
+   "Your headlights guide the pedestrian",
+   "The pedestrian needs to touch your car"
+  ],
+  "answer": 0,
+  "explanation": "A blind or visually impaired person navigates partly by engine sound.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=67",
+  "sourceLabel": "Nevada Driver Handbook p. 67, Pedestrians Who are Blind or Visually Impaired",
+  "sourceQuote": "A pedestrian who is blind or visually impaired uses the sound of your engine as a guide."
+ },
+ {
+  "id": "nv6ef5e734",
+  "topic": "right-of-way",
+  "question": "Which is a good practice around a blind pedestrian waiting to cross?",
+  "options": [
+   "Stop, give them time to decide, and do not honk",
+   "Honk to show that you have stopped",
+   "Call out directions from your window",
+   "Creep forward to show you are there"
+  ],
+  "answer": 0,
+  "explanation": "Stop, wait a few seconds, and do not honk or call directions.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=67",
+  "sourceLabel": "Nevada Driver Handbook p. 67, Pedestrians Who are Blind or Visually Impaired",
+  "sourceQuote": "Do not honk at a blind or visually impaired person."
+ },
+ {
+  "id": "nv5c6a0567",
+  "topic": "speed",
+  "question": "What does Nevada's Basic Rule on speed require?",
+  "options": [
+   "Driving at a speed that is reasonable and proper for conditions",
+   "Always driving exactly the posted limit",
+   "Matching the fastest traffic",
+   "Driving 10 mph below the limit at all times"
+  ],
+  "answer": 0,
+  "explanation": "Consider traffic, weather, visibility and road conditions, not just the sign.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=35",
+  "sourceLabel": "Nevada Driver Handbook p. 35, Controlling Speed",
+  "sourceQuote": "Nevada has a Basic Rule for driving at a “reasonable or proper” speed."
+ },
+ {
+  "id": "nv1ec45ecb",
+  "topic": "speed",
+  "question": "What is a typical speed limit in Nevada business and residential areas?",
+  "options": [
+   "25 mph",
+   "15 mph",
+   "40 mph",
+   "55 mph"
+  ],
+  "answer": 0,
+  "explanation": "25 mph is the example limit for business and residential areas.",
+  "source": "nv-handbook",
+  "image": "signs/speed-limit-25.svg",
+  "imageAlt": "A speed limit 25 sign",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=35",
+  "sourceLabel": "Nevada Driver Handbook p. 35, Examples of speed limits",
+  "sourceQuote": "25 mph ............. Business and residential areas"
+ },
+ {
+  "id": "nv62404451",
+  "topic": "speed",
+  "question": "On a road with two or more lanes in your direction, slower traffic should:",
+  "options": [
+   "Move to the right and let others pass",
+   "Stay in the left lane",
+   "Straddle two lanes",
+   "Drive on the shoulder"
+  ],
+  "answer": 0,
+  "explanation": "Slower traffic keeps right.",
+  "source": "nv-handbook",
+  "image": "signs/slower-traffic-keep-right.svg",
+  "imageAlt": "A slower traffic keep right sign",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=35",
+  "sourceLabel": "Nevada Driver Handbook p. 35, Controlling Speed",
+  "sourceQuote": "slower traffic must move to the right and allow other drivers to pass."
+ },
+ {
+  "id": "nvca2438c8",
+  "topic": "speed",
+  "question": "What happens to speeding fines in a work zone?",
+  "options": [
+   "They double",
+   "They stay the same",
+   "They are cut in half",
+   "They apply only when workers can be seen"
+  ],
+  "answer": 0,
+  "explanation": "Fines for speeding double in work zones.",
+  "source": "nv-handbook",
+  "image": "signs/construction.svg",
+  "imageAlt": "An orange road work sign",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=60",
+  "sourceLabel": "Nevada Driver Handbook p. 60, Highway Work Zones",
+  "sourceQuote": "Fines for speeding double in work zones!"
+ },
+ {
+  "id": "nv0633e365",
+  "topic": "speed",
+  "question": "What does an ORANGE speed limit sign in a work zone indicate?",
+  "options": [
+   "An advisory, slower and safer speed",
+   "A new regulatory limit",
+   "The minimum speed",
+   "The speed for trucks only"
+  ],
+  "answer": 0,
+  "explanation": "Black-and-white signs are regulatory; orange ones are advisory.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=60",
+  "sourceLabel": "Nevada Driver Handbook p. 60, Highway Work Zones",
+  "sourceQuote": "Orange speed limit signs are advisory and indicate slower, safer speeds."
+ },
+ {
+  "id": "nv0681ab49",
+  "topic": "freeway",
+  "question": "While merging from a freeway acceleration lane, who must yield?",
+  "options": [
+   "You must yield to traffic already on the freeway",
+   "Freeway traffic must yield to you",
+   "Whoever is slower",
+   "Trucks must yield to cars"
+  ],
+  "answer": 0,
+  "explanation": "Entering traffic yields.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=36",
+  "sourceLabel": "Nevada Driver Handbook p. 36, Entering a Freeway",
+  "sourceQuote": "As you enter from a merging lane, you must yield to traffic already on the freeway."
+ },
+ {
+  "id": "nv965ef61f",
+  "topic": "freeway",
+  "question": "Why should you avoid stopping at the end of a freeway on-ramp unless necessary?",
+  "options": [
+   "Starting from a stop into fast traffic is slow and dangerous",
+   "Stopping on a ramp always disables ramp meters",
+   "It wears out the parking brake",
+   "Headlights turn off when stopped"
+  ],
+  "answer": 0,
+  "explanation": "Use the acceleration lane to match speed and merge.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=36",
+  "sourceLabel": "Nevada Driver Handbook p. 36, Entering a Freeway",
+  "sourceQuote": "a stop can mean a slow and dangerous start into fast-moving traffic"
+ },
+ {
+  "id": "nv979ee9e1",
+  "topic": "freeway",
+  "question": "On a freeway with several lanes in your direction, the extreme left lane should be left for:",
+  "options": [
+   "Faster traffic",
+   "Trucks",
+   "Slower traffic",
+   "Exiting vehicles"
+  ],
+  "answer": 0,
+  "explanation": "Keep the far left lane for faster traffic and avoid lane hopping.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=36",
+  "sourceLabel": "Nevada Driver Handbook p. 36, Entering a Freeway",
+  "sourceQuote": "drivers should leave the extreme left lane for faster traffic."
+ },
+ {
+  "id": "nv0be44c51",
+  "topic": "freeway",
+  "question": "At freeway speeds, how far ahead should you look?",
+  "options": [
+   "At least 20 to 30 seconds",
+   "About 2 seconds",
+   "About 5 seconds",
+   "About one car length"
+  ],
+  "answer": 0,
+  "explanation": "Look 20 to 30 seconds ahead on freeways, and at least 12 seconds elsewhere.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=42",
+  "sourceLabel": "Nevada Driver Handbook p. 42, Defensive Driving Tips",
+  "sourceQuote": "When you are driving at freeway speeds you need to look ahead at least 20 to 30 seconds."
+ },
+ {
+  "id": "nv1623541d",
+  "topic": "freeway",
+  "question": "A freeway ramp meter is switched on. What must you do?",
+  "options": [
+   "Stop at the line on red and go on green",
+   "Slow down but do not stop",
+   "Yield to the other ramp lane only",
+   "Ignore it if the freeway looks clear"
+  ],
+  "answer": 0,
+  "explanation": "Obey ramp meters like signals; they change quickly.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=36",
+  "sourceLabel": "Nevada Driver Handbook p. 36, Ramp Meters",
+  "sourceQuote": "Pull up to the stop line and stop at a red light;"
+ },
+ {
+  "id": "nvedc91a99",
+  "topic": "freeway",
+  "question": "Who may use an HOV ramp meter bypass lane without stopping?",
+  "options": [
+   "A carpool of two or more people",
+   "Any vehicle in a hurry",
+   "Only buses",
+   "A driver alone in an electric car"
+  ],
+  "answer": 0,
+  "explanation": "Two or more people may use the bypass lane.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=37",
+  "sourceLabel": "Nevada Driver Handbook p. 37, HOV bypass lanes",
+  "sourceQuote": "If you are in a carpool of two or more people, you may use the HOV ramp meter bypass lane without stopping."
+ },
+ {
+  "id": "nv99465d47",
+  "topic": "freeway",
+  "question": "A red X with CLOSED appears over your freeway lane. What should you do?",
+  "options": [
+   "Do not drive in that lane; merge safely into an open one",
+   "Keep going but slow down",
+   "Stop in the lane and wait",
+   "Use the lane if you see no obstruction"
+  ],
+  "answer": 0,
+  "explanation": "A red X means the lane is closed.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=37",
+  "sourceLabel": "Nevada Driver Handbook p. 37, Lane Use Control Signals",
+  "sourceQuote": "A red X with CLOSED means drivers cannot drive in the lane under the red X."
+ },
+ {
+  "id": "nva9adb492",
+  "topic": "freeway",
+  "question": "What does a yellow X with MERGE over your lane mean?",
+  "options": [
+   "The lane is ending, so prepare to merge into an open lane",
+   "The lane is closed for the day, stop now",
+   "Merging traffic must yield to you",
+   "A carpool lane begins here"
+  ],
+  "answer": 0,
+  "explanation": "Prepare to merge safely.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=37",
+  "sourceLabel": "Nevada Driver Handbook p. 37, Lane Use Control Signals",
+  "sourceQuote": "A yellow X with MERGE means the lane is ending and the driver should prepare to safely merge into another open lane."
+ },
+ {
+  "id": "nvf47b1e84",
+  "topic": "freeway",
+  "question": "Which vehicle is NOT eligible for an HOV lane, even with two people aboard?",
+  "options": [
+   "A vehicle with more than two axles or pulling a trailer",
+   "A motorcycle",
+   "A car with a driver and a baby",
+   "A taxi with a passenger"
+  ],
+  "answer": 0,
+  "explanation": "Vehicles with more than 2 axles and vehicle-trailer combinations are not eligible.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=39",
+  "sourceLabel": "Nevada Driver Handbook p. 39, HOV Lanes",
+  "sourceQuote": "Vehicles with more than 2 axles (or vehicle-trailer combinations) are not eligible"
+ },
+ {
+  "id": "nvce83cca2",
+  "topic": "freeway",
+  "question": "May a motorcycle with only a rider use a Nevada HOV lane?",
+  "options": [
+   "Yes",
+   "No, two people are required",
+   "Only at night",
+   "Only with a permit"
+  ],
+  "answer": 0,
+  "explanation": "Motorcycles are eligible.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=39",
+  "sourceLabel": "Nevada Driver Handbook p. 39, HOV Lanes",
+  "sourceQuote": "Motorcycles are eligible"
+ },
+ {
+  "id": "nv28edaf98",
+  "topic": "freeway",
+  "question": "A double solid white line borders the carpool lane. What does it mean?",
+  "options": [
+   "You may not cross it to enter or exit the lane",
+   "You may cross it with a passenger",
+   "The carpool lane is closed",
+   "You may cross it to pass"
+  ],
+  "answer": 0,
+  "explanation": "Enter and exit only where the line is broken.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=39",
+  "sourceLabel": "Nevada Driver Handbook p. 39, HOV lane markings",
+  "sourceQuote": "A double solid white line means that you cannot cross the lines to enter or exit the car pool lane."
+ },
+ {
+  "id": "nv2b11f706",
+  "topic": "freeway",
+  "question": "You missed your freeway exit. What should you do?",
+  "options": [
+   "Go to the next exit and come back",
+   "Back up on the shoulder",
+   "Make a U-turn across the median",
+   "Stop and wait for a gap to reverse"
+  ],
+  "answer": 0,
+  "explanation": "Never turn around or back up on a freeway.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=40",
+  "sourceLabel": "Nevada Driver Handbook p. 40, Exiting a Freeway",
+  "sourceQuote": "If you miss the exit ramp, never turn around or back up."
+ },
+ {
+  "id": "nv6e5f9643",
+  "topic": "freeway",
+  "question": "Where should you slow down when leaving the freeway?",
+  "options": [
+   "In the deceleration lane",
+   "In the through lane, well before the exit",
+   "On the shoulder",
+   "Only at the bottom of the ramp"
+  ],
+  "answer": 0,
+  "explanation": "Avoid slowing on the freeway itself.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=40",
+  "sourceLabel": "Nevada Driver Handbook p. 40, Exiting a Freeway",
+  "sourceQuote": "Wait until you are in the deceleration lane."
+ },
+ {
+  "id": "nv5876d460",
+  "topic": "freeway",
+  "question": "When may you stop on a freeway?",
+  "options": [
+   "Only in an emergency",
+   "To check a map",
+   "To let a passenger out",
+   "To answer a phone call"
+  ],
+  "answer": 0,
+  "explanation": "Do not stop on a freeway except for an emergency.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=50",
+  "sourceLabel": "Nevada Driver Handbook p. 50, In an Emergency",
+  "sourceQuote": "DO NOT STOP ON A FREEWAY EXCEPT FOR AN EMERGENCY."
+ },
+ {
+  "id": "nv65437453",
+  "topic": "safe-driving",
+  "question": "How should you brake in an emergency with four-wheel anti-lock brakes (ABS)?",
+  "options": [
+   "Press the pedal hard, hold it down and steer",
+   "Pump the pedal rapidly",
+   "Tap the pedal lightly",
+   "Use only the parking brake"
+  ],
+  "answer": 0,
+  "explanation": "ABS pumps for you. Pumping the pedal yourself turns ABS off.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=40",
+  "sourceLabel": "Nevada Driver Handbook p. 40, Anti-Lock Braking Systems",
+  "sourceQuote": "push the brake pedal down hard, hold it down firmly and steer in the direction you want the car to go."
+ },
+ {
+  "id": "nv1e1af640",
+  "topic": "safe-driving",
+  "question": "What is the number one crash type on Nevada streets and highways?",
+  "options": [
+   "Rear-end collision",
+   "Head-on collision",
+   "Rollover",
+   "Animal collision"
+  ],
+  "answer": 0,
+  "explanation": "Rear-end collisions are most common, so leave space.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=41",
+  "sourceLabel": "Nevada Driver Handbook p. 41, Stopping",
+  "sourceQuote": "The rear-end collision is the number one crash type on Nevada’s streets and highways."
+ },
+ {
+  "id": "nv66fdf7b0",
+  "topic": "safe-driving",
+  "question": "In heavy rain, most cars begin to hydroplane at about what speeds?",
+  "options": [
+   "Between 35 and 55 mph",
+   "Between 5 and 15 mph",
+   "Only above 70 mph",
+   "Only above 85 mph"
+  ],
+  "answer": 0,
+  "explanation": "Slow down in heavy rain.",
+  "source": "nv-handbook",
+  "image": "signs/warning-slippery.svg",
+  "imageAlt": "A slippery when wet sign",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=41",
+  "sourceLabel": "Nevada Driver Handbook p. 41, Stopping",
+  "sourceQuote": "Most cars will begin to lose traction and hydroplane between speeds of 35 and 55 mph in heavy rainfall."
+ },
+ {
+  "id": "nva068c661",
+  "topic": "safe-driving",
+  "question": "At a minimum, how far ahead should you look in normal driving?",
+  "options": [
+   "12 seconds",
+   "2 seconds",
+   "4 seconds",
+   "6 seconds"
+  ],
+  "answer": 0,
+  "explanation": "Look at least 12 seconds ahead.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=42",
+  "sourceLabel": "Nevada Driver Handbook p. 42, Defensive Driving Tips",
+  "sourceQuote": "Look ahead at least 12 seconds."
+ },
+ {
+  "id": "nve93081c6",
+  "topic": "safe-driving",
+  "question": "How should you look before entering an intersection?",
+  "options": [
+   "Left, right, then left again",
+   "Right, then left",
+   "Straight ahead only",
+   "In the mirrors only"
+  ],
+  "answer": 0,
+  "explanation": "Look left, right and left again.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=42",
+  "sourceLabel": "Nevada Driver Handbook p. 42, Defensive Driving Tips",
+  "sourceQuote": "You should look left, right, and left again just before entering the intersection."
+ },
+ {
+  "id": "nv8f0f9b98",
+  "topic": "safe-driving",
+  "question": "What is the most important thing to do when driving in bad weather?",
+  "options": [
+   "Slow down",
+   "Turn on high beams",
+   "Follow closely behind another vehicle",
+   "Use cruise control"
+  ],
+  "answer": 0,
+  "explanation": "Stopping distances can be 2 to 10 times longer on slippery roads.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=57",
+  "sourceLabel": "Nevada Driver Handbook p. 57, Driving in Bad Weather",
+  "sourceQuote": "The most important thing to do when driving in bad weather is slow down."
+ },
+ {
+  "id": "nv6d7a96c1",
+  "topic": "safe-driving",
+  "question": "During which dates may studded snow tires be used in Nevada?",
+  "options": [
+   "October 1 through April 30",
+   "November 15 through March 15",
+   "December 1 through February 28",
+   "Any time of year"
+  ],
+  "answer": 0,
+  "explanation": "Studs are allowed from October 1 through April 30.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=57",
+  "sourceLabel": "Nevada Driver Handbook p. 57, Driving in Bad Weather",
+  "sourceQuote": "Studded snow tires may only be used from October 1 through April 30."
+ },
+ {
+  "id": "nv5e9ca5ec",
+  "topic": "safe-driving",
+  "question": "What does it mean when a vehicle is skidding?",
+  "options": [
+   "The tires have lost traction",
+   "The engine has stalled",
+   "The brakes are overheating",
+   "A tire is underinflated"
+  ],
+  "answer": 0,
+  "explanation": "Skidding is a loss of traction, common on ice and packed snow.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=57",
+  "sourceLabel": "Nevada Driver Handbook p. 57, Skidding",
+  "sourceQuote": "Skidding means your vehicle’s tires have lost traction."
+ },
+ {
+  "id": "nvc64e2dde",
+  "topic": "safe-driving",
+  "question": "When are headlights legally required in Nevada?",
+  "options": [
+   "From a half hour after sunset until a half hour before sunrise",
+   "Only between midnight and dawn",
+   "Only on unlit roads",
+   "From one hour after sunset until sunrise"
+  ],
+  "answer": 0,
+  "explanation": "Also whenever people or vehicles cannot be clearly seen at 1,000 feet.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=56",
+  "sourceLabel": "Nevada Driver Handbook p. 56, Night Driving",
+  "sourceQuote": "From a half hour after sunset until a half hour before sunrise."
+ },
+ {
+  "id": "nv3388388d",
+  "topic": "safe-driving",
+  "question": "Headlights are required whenever people or vehicles cannot be clearly seen at a distance of:",
+  "options": [
+   "1,000 feet",
+   "200 feet",
+   "500 feet",
+   "1,500 feet"
+  ],
+  "answer": 0,
+  "explanation": "The visibility threshold is 1,000 feet.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=56",
+  "sourceLabel": "Nevada Driver Handbook p. 56, Night Driving",
+  "sourceQuote": "Whenever persons or vehicles cannot be clearly seen at a distance of 1,000 feet."
+ },
+ {
+  "id": "nv721b0498",
+  "topic": "safe-driving",
+  "question": "How far from an ONCOMING vehicle must you switch from high beams to low beams?",
+  "options": [
+   "At least 500 feet",
+   "At least 100 feet",
+   "At least 200 feet",
+   "At least 1,000 feet"
+  ],
+  "answer": 0,
+  "explanation": "500 feet for oncoming traffic, 300 feet when following.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=56",
+  "sourceLabel": "Nevada Driver Handbook p. 56, Night Driving",
+  "sourceQuote": "Change to low beams when you are at least 500 feet before any oncoming vehicles"
+ },
+ {
+  "id": "nvd940dda0",
+  "topic": "safe-driving",
+  "question": "When following another vehicle at night, use low beams within at least:",
+  "options": [
+   "300 feet",
+   "100 feet",
+   "500 feet",
+   "1,000 feet"
+  ],
+  "answer": 0,
+  "explanation": "Dim within 300 feet of a vehicle you follow.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=56",
+  "sourceLabel": "Nevada Driver Handbook p. 56, Night Driving",
+  "sourceQuote": "300 feet before any vehicle you are following."
+ },
+ {
+  "id": "nvcaedc7d1",
+  "topic": "safe-driving",
+  "question": "Where should you look when oncoming headlights glare at night?",
+  "options": [
+   "Down and to the right side of your lane",
+   "Directly at the headlights",
+   "At the center line far ahead",
+   "In your rearview mirror"
+  ],
+  "answer": 0,
+  "explanation": "Look down and to the right.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=56",
+  "sourceLabel": "Nevada Driver Handbook p. 56, Night Driving",
+  "sourceQuote": "look down and to the right side of your lane."
+ },
+ {
+  "id": "nv9cc82486",
+  "topic": "safe-driving",
+  "question": "How may you legally talk on a cell phone while driving in Nevada?",
+  "options": [
+   "Only with a hands-free accessory",
+   "Holding it, if the call is short",
+   "Holding it, when stopped in traffic",
+   "Holding it, on rural roads"
+  ],
+  "answer": 0,
+  "explanation": "Handheld voice calls are prohibited.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=43",
+  "sourceLabel": "Nevada Driver Handbook p. 43, Cell Phones and Texting",
+  "sourceQuote": "to engage in voice communications is prohibited unless the device is used with a hands-free accessory."
+ },
+ {
+  "id": "nv0d98c3f0",
+  "topic": "safe-driving",
+  "question": "Which is prohibited while driving?",
+  "options": [
+   "Manually reading or sending messages on a handheld device",
+   "Talking with a hands-free device",
+   "Listening to the radio",
+   "Talking to a passenger"
+  ],
+  "answer": 0,
+  "explanation": "Texting, messaging and manual internet use are illegal.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=43",
+  "sourceLabel": "Nevada Driver Handbook p. 43, Cell Phones and Texting",
+  "sourceQuote": "to manually send, read, search the Internet, or engage in non-voice communications with another person"
+ },
+ {
+  "id": "nvb28e5030",
+  "topic": "safe-driving",
+  "question": "You are pulled over at night. What should you do?",
+  "options": [
+   "Stay in the vehicle, turn on the interior light and keep your hands visible",
+   "Get out and walk to the officer",
+   "Search the glove box before the officer arrives",
+   "Turn off all lights"
+  ],
+  "answer": 0,
+  "explanation": "Stay put, light the interior, and keep hands in plain view.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=43",
+  "sourceLabel": "Nevada Driver Handbook p. 43, Stopped by Law Enforcement",
+  "sourceQuote": "If you are stopped at night, turn on the interior light."
+ },
+ {
+  "id": "nva0282596",
+  "topic": "safe-driving",
+  "question": "Why should you never turn the ignition to LOCK while the vehicle is moving?",
+  "options": [
+   "The steering can lock and you will lose control",
+   "The airbags will deploy",
+   "The doors will unlock",
+   "The headlights will switch to high beam"
+  ],
+  "answer": 0,
+  "explanation": "A locked steering wheel means no control.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=48",
+  "sourceLabel": "Nevada Driver Handbook p. 48, Parking",
+  "sourceQuote": "Never turn your vehicle’s ignition to the “lock” position while it is still in motion."
+ },
+ {
+  "id": "nv6865d008",
+  "topic": "safe-driving",
+  "question": "What is true of advanced driver assistance systems?",
+  "options": [
+   "They assist the driver but do not drive the vehicle by themselves",
+   "They make mirror and shoulder checks unnecessary",
+   "They take full responsibility for a crash",
+   "They are required on every vehicle"
+  ],
+  "answer": 0,
+  "explanation": "You remain responsible for driving.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=51",
+  "sourceLabel": "Nevada Driver Handbook p. 51, Advanced Driver Assistance Systems",
+  "sourceQuote": "These technologies assist the driver but do not drive the vehicle by themselves."
+ },
+ {
+  "id": "nv4d6b7336",
+  "topic": "safe-driving",
+  "question": "Your car has a blind spot monitor. Before changing lanes you should:",
+  "options": [
+   "Still check your mirrors and look over your shoulder",
+   "Rely on the warning light alone",
+   "Only listen for a beep",
+   "Only signal"
+  ],
+  "answer": 0,
+  "explanation": "Warnings supplement head checks; they do not replace them.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=51",
+  "sourceLabel": "Nevada Driver Handbook p. 51, Blind Spot Monitor",
+  "sourceQuote": "The driver should always check their mirrors and look over their shoulders before changing lanes."
+ },
+ {
+  "id": "nv0149473b",
+  "topic": "safe-driving",
+  "question": "When is it advised NOT to use adaptive cruise control?",
+  "options": [
+   "In bad weather and other unsafe conditions",
+   "On a dry, open freeway",
+   "In daylight",
+   "When carrying passengers"
+  ],
+  "answer": 0,
+  "explanation": "Turn it off in poor conditions.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=54",
+  "sourceLabel": "Nevada Driver Handbook p. 54, Adaptive Cruise Control",
+  "sourceQuote": "In bad weather and other unsafe driving conditions, it is advised not to use ACC."
+ },
+ {
+  "id": "nv1876f42a",
+  "topic": "right-of-way",
+  "question": "Which way does traffic move around a Nevada roundabout?",
+  "options": [
+   "Counterclockwise",
+   "Clockwise",
+   "Either direction",
+   "Whichever is shorter"
+  ],
+  "answer": 0,
+  "explanation": "All traffic goes one way, counterclockwise.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=44",
+  "sourceLabel": "Nevada Driver Handbook p. 44, Roundabouts",
+  "sourceQuote": "All traffic moves in ONE DIRECTION around the roundabout – COUNTERCLOCKWISE."
+ },
+ {
+  "id": "nv7edddbb4",
+  "topic": "lanes",
+  "question": "Which signal should you use when leaving a roundabout?",
+  "options": [
+   "Right turn signal",
+   "Left turn signal",
+   "Four-way flashers",
+   "No signal"
+  ],
+  "answer": 0,
+  "explanation": "Signal right as you exit.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=44",
+  "sourceLabel": "Nevada Driver Handbook p. 44, Roundabouts",
+  "sourceQuote": "Use your right turn signal when exiting."
+ },
+ {
+  "id": "nvabd98108",
+  "topic": "lanes",
+  "question": "At a two-lane roundabout, which lane do you use to turn left or make a U-turn?",
+  "options": [
+   "The left lane",
+   "The right lane",
+   "Either lane",
+   "The truck apron"
+  ],
+  "answer": 0,
+  "explanation": "Left lane for left turns and U-turns; right lane for right turns.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=44",
+  "sourceLabel": "Nevada Driver Handbook p. 44, Roundabouts",
+  "sourceQuote": "Use the left lane to turn left, complete a U-turn, or to go straight."
+ },
+ {
+  "id": "nvb8b27e6b",
+  "topic": "sharing-road",
+  "question": "What is the raised truck apron around a roundabout's center island for?",
+  "options": [
+   "The rear wheels of large trucks and trailers",
+   "Cars passing slower traffic",
+   "Pedestrians waiting to cross",
+   "Emergency parking"
+  ],
+  "answer": 0,
+  "explanation": "Large trucks may use it; cars should not.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=44",
+  "sourceLabel": "Nevada Driver Handbook p. 44, Roundabouts",
+  "sourceQuote": "large commercial trucks and trailers which are permitted to use the truck apron"
+ },
+ {
+  "id": "nv5590b3cb",
+  "topic": "lanes",
+  "question": "Your turn signals are broken. What is the hand signal for slowing or stopping?",
+  "options": [
+   "Left arm extended downward, palm to the rear",
+   "Left arm straight out",
+   "Left arm bent upward at 90 degrees",
+   "Right arm waved out the window"
+  ],
+  "answer": 0,
+  "explanation": "Down for slowing, out for left, up for right.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=45",
+  "sourceLabel": "Nevada Driver Handbook p. 45, Signaling",
+  "sourceQuote": "Slowing or stop — Extend left arm downward, with palm of hand to the rear"
+ },
+ {
+  "id": "nv1ddedd09",
+  "topic": "lanes",
+  "question": "What is the hand signal for a left turn?",
+  "options": [
+   "Left arm extended horizontally out the window",
+   "Left arm bent upward",
+   "Left arm extended downward",
+   "Right arm extended horizontally"
+  ],
+  "answer": 0,
+  "explanation": "Straight out means left.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=45",
+  "sourceLabel": "Nevada Driver Handbook p. 45, Signaling",
+  "sourceQuote": "Left turn — Extend left arm horizontally out of open window"
+ },
+ {
+  "id": "nvb6ac5c26",
+  "topic": "lanes",
+  "question": "On city streets, how far ahead of a turn must you signal?",
+  "options": [
+   "At least 100 feet",
+   "At least 25 feet",
+   "At least 50 feet",
+   "At least 500 feet"
+  ],
+  "answer": 0,
+  "explanation": "100 feet on city streets, 300 feet on open highways.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=45",
+  "sourceLabel": "Nevada Driver Handbook p. 45, Turning",
+  "sourceQuote": "Signal your turn at least 100 feet ahead (about 10 car lengths) on city streets"
+ },
+ {
+  "id": "nv51a91218",
+  "topic": "lanes",
+  "question": "On open highways, how far ahead of a turn must you signal?",
+  "options": [
+   "At least 300 feet",
+   "At least 100 feet",
+   "At least 200 feet",
+   "At least 1,000 feet"
+  ],
+  "answer": 0,
+  "explanation": "Signal 300 feet ahead on highways.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=45",
+  "sourceLabel": "Nevada Driver Handbook p. 45, Turning",
+  "sourceQuote": "or 300 feet (30 car lengths) on open highways."
+ },
+ {
+  "id": "nv0fe0a2f9",
+  "topic": "lanes",
+  "question": "When making a right turn, which lane should you turn from?",
+  "options": [
+   "The extreme right-hand travel lane or a marked right-turn lane",
+   "Any lane, if you signal",
+   "The center lane",
+   "The bicycle lane"
+  ],
+  "answer": 0,
+  "explanation": "Turn from the far right lane into the right lane.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=45",
+  "sourceLabel": "Nevada Driver Handbook p. 45, Turning",
+  "sourceQuote": "When turning right, you must be in the extreme right-hand travel lane or a lane designated for right turns."
+ },
+ {
+  "id": "nv93e0d95a",
+  "topic": "lanes",
+  "question": "May you drive straight through an intersection from a lane marked only for right turns?",
+  "options": [
+   "No",
+   "Yes, if the next lane is full",
+   "Yes, if you do not signal",
+   "Yes, to pass a stopped bus"
+  ],
+  "answer": 0,
+  "explanation": "A turn-only lane is for turning.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=45",
+  "sourceLabel": "Nevada Driver Handbook p. 45, Turning",
+  "sourceQuote": "may not travel through an intersection while driving in the right-turn lane."
+ },
+ {
+  "id": "nv415dfc2f",
+  "topic": "lanes",
+  "question": "While waiting to turn left across traffic, your front wheels should be:",
+  "options": [
+   "Pointed straight ahead until you begin the turn",
+   "Turned fully left",
+   "Turned slightly left",
+   "Turned right"
+  ],
+  "answer": 0,
+  "explanation": "Keep them straight until you are actually completing the turn.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=45",
+  "sourceLabel": "Nevada Driver Handbook p. 45, Turning",
+  "sourceQuote": "keep your wheels pointed straight ahead until you begin to actually complete the turn."
+ },
+ {
+  "id": "nv10aa0ea1",
+  "topic": "lanes",
+  "question": "Where should you NOT change lanes?",
+  "options": [
+   "In an intersection",
+   "On a freeway",
+   "On a one-way street",
+   "On a rural highway"
+  ],
+  "answer": 0,
+  "explanation": "Do not change lanes in an intersection.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=46",
+  "sourceLabel": "Nevada Driver Handbook p. 46, Lane Changes",
+  "sourceQuote": "Do not change lanes in an intersection"
+ },
+ {
+  "id": "nv154526af",
+  "topic": "lanes",
+  "question": "How do you check your blind spots before changing lanes?",
+  "options": [
+   "Look over your shoulder",
+   "Look only in the rearview mirror",
+   "Look only in the side mirror",
+   "Tap your horn"
+  ],
+  "answer": 0,
+  "explanation": "Mirrors cannot show blind spots; turn your head.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=46",
+  "sourceLabel": "Nevada Driver Handbook p. 46, Lane Changes",
+  "sourceQuote": "Check blind spots by looking over your shoulder"
+ },
+ {
+  "id": "nv1e10ccd7",
+  "topic": "lanes",
+  "question": "What is Nevada's general rule on U-turns?",
+  "options": [
+   "They are generally allowed on any road when they can be made safely",
+   "They are illegal everywhere",
+   "They are allowed only on one-way streets",
+   "They are allowed only with a green arrow"
+  ],
+  "answer": 0,
+  "explanation": "Allowed when safe, except where prohibited.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=46",
+  "sourceLabel": "Nevada Driver Handbook p. 46, U-Turns",
+  "sourceQuote": "In Nevada, U-turns are generally allowed on any road when they can be made safely."
+ },
+ {
+  "id": "nv8ef02fbb",
+  "topic": "lanes",
+  "question": "A U-turn is illegal where you cannot see clearly in each direction for at least:",
+  "options": [
+   "200 feet",
+   "50 feet",
+   "100 feet",
+   "1,000 feet"
+  ],
+  "answer": 0,
+  "explanation": "Curves, hills, rain or fog that limit sight to under 200 feet make it illegal.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=46",
+  "sourceLabel": "Nevada Driver Handbook p. 46, Illegal U-Turns",
+  "sourceQuote": "Where you cannot see clearly 200 feet in each direction"
+ },
+ {
+  "id": "nv4fc3e4d7",
+  "topic": "lanes",
+  "question": "Near a grade, a U-turn is illegal with less than how much visibility in both directions?",
+  "options": [
+   "500 feet",
+   "100 feet",
+   "250 feet",
+   "1,000 feet"
+  ],
+  "answer": 0,
+  "explanation": "The grade rule requires 500 feet.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=46",
+  "sourceLabel": "Nevada Driver Handbook p. 46, Illegal U-Turns",
+  "sourceQuote": "Near a grade where there is less than 500 feet of visibility in both directions."
+ },
+ {
+  "id": "nv90525fd1",
+  "topic": "lanes",
+  "question": "In a business district, where may you make a U-turn?",
+  "options": [
+   "At an intersection (unless prohibited) or where openings are provided",
+   "Anywhere it is safe",
+   "In any driveway",
+   "Mid-block, from the right lane"
+  ],
+  "answer": 0,
+  "explanation": "No mid-block U-turns in business districts.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=46",
+  "sourceLabel": "Nevada Driver Handbook p. 46, Illegal U-Turns",
+  "sourceQuote": "Turn only at an intersection, unless a sign prohibits it, or where openings are provided for turns."
+ },
+ {
+  "id": "nv99c03ef6",
+  "topic": "lanes",
+  "question": "May you make a U-turn across a double yellow line?",
+  "options": [
+   "Yes, when it is safe and legal",
+   "No, never",
+   "Only on a divided highway",
+   "Only at night"
+  ],
+  "answer": 0,
+  "explanation": "A double yellow line does not by itself prohibit a U-turn; two sets of double lines (a divider) do.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=46",
+  "sourceLabel": "Nevada Driver Handbook p. 46, Legal U-Turns",
+  "sourceQuote": "Across a double yellow line when it is safe and legal."
+ },
+ {
+  "id": "nv83c28630",
+  "topic": "lanes",
+  "question": "May you use the shoulder to pass?",
+  "options": [
+   "Never",
+   "Yes, to pass a left-turning vehicle",
+   "Yes, on rural roads",
+   "Yes, if it is paved"
+  ],
+  "answer": 0,
+  "explanation": "Passing on the shoulder is never allowed.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=47",
+  "sourceLabel": "Nevada Driver Handbook p. 47, Passing Another Vehicle",
+  "sourceQuote": "you may never use the shoulder of the road to pass."
+ },
+ {
+  "id": "nv0e07eb36",
+  "topic": "lanes",
+  "question": "On a two-lane road, you must not pass at or within what distance of a railroad crossing or street crossing?",
+  "options": [
+   "100 feet",
+   "50 feet",
+   "200 feet",
+   "500 feet"
+  ],
+  "answer": 0,
+  "explanation": "No passing within 100 feet.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=47",
+  "sourceLabel": "Nevada Driver Handbook p. 47, Passing on two-lane roads",
+  "sourceQuote": "At or within 100 feet of a railroad crossing;"
+ },
+ {
+  "id": "nv9bc9bb93",
+  "topic": "lanes",
+  "question": "After passing on a two-lane road, when should you pull back into your lane?",
+  "options": [
+   "When you can see the vehicle you passed in your rearview mirror",
+   "As soon as your rear bumper passes it",
+   "After counting to two",
+   "When the other driver flashes headlights"
+  ],
+  "answer": 0,
+  "explanation": "Wait until it appears in your rearview mirror.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=47",
+  "sourceLabel": "Nevada Driver Handbook p. 47, Passing on two-lane roads",
+  "sourceQuote": "pull back into your lane when you can see the vehicle you passed in your rear-view mirror."
+ },
+ {
+  "id": "nvf64a06e9",
+  "topic": "lanes",
+  "question": "Another vehicle signals to pass you. What should you do?",
+  "options": [
+   "Move to the right in your lane and do not speed up",
+   "Speed up so they cannot cut in",
+   "Move to the center line",
+   "Brake hard"
+  ],
+  "answer": 0,
+  "explanation": "Make room and never speed up.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=47",
+  "sourceLabel": "Nevada Driver Handbook p. 47, Passing on two-lane roads",
+  "sourceQuote": "Never speed up when another vehicle is passing you."
+ },
+ {
+  "id": "nvc423b0d1",
+  "topic": "lanes",
+  "question": "When may you pass on the right?",
+  "options": [
+   "When the road is clearly marked for two or more lanes in your direction and it is safe",
+   "Whenever the vehicle ahead is slow",
+   "By driving off the pavement",
+   "Never"
+  ],
+  "answer": 0,
+  "explanation": "Only with marked same-direction lanes, and never off the pavement.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=47",
+  "sourceLabel": "Nevada Driver Handbook p. 47, Passing on multi-lane roads",
+  "sourceQuote": "You may pass on the right if the street or highway is clearly marked for two or more lanes of traffic moving in the same direction"
+ },
+ {
+  "id": "nv7ed9fa84",
+  "topic": "lanes",
+  "question": "May you exceed the speed limit to pass another vehicle?",
+  "options": [
+   "No",
+   "Yes, by up to 10 mph",
+   "Yes, on two-lane roads",
+   "Yes, if it shortens the pass"
+  ],
+  "answer": 0,
+  "explanation": "The limit applies while passing.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=47",
+  "sourceLabel": "Nevada Driver Handbook p. 47, Passing",
+  "sourceQuote": "you should never exceed the speed limit to pass"
+ },
+ {
+  "id": "nv391119f3",
+  "topic": "sharing-road",
+  "question": "With only one lane in your direction, how much room must you give a cyclist when passing?",
+  "options": [
+   "At least 3 feet",
+   "At least 1 foot",
+   "At least 2 feet",
+   "At least 10 feet"
+  ],
+  "answer": 0,
+  "explanation": "Give at least three feet; with another lane available, move over into it.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=48",
+  "sourceLabel": "Nevada Driver Handbook p. 48, Passing Bicyclists",
+  "sourceQuote": "pass to the left of the bicycle at a safe distance, which must be at least three feet."
+ },
+ {
+  "id": "nv301aede5",
+  "topic": "sharing-road",
+  "question": "There are two lanes in your direction and you are passing a cyclist. What must you do?",
+  "options": [
+   "Move into the lane to the left if reasonably safe",
+   "Stay in your lane and speed up",
+   "Honk until the cyclist moves",
+   "Pass on the cyclist's right"
+  ],
+  "answer": 0,
+  "explanation": "Change lanes to pass whenever it is reasonably safe.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=48",
+  "sourceLabel": "Nevada Driver Handbook p. 48, Passing Bicyclists",
+  "sourceQuote": "a motorist must move into the lane to the left if more than one lane for traffic in the same direction exists and doing so is reasonably safe."
+ },
+ {
+  "id": "nv99a9afb9",
+  "topic": "sharing-road",
+  "question": "When giving a bicycle the required space, may you cross the center line in a no-passing zone?",
+  "options": [
+   "Yes, if it is safe",
+   "No, never",
+   "Only if the cyclist waves you on",
+   "Only on a divided highway"
+  ],
+  "answer": 0,
+  "explanation": "State law allows passing a bicycle left of center, including in a no-passing zone, when safe and at least 3 feet away.",
+  "source": "nv-statute",
+  "sourceUrl": "https://www.leg.state.nv.us/NRS/NRS-484B.html#NRS484BSec270",
+  "sourceLabel": "Nevada Revised Statutes 484B.270, Passing bicycles",
+  "sourceQuote": "this paragraph authorizes the driver, if it is safe, to pass"
+ },
+ {
+  "id": "nv4574e761",
+  "topic": "sharing-road",
+  "question": "Where may cyclists ride?",
+  "options": [
+   "In a traffic lane, as far right as practicable",
+   "Only on sidewalks",
+   "Facing oncoming traffic",
+   "In any lane, in any direction"
+  ],
+  "answer": 0,
+  "explanation": "Cyclists follow the same rules as vehicles and keep right.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=65",
+  "sourceLabel": "Nevada Driver Handbook p. 65, Bicycles",
+  "sourceQuote": "Cyclists may ride in a traffic lane, staying as far to the right as practicable"
+ },
+ {
+  "id": "nv7dde9c41",
+  "topic": "sharing-road",
+  "question": "A motorist who causes even a minor collision with a bicycle may be charged with:",
+  "options": [
+   "Reckless driving",
+   "Nothing, if no one is hurt",
+   "A parking violation",
+   "Littering"
+  ],
+  "answer": 0,
+  "explanation": "It can be reckless driving, with license suspension.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=65",
+  "sourceLabel": "Nevada Driver Handbook p. 65, Bicycles",
+  "sourceQuote": "Motorists who cause even a minor collision with a bicycle or pedestrian or who intentionally interfere with the movement of a bicycle may be charged with reckless driving."
+ },
+ {
+  "id": "nv9ad13790",
+  "topic": "sharing-road",
+  "question": "When may you drive in a bicycle lane?",
+  "options": [
+   "Entering or leaving an alley or driveway, official duties, police direction or an emergency",
+   "To pass traffic on the right",
+   "When no cyclist is visible",
+   "To park for a few minutes"
+  ],
+  "answer": 0,
+  "explanation": "Otherwise, stay out of bike lanes.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=65",
+  "sourceLabel": "Nevada Driver Handbook p. 65, Bicycles",
+  "sourceQuote": "Motorists may not stop, park or drive on a designated bicycle path or lane unless they are entering or leaving an alley or driveway"
+ },
+ {
+  "id": "nv8d3bc182",
+  "topic": "sharing-road",
+  "question": "If you cannot see a truck driver's face in the side mirror:",
+  "options": [
+   "The driver cannot see you",
+   "You are far enough back",
+   "It is safe to stay there",
+   "The truck is about to turn"
+  ],
+  "answer": 0,
+  "explanation": "You are in a no-zone; move out of it.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=62",
+  "sourceLabel": "Nevada Driver Handbook p. 62, No-Zones",
+  "sourceQuote": "If you cannot see the driver’s face in the side view mirror, they cannot see you."
+ },
+ {
+  "id": "nv1579d022",
+  "topic": "sharing-road",
+  "question": "How does a large truck's stopping time and distance compare with a car's?",
+  "options": [
+   "Nearly twice as much",
+   "About the same",
+   "Slightly less",
+   "Half as much"
+  ],
+  "answer": 0,
+  "explanation": "Do not cut in front and slow down.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=63",
+  "sourceLabel": "Nevada Driver Handbook p. 63, Front No-Zones",
+  "sourceQuote": "These large vehicles need nearly twice the time and distance to stop as cars."
+ },
+ {
+  "id": "nv9847dee7",
+  "topic": "sharing-road",
+  "question": "A truck swings left before turning right. What should you NOT do?",
+  "options": [
+   "Squeeze between the truck and the curb",
+   "Stay behind it",
+   "Wait for it to finish turning",
+   "Give it extra room"
+  ],
+  "answer": 0,
+  "explanation": "The truck will close that gap.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=63",
+  "sourceLabel": "Nevada Driver Handbook p. 63, Wide Right Turns",
+  "sourceQuote": "Trying to “squeeze” between a commercial vehicle and the curb could be an invitation to disaster!"
+ },
+ {
+  "id": "nv78ba89cb",
+  "topic": "sharing-road",
+  "question": "A truck ahead is backing up. What should you do?",
+  "options": [
+   "Never pass behind it",
+   "Pass quickly behind it",
+   "Sound your horn and drive behind it",
+   "Follow it closely"
+  ],
+  "answer": 0,
+  "explanation": "The driver cannot see directly behind the truck.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=63",
+  "sourceLabel": "Nevada Driver Handbook p. 63, Rear No-Zones",
+  "sourceQuote": "Never pass behind a commercial truck that is backing up!"
+ },
+ {
+  "id": "nvf6718514",
+  "topic": "sharing-road",
+  "question": "How much of a traffic lane may a motorcycle use?",
+  "options": [
+   "The complete lane",
+   "Only the right half",
+   "Only the shoulder",
+   "Only the left third"
+  ],
+  "answer": 0,
+  "explanation": "Motorcycles are entitled to a full lane.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=63",
+  "sourceLabel": "Nevada Driver Handbook p. 63, Motorcycles",
+  "sourceQuote": "Motorcycle operators have the right to use a complete traffic lane."
+ },
+ {
+  "id": "nvc43e9877",
+  "topic": "sharing-road",
+  "question": "What is the most motorcycles that may ride side by side in one lane, with the riders' consent?",
+  "options": [
+   "Two",
+   "One",
+   "Three",
+   "Four"
+  ],
+  "answer": 0,
+  "explanation": "No more than two abreast.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=63",
+  "sourceLabel": "Nevada Driver Handbook p. 63, Motorcycles",
+  "sourceQuote": "Motorcycles and mopeds may, with the consent of the drivers, be operated no more than two abreast in a single traffic lane."
+ },
+ {
+  "id": "nvfdacd1f0",
+  "topic": "sharing-road",
+  "question": "Why should you check what a motorcyclist is doing before relying on their turn signal?",
+  "options": [
+   "Most motorcycle turn signals do not cancel themselves",
+   "Motorcycles are not required to signal",
+   "Their signals mean the opposite",
+   "Their signals work only at night"
+  ],
+  "answer": 0,
+  "explanation": "A signal may have been left blinking.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=63",
+  "sourceLabel": "Nevada Driver Handbook p. 63, Motorcycles",
+  "sourceQuote": "Turn signals are not self-canceling on most motorcycles."
+ },
+ {
+  "id": "nv9c7c38c7",
+  "topic": "sharing-road",
+  "question": "Are moped riders required to wear helmets in Nevada?",
+  "options": [
+   "Yes, both operators and passengers",
+   "No",
+   "Only riders under 18",
+   "Only on highways"
+  ],
+  "answer": 0,
+  "explanation": "Helmets are required for moped operators and passengers.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=64",
+  "sourceLabel": "Nevada Driver Handbook p. 64, Mopeds",
+  "sourceQuote": "Moped operators and passengers are required to wear helmets in the State of Nevada."
+ },
+ {
+  "id": "nv7bbfad96",
+  "topic": "rail-bus",
+  "question": "On an undivided road, an oncoming school bus is stopped with red lights flashing. What must you do?",
+  "options": [
+   "Stop and wait until the red lights are turned off",
+   "Slow to 15 mph and pass",
+   "Stop, then proceed when no children are visible",
+   "Continue, since it is on the other side"
+  ],
+  "answer": 0,
+  "explanation": "Traffic in both directions stops unless the highway is divided.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=64",
+  "sourceLabel": "Nevada Driver Handbook p. 64, School Buses",
+  "sourceQuote": "You may not attempt to overtake or proceed past the school bus until the bus driver has turned off the flashing red lights."
+ },
+ {
+  "id": "nv448eeb52",
+  "topic": "rail-bus",
+  "question": "On a divided highway, when must you stop for a school bus with flashing red lights?",
+  "options": [
+   "Only when you are traveling in the same direction as the bus",
+   "Always, in both directions",
+   "Never",
+   "Only if children are crossing the median"
+  ],
+  "answer": 0,
+  "explanation": "Opposite-direction traffic on a divided highway need not stop.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=64",
+  "sourceLabel": "Nevada Driver Handbook p. 64, School Buses",
+  "sourceQuote": "on divided highways, you are only required to stop when you are traveling in the same direction as the school bus."
+ },
+ {
+  "id": "nve8243bda",
+  "topic": "sharing-road",
+  "question": "On a paved highway, who may NOT ride in the bed of a pickup (apart from parades and farm or ranch work)?",
+  "options": [
+   "Anyone under 18",
+   "Anyone under 12",
+   "Anyone under 21",
+   "Only children under 6"
+  ],
+  "answer": 0,
+  "explanation": "Under-18s may not ride in truck beds on paved highways.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=66",
+  "sourceLabel": "Nevada Driver Handbook p. 66, Passengers in the Bed of a Truck",
+  "sourceQuote": "Anyone under the age of 18 may not ride on the bed of a flatbed truck or within the bed of a pickup truck in Nevada"
+ },
+ {
+  "id": "nv5490d7da",
+  "topic": "emergencies",
+  "question": "You approach a stopped tow truck with flashing lights on the shoulder. Which is required?",
+  "options": [
+   "Slow below the posted limit, be ready to stop, and move out of the adjacent lane if possible",
+   "Keep your speed and stay in your lane",
+   "Stop behind it until it leaves",
+   "Speed up to get past quickly"
+  ],
+  "answer": 0,
+  "explanation": "Nevada's move-over rule covers emergency, utility and service vehicles.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=61",
+  "sourceLabel": "Nevada Driver Handbook p. 61, Approaching a Stopped Emergency Vehicle",
+  "sourceQuote": "Decrease the vehicle speed to a speed that is reasonable and proper and less than the posted speed limit."
+ },
+ {
+  "id": "nvbe924337",
+  "topic": "emergencies",
+  "question": "May a non-emergency vehicle stop on a shoulder marked for emergency vehicle use?",
+  "options": [
+   "No",
+   "Yes, for up to 10 minutes",
+   "Yes, with flashers on",
+   "Yes, outside rush hour"
+  ],
+  "answer": 0,
+  "explanation": "Those shoulders are reserved.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=61",
+  "sourceLabel": "Nevada Driver Handbook p. 61, Emergency Vehicles on Highway Shoulders",
+  "sourceQuote": "Drivers of non-emergency vehicles may not stop on a shoulder marked to allow emergency use."
+ },
+ {
+  "id": "nv74c0f8f5",
+  "topic": "parking",
+  "question": "When parked legally at a curb, your wheels must be within what distance of it?",
+  "options": [
+   "18 inches",
+   "6 inches",
+   "24 inches",
+   "36 inches"
+  ],
+  "answer": 0,
+  "explanation": "Front and rear wheels within 18 inches.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=48",
+  "sourceLabel": "Nevada Driver Handbook p. 48, Parking",
+  "sourceQuote": "The legal parking position is with the front and rear wheels within 18 inches of the curb."
+ },
+ {
+  "id": "nv279ad981",
+  "topic": "parking",
+  "question": "Which way should your vehicle face when parked on the street?",
+  "options": [
+   "The direction traffic normally flows",
+   "Toward oncoming traffic",
+   "Either direction",
+   "Toward the nearest intersection"
+  ],
+  "answer": 0,
+  "explanation": "Park facing with traffic.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=48",
+  "sourceLabel": "Nevada Driver Handbook p. 48, Parking",
+  "sourceQuote": "Your vehicle should face in the direction that normal traffic flows."
+ },
+ {
+  "id": "nv91cd3bd3",
+  "topic": "parking",
+  "question": "A parked vehicle should be visible in each direction for at least:",
+  "options": [
+   "200 feet",
+   "50 feet",
+   "100 feet",
+   "1,000 feet"
+  ],
+  "answer": 0,
+  "explanation": "About 20 car lengths.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=48",
+  "sourceLabel": "Nevada Driver Handbook p. 48, Parking",
+  "sourceQuote": "Your vehicle should be visible for 200 feet (about 20 car lengths) in each direction."
+ },
+ {
+  "id": "nv637aae12",
+  "topic": "parking",
+  "question": "What does a green curb mean?",
+  "options": [
+   "Parking for a limited time",
+   "No stopping at any time",
+   "Loading zone",
+   "Disabled parking"
+  ],
+  "answer": 0,
+  "explanation": "Green allows limited-time parking, usually posted.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=48",
+  "sourceLabel": "Nevada Driver Handbook p. 48, Colored Curb Markings",
+  "sourceQuote": "Green allows you to park for a limited time."
+ },
+ {
+  "id": "nv392c4b9e",
+  "topic": "parking",
+  "question": "What does a yellow curb mean?",
+  "options": [
+   "A loading zone, with rules set by local law",
+   "Disabled parking",
+   "Unlimited parking",
+   "Passenger drop-off only"
+  ],
+  "answer": 0,
+  "explanation": "Yellow is a loading zone.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=48",
+  "sourceLabel": "Nevada Driver Handbook p. 48, Colored Curb Markings",
+  "sourceQuote": "Yellow means a loading zone and rules depend on local laws."
+ },
+ {
+  "id": "nv26aad086",
+  "topic": "parking",
+  "question": "What does a red curb mean?",
+  "options": [
+   "No stopping, standing or parking",
+   "Short-term parking",
+   "Loading zone",
+   "Passenger loading only"
+  ],
+  "answer": 0,
+  "explanation": "Red means no stopping.",
+  "source": "nv-handbook",
+  "image": "signs/curb-red.svg",
+  "imageAlt": "A curb painted red",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=48",
+  "sourceLabel": "Nevada Driver Handbook p. 48, Colored Curb Markings",
+  "sourceQuote": "Red means no stopping, standing or parking"
+ },
+ {
+  "id": "nv89b3f499",
+  "topic": "parking",
+  "question": "What is a blue curb reserved for?",
+  "options": [
+   "Handicapped parking",
+   "Police vehicles",
+   "Mail drop-off",
+   "15-minute parking"
+  ],
+  "answer": 0,
+  "explanation": "Blue marks handicapped parking areas.",
+  "source": "nv-handbook",
+  "image": "signs/curb-blue.svg",
+  "imageAlt": "A curb painted blue",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=48",
+  "sourceLabel": "Nevada Driver Handbook p. 48, Colored Curb Markings",
+  "sourceQuote": "Blue designates handicapped parking areas."
+ },
+ {
+  "id": "nv1e823acb",
+  "topic": "parking",
+  "question": "When parking headed downhill, turn your front wheels:",
+  "options": [
+   "Toward the curb or road shoulder",
+   "Away from the curb",
+   "Straight ahead",
+   "It does not matter"
+  ],
+  "answer": 0,
+  "explanation": "If the car rolls, it should roll into the curb or off the road.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=49",
+  "sourceLabel": "Nevada Driver Handbook p. 49, Parking on a Hill",
+  "sourceQuote": "When your vehicle is headed downhill, turn your front tires toward or into the curb or road shoulder."
+ },
+ {
+  "id": "nv9a6892e3",
+  "topic": "parking",
+  "question": "When parking uphill where there is NO curb, turn your front wheels:",
+  "options": [
+   "Toward the road shoulder",
+   "Toward the center of the road",
+   "Straight ahead",
+   "Toward traffic"
+  ],
+  "answer": 0,
+  "explanation": "Without a curb, point toward the shoulder.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=49",
+  "sourceLabel": "Nevada Driver Handbook p. 49, Parking on a Hill",
+  "sourceQuote": "When headed uphill and there is no curb, turn your front tires toward the road shoulder."
+ },
+ {
+  "id": "nv50dd5f45",
+  "topic": "parking",
+  "question": "About how much longer than your car should a parallel parking space be?",
+  "options": [
+   "5 feet",
+   "1 foot",
+   "2 feet",
+   "12 feet"
+  ],
+  "answer": 0,
+  "explanation": "Look for about five extra feet.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=49",
+  "sourceLabel": "Nevada Driver Handbook p. 49, Parallel Parking",
+  "sourceQuote": "about 5 feet longer than your car"
+ },
+ {
+  "id": "nv1fcd396e",
+  "topic": "parking",
+  "question": "Where parallel parking is permitted, you may not park within what distance of a fire hydrant?",
+  "options": [
+   "15 feet",
+   "5 feet",
+   "10 feet",
+   "30 feet"
+  ],
+  "answer": 0,
+  "explanation": "15 feet for parallel parking; 20 feet can apply with angle parking.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=50",
+  "sourceLabel": "Nevada Driver Handbook p. 50, No Parking Allowed",
+  "sourceQuote": "Within 15 feet of a fire hydrant in a place where parallel parking is permitted"
+ },
+ {
+  "id": "nvbe572573",
+  "topic": "parking",
+  "question": "How close to a crosswalk may you NOT park?",
+  "options": [
+   "Within 20 feet",
+   "Within 5 feet",
+   "Within 10 feet",
+   "Within 50 feet"
+  ],
+  "answer": 0,
+  "explanation": "No parking on or within 20 feet of a crosswalk.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=50",
+  "sourceLabel": "Nevada Driver Handbook p. 50, No Parking Allowed",
+  "sourceQuote": "On a crosswalk or within 20 feet of a crosswalk"
+ },
+ {
+  "id": "nv6ca3ca49",
+  "topic": "parking",
+  "question": "You may not park within what distance of a traffic control signal at the side of a highway?",
+  "options": [
+   "30 feet",
+   "10 feet",
+   "15 feet",
+   "100 feet"
+  ],
+  "answer": 0,
+  "explanation": "Keep 30 feet clear.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=50",
+  "sourceLabel": "Nevada Driver Handbook p. 50, No Parking Allowed",
+  "sourceQuote": "Within 30 feet of a traffic control signal at the side of a highway"
+ },
+ {
+  "id": "nv77733a78",
+  "topic": "parking",
+  "question": "You may not park within what distance of the nearest rail of a railroad?",
+  "options": [
+   "50 feet",
+   "15 feet",
+   "25 feet",
+   "100 feet"
+  ],
+  "answer": 0,
+  "explanation": "50 feet from the nearest rail.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=50",
+  "sourceLabel": "Nevada Driver Handbook p. 50, No Parking Allowed",
+  "sourceQuote": "Within 50 feet of the nearest rail of a railroad"
+ },
+ {
+  "id": "nvdef0f533",
+  "topic": "parking",
+  "question": "Across the street from a fire station entrance, you may not park within:",
+  "options": [
+   "75 feet of the entrance",
+   "20 feet of the entrance",
+   "30 feet of the entrance",
+   "200 feet of the entrance"
+  ],
+  "answer": 0,
+  "explanation": "20 feet on the station side, 75 feet opposite.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=50",
+  "sourceLabel": "Nevada Driver Handbook p. 50, No Parking Allowed",
+  "sourceQuote": "on the side of a highway opposite the entrance to any fire station, within 75 feet of that entrance"
+ },
+ {
+  "id": "nvae4b324c",
+  "topic": "parking",
+  "question": "Which of these is a place where you may never park?",
+  "options": [
+   "On a bridge or in a highway tunnel",
+   "Beside a curb facing traffic flow",
+   "In a marked angle space",
+   "On a wide residential street"
+  ],
+  "answer": 0,
+  "explanation": "Bridges, elevated structures and tunnels are off limits.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=50",
+  "sourceLabel": "Nevada Driver Handbook p. 50, No Parking Allowed",
+  "sourceQuote": "On any bridge or other elevated structure or within a highway tunnel"
+ },
+ {
+  "id": "nv175c7da9",
+  "topic": "parking",
+  "question": "What is the minimum fine for illegally parking in a space marked with the symbol of access?",
+  "options": [
+   "$250",
+   "$25",
+   "$100",
+   "$1,000"
+  ],
+  "answer": 0,
+  "explanation": "The minimum fine is $250.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=50",
+  "sourceLabel": "Nevada Driver Handbook p. 50, International Symbol of Access",
+  "sourceQuote": "The minimum fine for doing so is $250."
+ },
+ {
+  "id": "nvbc38ca10",
+  "topic": "parking",
+  "question": "When may a disabled parking placard be used for a reserved space?",
+  "options": [
+   "Only when the person it was issued to is driving or riding in the vehicle",
+   "Whenever a family member is running their errands",
+   "Any time the placard is in the car",
+   "Only on weekdays"
+  ],
+  "answer": 0,
+  "explanation": "The placard holder must be in the vehicle.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=50",
+  "sourceLabel": "Nevada Driver Handbook p. 50, International Symbol of Access",
+  "sourceQuote": "is either operating or being transported in the vehicle."
+ },
+ {
+  "id": "nv2d7c6f76",
+  "topic": "emergencies",
+  "question": "Your brakes fail. What should you try first?",
+  "options": [
+   "Pump the brake pedal",
+   "Shift into park",
+   "Turn off the ignition",
+   "Open the door to create drag"
+  ],
+  "answer": 0,
+  "explanation": "Pump, then use the parking brake and a lower gear. Never shift into park.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=58",
+  "sourceLabel": "Nevada Driver Handbook p. 58, Brakes Fail",
+  "sourceQuote": "Try pumping the brake pedal."
+ },
+ {
+  "id": "nv51a66288",
+  "topic": "emergencies",
+  "question": "Your gas pedal sticks and will not release. What should you do?",
+  "options": [
+   "Shift to neutral, brake and pull off to the right",
+   "Shift into park",
+   "Turn the ignition to lock",
+   "Turn off the headlights"
+  ],
+  "answer": 0,
+  "explanation": "Neutral removes drive power. Never shift into park.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=58",
+  "sourceLabel": "Nevada Driver Handbook p. 58, Accelerator Sticks",
+  "sourceQuote": "Shift to neutral."
+ },
+ {
+  "id": "nvdcbb9717",
+  "topic": "emergencies",
+  "question": "A tire blows out. What should you do?",
+  "options": [
+   "Grip the wheel, ease off the gas and do not hit the brakes",
+   "Brake hard immediately",
+   "Swerve to the shoulder at once",
+   "Accelerate to keep control"
+  ],
+  "answer": 0,
+  "explanation": "Slow gradually, then brake gently once under control.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=59",
+  "sourceLabel": "Nevada Driver Handbook p. 59, Blowouts",
+  "sourceQuote": "Ease up on the gas pedal to slow down. Do not hit the brakes!"
+ },
+ {
+  "id": "nv94b0f0a6",
+  "topic": "emergencies",
+  "question": "Your wheels drift onto the shoulder. What should you do?",
+  "options": [
+   "Ease off the gas, regain control, then gently steer back",
+   "Jerk the wheel back onto the pavement",
+   "Brake as hard as you can",
+   "Speed up and steer back"
+  ],
+  "answer": 0,
+  "explanation": "Do not swerve back; return gradually.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=59",
+  "sourceLabel": "Nevada Driver Handbook p. 59, Running Off the Pavement",
+  "sourceQuote": "Do not try to swerve back onto the pavement."
+ },
+ {
+  "id": "nv56d5bf02",
+  "topic": "emergencies",
+  "question": "A vehicle is coming toward you in your lane. What should you do?",
+  "options": [
+   "Slow, sound your horn, flash your lights and move as far right as you safely can",
+   "Swerve into the other driver's empty lane",
+   "Stop in your lane and wait",
+   "Speed up to get past"
+  ],
+  "answer": 0,
+  "explanation": "Never swerve left; the other driver may return to that lane.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=58",
+  "sourceLabel": "Nevada Driver Handbook p. 58, Oncoming Vehicle in Your Lane",
+  "sourceQuote": "slow down, sound your horn, flash your headlights and pull as far to the right as you safely can."
+ },
+ {
+  "id": "nv25d90410",
+  "topic": "emergencies",
+  "question": "Why should you not use water on a vehicle fire?",
+  "options": [
+   "Burning gasoline floats on water and spreads the fire",
+   "Water damages the paint",
+   "Water causes the battery to charge",
+   "Water makes the smoke invisible"
+  ],
+  "answer": 0,
+  "explanation": "Use a chemical extinguisher, sand or dirt.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=58",
+  "sourceLabel": "Nevada Driver Handbook p. 58, Fire",
+  "sourceQuote": "DO NOT USE WATER because burning gasoline will float on water and spread the fire."
+ },
+ {
+  "id": "nv6f26526f",
+  "topic": "emergencies",
+  "question": "After driving through deep water, what should you do?",
+  "options": [
+   "Test your brakes",
+   "Turn off the engine at once",
+   "Drive faster to dry the engine",
+   "Shift into park for a minute"
+  ],
+  "answer": 0,
+  "explanation": "Wet brakes may pull or fail; dry them with light braking in low gear.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=58",
+  "sourceLabel": "Nevada Driver Handbook p. 58, Wet Brakes",
+  "sourceQuote": "You should test your brakes after driving through deep water."
+ },
+ {
+  "id": "nv65e26d38",
+  "topic": "emergencies",
+  "question": "You come to a flooded roadway. What should you do?",
+  "options": [
+   "Turn around and take another route or wait",
+   "Drive through slowly",
+   "Drive through quickly",
+   "Follow a larger vehicle through"
+  ],
+  "answer": 0,
+  "explanation": "Depth and road damage cannot be judged from the car.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=59",
+  "sourceLabel": "Nevada Driver Handbook p. 59, Flash Floods",
+  "sourceQuote": "If you encounter a flooded roadway, don’t attempt to drive through it."
+ },
+ {
+  "id": "nv53dc1787",
+  "topic": "emergencies",
+  "question": "Your car stalls in rising flood water. If you can do so safely, you should:",
+  "options": [
+   "Abandon it immediately and get to higher ground",
+   "Stay inside with the windows closed",
+   "Keep restarting the engine",
+   "Wait on the road beside the car"
+  ],
+  "answer": 0,
+  "explanation": "Rising water can sweep the car and occupants away.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=59",
+  "sourceLabel": "Nevada Driver Handbook p. 59, Flash Floods",
+  "sourceQuote": "abandon it immediately and seek higher ground."
+ },
+ {
+  "id": "nva802d3df",
+  "topic": "emergencies",
+  "question": "In how much water can most vehicles float?",
+  "options": [
+   "2 feet or less",
+   "At least 5 feet",
+   "At least 4 feet",
+   "Only above the roofline"
+  ],
+  "answer": 0,
+  "explanation": "Two feet or less can float most vehicles.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=59",
+  "sourceLabel": "Nevada Driver Handbook p. 59, Flash Floods",
+  "sourceQuote": "Most vehicles can float in 2 feet of water or less."
+ },
+ {
+  "id": "nv78403fd4",
+  "topic": "emergencies",
+  "question": "A crash that police did not investigate must be reported to the DMV (form SR-1) if anyone is injured or damage is at least:",
+  "options": [
+   "$750",
+   "$250",
+   "$500",
+   "$2,500"
+  ],
+  "answer": 0,
+  "explanation": "Report within 10 days if there is injury or $750 or more in damage.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=75",
+  "sourceLabel": "Nevada Driver Handbook p. 75, Financial Responsibility",
+  "sourceQuote": "the crash causes $750 or more in damages or anyone is injured, you must complete and send a Report of Crash Form (SR-1) within 10 days"
+ },
+ {
+  "id": "nvf498b0c3",
+  "topic": "emergencies",
+  "question": "How long do you have to send the DMV a required crash report (SR-1)?",
+  "options": [
+   "10 days",
+   "24 hours",
+   "30 days",
+   "90 days"
+  ],
+  "answer": 0,
+  "explanation": "The deadline is 10 days.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=75",
+  "sourceLabel": "Nevada Driver Handbook p. 75, Financial Responsibility",
+  "sourceQuote": "complete and send a Report of Crash Form (SR-1) within 10 days"
+ },
+ {
+  "id": "nv42f7666a",
+  "topic": "emergencies",
+  "question": "Your minor crash has no injuries and the cars can be moved. What should you do?",
+  "options": [
+   "Move where you do not block traffic, then return to the scene",
+   "Leave and report it later",
+   "Keep the cars exactly where they are",
+   "Drive home and call the other driver"
+  ],
+  "answer": 0,
+  "explanation": "Clear the road but stay with the scene.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=76",
+  "sourceLabel": "Nevada Driver Handbook p. 76, What to Do in a Crash",
+  "sourceQuote": "move to a location that does not obstruct traffic and return to the scene."
+ },
+ {
+  "id": "nv7ded1036",
+  "topic": "emergencies",
+  "question": "You damage an unattended parked car. What must you do?",
+  "options": [
+   "Give the owner your information in person or by leaving a note",
+   "Leave if the damage looks minor",
+   "Wait one week to see if anyone calls",
+   "Tell only your insurer"
+  ],
+  "answer": 0,
+  "explanation": "Leave your name, address, license, registration and insurance information.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=76",
+  "sourceLabel": "Nevada Driver Handbook p. 76, What to Do in a Crash",
+  "sourceQuote": "If the crash involves an unattended vehicle or other property, you must give the owner your name, address, driver license number"
+ },
+ {
+  "id": "nv0c3dbc09",
+  "topic": "alcohol",
+  "question": "What is the legal alcohol concentration limit for most drivers 21 and older?",
+  "options": [
+   ".08%",
+   ".02%",
+   ".05%",
+   ".10%"
+  ],
+  "answer": 0,
+  "explanation": ".08% or more is illegal per se, and you can be convicted at lower levels.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=79",
+  "sourceLabel": "Nevada Driver Handbook p. 79, Driving Under the Influence",
+  "sourceQuote": "if chemical tests show an alcohol concentration of .08% or more"
+ },
+ {
+  "id": "nv2587a65b",
+  "topic": "alcohol",
+  "question": "Can you be convicted of DUI with an alcohol concentration below .08%?",
+  "options": [
+   "Yes",
+   "No",
+   "Only if you are under 25",
+   "Only after a crash"
+  ],
+  "answer": 0,
+  "explanation": ".08% is a guide, not a safe harbor.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=79",
+  "sourceLabel": "Nevada Driver Handbook p. 79, Driving Under the Influence",
+  "sourceQuote": "you can be arrested and convicted with a lower level."
+ },
+ {
+  "id": "nv1adb2c8b",
+  "topic": "alcohol",
+  "question": "You refuse a blood, breath or urine test for DUI. For a first refusal, how long are you ineligible for a license?",
+  "options": [
+   "One year",
+   "30 days",
+   "90 days",
+   "Three years"
+  ],
+  "answer": 0,
+  "explanation": "One year for a first refusal; three years with a prior refusal revocation in seven years.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=79",
+  "sourceLabel": "Nevada Driver Handbook p. 79, Implied Consent",
+  "sourceQuote": "for a period of one year for first offense"
+ },
+ {
+  "id": "nvaccddb26",
+  "topic": "alcohol",
+  "question": "Which can get your driving privilege revoked under Nevada's per se law?",
+  "options": [
+   "Any detectable amount of a controlled substance, or .08% alcohol",
+   "Only an alcohol level over .15%",
+   "Only a crash while drinking",
+   "Only a second positive test"
+  ],
+  "answer": 0,
+  "explanation": "Per se action applies at .08% alcohol or any detectable controlled substance.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=79",
+  "sourceLabel": "Nevada Driver Handbook p. 79, Illegal Per Se",
+  "sourceQuote": "or any detectable amount of a controlled substance, your driving privilege will be revoked."
+ },
+ {
+  "id": "nv12c2e841",
+  "topic": "alcohol",
+  "question": "How long is a license revoked for a first DUI conviction, at minimum?",
+  "options": [
+   "185 days",
+   "30 days",
+   "90 days",
+   "Two years"
+  ],
+  "answer": 0,
+  "explanation": "First offense: at least 185 days, plus fines and jail or community service.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=80",
+  "sourceLabel": "Nevada Driver Handbook p. 80, Penalties for DUI",
+  "sourceQuote": "Driver license revoked for a minimum of 185 days"
+ },
+ {
+  "id": "nvf636207b",
+  "topic": "alcohol",
+  "question": "For a second DUI offense within 7 years, your license is revoked for:",
+  "options": [
+   "One year",
+   "90 days",
+   "185 days",
+   "Five years"
+  ],
+  "answer": 0,
+  "explanation": "Second offense: one year.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=80",
+  "sourceLabel": "Nevada Driver Handbook p. 80, Penalties for DUI",
+  "sourceQuote": "Driver license revoked for one year"
+ },
+ {
+  "id": "nv536b4bbb",
+  "topic": "alcohol",
+  "question": "What is the fine range for a first DUI offense?",
+  "options": [
+   "$400 to $1,000",
+   "$50 to $200",
+   "$2,000 to $5,000",
+   "$5,000 to $10,000"
+  ],
+  "answer": 0,
+  "explanation": "First offense fines run from $400 to $1,000.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=80",
+  "sourceLabel": "Nevada Driver Handbook p. 80, Penalties for DUI",
+  "sourceQuote": "Fine of $400 to $1,000"
+ },
+ {
+  "id": "nvdb4d2c2f",
+  "topic": "alcohol",
+  "question": "How can a DUI offender have driving privileges reinstated immediately?",
+  "options": [
+   "With an ignition interlock license and device, at their own expense",
+   "By paying double the fine",
+   "By attending traffic school once",
+   "By buying extra insurance only"
+  ],
+  "answer": 0,
+  "explanation": "An ignition interlock restriction and device allow immediate reinstatement.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=80",
+  "sourceLabel": "Nevada Driver Handbook p. 80, Ignition Interlock",
+  "sourceQuote": "can be immediately reinstated if a driver license with an ignition interlock restriction is issued"
+ },
+ {
+  "id": "nve172764d",
+  "topic": "alcohol",
+  "question": "Where is it illegal to have an opened alcoholic beverage while a car is being driven?",
+  "options": [
+   "In the driver or passenger areas",
+   "In the living quarters of a motor home",
+   "In the passenger area of a taxi",
+   "In the passenger area of a limousine"
+  ],
+  "answer": 0,
+  "explanation": "Motor home living quarters and buses, limos and taxi passenger areas are exceptions.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=81",
+  "sourceLabel": "Nevada Driver Handbook p. 81, Open container",
+  "sourceQuote": "Nevada’s open container law makes it illegal to have alcoholic beverages which have been opened in the driver or passenger areas when a vehicle is being driven."
+ },
+ {
+  "id": "nvb0e939b6",
+  "topic": "alcohol",
+  "question": "Marijuana is legal for adults in Nevada. What does that mean for driving?",
+  "options": [
+   "It is still unlawful to drive over the legal marijuana blood limits",
+   "Driving after using it is legal",
+   "It is legal if you have no passengers",
+   "It is legal on rural roads"
+  ],
+  "answer": 0,
+  "explanation": "Legalization does not permit drugged driving.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=79",
+  "sourceLabel": "Nevada Driver Handbook p. 79, Marijuana",
+  "sourceQuote": "With the legalization of marijuana in Nevada, it is still unlawful for any person to drive"
+ },
+ {
+  "id": "nv8624420d",
+  "topic": "alcohol",
+  "question": "Which passengers make a DUI sentence worse as an aggravating factor?",
+  "options": [
+   "Passengers under 15",
+   "Passengers over 65",
+   "Any adult passenger",
+   "Passengers under 25"
+  ],
+  "answer": 0,
+  "explanation": "Having a passenger under 15 is an aggravating factor.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=81",
+  "sourceLabel": "Nevada Driver Handbook p. 81, Other DUI Laws",
+  "sourceQuote": "you had passengers under the age of 15 in the vehicle you were driving"
+ },
+ {
+  "id": "nv7503198a",
+  "topic": "alcohol",
+  "question": "Which behavior in another driver is a clue to impairment?",
+  "options": [
+   "Weaving or drifting from side to side",
+   "Signaling every turn",
+   "Stopping at a stop line",
+   "Keeping a steady following distance"
+  ],
+  "answer": 0,
+  "explanation": "Weaving, wide turns and erratic braking are warning signs.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=81",
+  "sourceLabel": "Nevada Driver Handbook p. 81, Clues of impaired driving",
+  "sourceQuote": "Weaving or drifting from one side of the lane or road to another"
+ },
+ {
+  "id": "nv8a50c10b",
+  "topic": "alcohol",
+  "question": "What number can you dial on a cell phone in Nevada to report a suspected drunk driver?",
+  "options": [
+   "*NHP (*647)",
+   "411",
+   "311",
+   "*DMV (*368)"
+  ],
+  "answer": 0,
+  "explanation": "Dial *NHP (*647).",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=81",
+  "sourceLabel": "Nevada Driver Handbook p. 81, Reporting drunk drivers",
+  "sourceQuote": "by dialing *NHP (*647)."
+ },
+ {
+  "id": "nvd35a589a",
+  "topic": "licenses",
+  "question": "A driver under 18 tests at 0.03% alcohol. What can happen to their license?",
+  "options": [
+   "It can be revoked for 185 days",
+   "Nothing, since it is below .08%",
+   "They receive a warning only",
+   "It is restricted to daytime for 30 days"
+  ],
+  "answer": 0,
+  "explanation": "For drivers under 18, 0.02% to under 0.08% can mean a 185-day revocation.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=13",
+  "sourceLabel": "Nevada Driver Handbook p. 13, Young Drivers",
+  "sourceQuote": "Revoked for 185 days if a blood, breath or urine test indicates at least 0.02% but less than 0.08%"
+ },
+ {
+  "id": "nved49f241",
+  "topic": "safe-driving",
+  "question": "How should a trailer be loaded to reduce the risk of rollover?",
+  "options": [
+   "Keep the load as low to the ground as possible",
+   "Stack heavy items on top",
+   "Put all weight on one side",
+   "Put all weight at the very rear"
+  ],
+  "answer": 0,
+  "explanation": "A low, balanced load is safest; slow down in turns.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=69",
+  "sourceLabel": "Nevada Driver Handbook p. 69, Towing",
+  "sourceQuote": "It is very important to distribute the load or cargo so it is as low to the ground as possible."
+ },
+ {
+  "id": "nve26a1c88",
+  "topic": "safe-driving",
+  "question": "When backing with a trailer, which way do you turn the steering wheel to start the trailer turning?",
+  "options": [
+   "Opposite to the direction you want the trailer to go",
+   "The same way as backing a car alone",
+   "Always to the right",
+   "Do not turn it at all"
+  ],
+  "answer": 0,
+  "explanation": "Trailer steering is reversed when backing.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=71",
+  "sourceLabel": "Nevada Driver Handbook p. 71, Backing With a Trailer",
+  "sourceQuote": "When backing with a trailer, turn the steering wheel in the opposite direction."
+ },
+ {
+  "id": "nva9be3c94",
+  "topic": "safe-driving",
+  "question": "Your trailer wheels lock and it starts to swing out. What should you do?",
+  "options": [
+   "Release the brakes to regain traction",
+   "Apply the trailer hand brake",
+   "Brake harder",
+   "Turn sharply the other way"
+  ],
+  "answer": 0,
+  "explanation": "Release the brakes; the trailer hand brake makes it worse.",
+  "source": "nv-handbook",
+  "sourceUrl": "https://dmv.nv.gov/pdfforms/dlbook.pdf#page=74",
+  "sourceLabel": "Nevada Driver Handbook p. 74, Prevent Trailer Skids",
+  "sourceQuote": "Release the brakes to get traction back."
+ }
+]
