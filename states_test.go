@@ -4,6 +4,7 @@ import (
 	"context"
 	"database/sql"
 	"net/http"
+	"os"
 	"path/filepath"
 	"slices"
 	"strings"
@@ -205,5 +206,25 @@ func TestMigrationMarksOldRowsCalifornia(t *testing.T) {
 	}
 	if u, err := st.sessionUser(ctx, tok); err != nil || u.State != "ca" {
 		t.Fatalf("old user: %v %+v", err, u)
+	}
+}
+
+func TestDefaultDBPathKeepsTheFormerDatabase(t *testing.T) {
+	dir := t.TempDir()
+	current, former := filepath.Join(dir, "dmv-practice.db"), filepath.Join(dir, "ca-dmv.db")
+	if got := defaultDBPath(dir); got != current {
+		t.Fatalf("empty directory: %s", got)
+	}
+	if err := os.WriteFile(former, nil, 0o600); err != nil {
+		t.Fatal(err)
+	}
+	if got := defaultDBPath(dir); got != former {
+		t.Fatalf("only the former database exists: %s", got)
+	}
+	if err := os.WriteFile(current, nil, 0o600); err != nil {
+		t.Fatal(err)
+	}
+	if got := defaultDBPath(dir); got != current {
+		t.Fatalf("both exist: %s", got)
 	}
 }

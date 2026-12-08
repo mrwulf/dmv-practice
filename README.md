@@ -1,4 +1,4 @@
-# CA DMV practice
+# DMV practice
 
 A small, phone-first practice app for the Class C written knowledge test, currently for California and Nevada.
 
@@ -25,7 +25,7 @@ All settings are environment variables.
 | `OIDC_ISSUER_URL` | yes | | Provider issuer; discovery runs at `/.well-known/openid-configuration` |
 | `OIDC_CLIENT_ID` | yes | | |
 | `OIDC_CLIENT_SECRET` | no | | Leave empty for a public client (PKCE is always used) |
-| `DB_PATH` | no | `/data/ca-dmv.db` | Needs a writable directory (SQLite WAL) |
+| `DB_PATH` | no | `/data/dmv-practice.db` | Needs a writable directory (SQLite WAL). When unset, an existing `/data/ca-dmv.db` is used if there is no new file |
 | `LISTEN_ADDR` | no | `:8080` | |
 | `OIDC_LOGOUT_PROVIDER` | no | `false` | Set to `true` to also end the provider session on sign-out (see below) |
 | `FULL_EXAM_LENGTH` | no | `36` | Questions in the California full practice exam. The California DMV does not currently publish the real test's length, so adjust to taste. Nevada is fixed at the 25 its DMV publishes |
@@ -34,19 +34,23 @@ In the provider, register the redirect URI `${BASE_URL}/auth/callback` and the s
 
 **Signing out** ends only this app's session and shows a signed-out screen. The provider session stays, so the user's other apps stay signed in. The "Sign in again" button asks the provider for `prompt=select_account` (when it advertises that value), so the provider asks which account to use and a different user can sign in on the same phone. To also end the provider session, which signs the user out of every app that uses it, set `OIDC_LOGOUT_PROVIDER=true` and register `${BASE_URL}/` as a post-logout redirect URI; the browser is then sent to the provider's `end_session_endpoint` (found through discovery) with the ID token.
 
+## Upgrading from ca-dmv
+
+The app was called `ca-dmv`. Point the deployment at the new image, `ghcr.io/mrwulf/dmv-practice`, and keep the same `/data` volume. History carries over: users and tests are marked California, and the old database file is picked up. If you set `DB_PATH` yourself, keep it as it is. The binary in the image is now `/dmv-practice`. `BASE_URL` and the OIDC client do not need to change.
+
 ## Run
 
 ```sh
-docker run -d --name ca-dmv -p 8080:8080 -v ca-dmv-data:/data \
+docker run -d --name dmv-practice -p 8080:8080 -v dmv-practice-data:/data \
   -e BASE_URL=https://dmv.example.com \
   -e OIDC_ISSUER_URL=https://id.example.com \
   -e OIDC_CLIENT_ID=... \
-  ghcr.io/mrwulf/ca-dmv:edge
+  ghcr.io/mrwulf/dmv-practice:edge
 ```
 
 Kubernetes notes: run as non-root (uid/gid 65532), `readOnlyRootFilesystem: true` works, mount a PVC at `/data` with `fsGroup: 65532`, use `/healthz` for probes, and keep **one replica** (SQLite). Back up the PVC if you care about history.
 
-Images are published to `ghcr.io/mrwulf/ca-dmv` for `linux/amd64` and `linux/arm64`: `edge` follows `main`, and a `vX.Y.Z` tag publishes `X.Y.Z` and `X.Y`.
+Images are published to `ghcr.io/mrwulf/dmv-practice` for `linux/amd64` and `linux/arm64`: `edge` follows `main`, and a `vX.Y.Z` tag publishes `X.Y.Z` and `X.Y`.
 
 ## Develop
 

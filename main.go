@@ -17,6 +17,7 @@ import (
 	"os"
 	"os/signal"
 	"path"
+	"path/filepath"
 	"runtime/debug"
 	"slices"
 	"strconv"
@@ -80,7 +81,7 @@ func loadConfig() (config, error) {
 	c := config{
 		listen:       envOr("LISTEN_ADDR", ":8080"),
 		baseURL:      strings.TrimRight(os.Getenv("BASE_URL"), "/"),
-		dbPath:       envOr("DB_PATH", "/data/ca-dmv.db"),
+		dbPath:       envOr("DB_PATH", defaultDBPath("/data")),
 		issuer:       os.Getenv("OIDC_ISSUER_URL"),
 		clientID:     os.Getenv("OIDC_CLIENT_ID"),
 		clientSecret: os.Getenv("OIDC_CLIENT_SECRET"), // optional: leave empty for a public PKCE client
@@ -106,6 +107,18 @@ func loadConfig() (config, error) {
 	}
 	c.secure = u.Scheme == "https"
 	return c, nil
+}
+
+// defaultDBPath keeps using a database created under the app's former name, ca-dmv, so that renaming
+// the app does not hide anyone's history.
+func defaultDBPath(dir string) string {
+	current, former := filepath.Join(dir, "dmv-practice.db"), filepath.Join(dir, "ca-dmv.db")
+	if _, err := os.Stat(current); errors.Is(err, fs.ErrNotExist) {
+		if _, err := os.Stat(former); err == nil {
+			return former
+		}
+	}
+	return current
 }
 
 func envOr(k, def string) string {
