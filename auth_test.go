@@ -99,7 +99,7 @@ func TestLoginFlow(t *testing.T) {
 	app.Start()
 	defer app.Close()
 	cfg := config{issuer: idp.srv.URL, clientID: "cid", baseURL: app.URL}
-	s := &server{cfg: cfg, st: st, auth: &authn{cfg: cfg, st: st}}
+	s := &server{cfg: cfg, st: st, auth: &authn{cfg: cfg, st: st}, catalog: testCatalog(t)}
 	handler = s.routes()
 
 	jar, _ := cookiejar.New(nil)
@@ -138,7 +138,7 @@ func TestCallbackRejectsForeignState(t *testing.T) {
 	idp := newFakeIdP(t, "cid")
 	st, _ := openStore(filepath.Join(t.TempDir(), "t.db"))
 	cfg := config{issuer: idp.srv.URL, clientID: "cid", baseURL: "http://localhost"}
-	s := &server{cfg: cfg, st: st, auth: &authn{cfg: cfg, st: st}}
+	s := &server{cfg: cfg, st: st, auth: &authn{cfg: cfg, st: st}, catalog: testCatalog(t)}
 	h := s.routes()
 
 	// A flow started in one browser must not complete in another that lacks the state cookie.
@@ -168,7 +168,7 @@ func authApp(t *testing.T, idp *fakeIdP, tweak func(*config)) (appURL string, cl
 	if tweak != nil {
 		tweak(&cfg)
 	}
-	s := &server{cfg: cfg, st: st, auth: &authn{cfg: cfg, st: st}}
+	s := &server{cfg: cfg, st: st, auth: &authn{cfg: cfg, st: st}, catalog: testCatalog(t)}
 	handler = s.routes()
 	jar, _ := cookiejar.New(nil)
 	return app.URL, &http.Client{Jar: jar}

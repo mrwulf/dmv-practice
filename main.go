@@ -28,9 +28,6 @@ import (
 //go:embed web
 var webFS embed.FS
 
-//go:embed questions/ca/questions.json
-var questionsJSON []byte
-
 // Set at build time with -ldflags "-X main.version=... -X main.commit=...". A plain `go build` inside
 // a git checkout falls back to the VCS information Go embeds.
 var (
@@ -119,14 +116,11 @@ func envOr(k, def string) string {
 }
 
 type server struct {
-	cfg  config
-	st   *store
-	auth *authn
-	bank []question
-	byID map[string]question
+	cfg     config
+	st      *store
+	auth    *authn
+	catalog *catalog
 }
-
-func (s *server) lengths() []int { return []int{quickExamLength, s.cfg.fullLength} }
 
 func main() {
 	if err := run(); err != nil {
@@ -140,21 +134,15 @@ func run() error {
 	if err != nil {
 		return err
 	}
-	bank, err := loadBank(questionsJSON)
+	cat, err := loadCatalog(cfg.fullLength)
 	if err != nil {
-		return fmt.Errorf("question bank: %w", err)
+		return err
 	}
 	st, err := openStore(cfg.dbPath)
 	if err != nil {
 		return fmt.Errorf("open database: %w", err)
 	}
-	if cfg.fullLength > len(bank) {
-		return fmt.Errorf("FULL_EXAM_LENGTH %d is more than the %d questions available", cfg.fullLength, len(bank))
-	}
-	s := &server{cfg: cfg, st: st, auth: &authn{cfg: cfg, st: st}, bank: bank, byID: map[string]question{}}
-	for _, q := range bank {
-		s.byID[q.ID] = q
-	}
+	s := &server{cfg: cfg, st: st, auth: &authn{cfg: cfg, st: st}, catalog: cat}
 
 	ctx, stop := signal.NotifyContext(context.Background(), syscall.SIGINT, syscall.SIGTERM)
 	defer stop()
@@ -186,7 +174,7 @@ func run() error {
 		srv.Shutdown(shutdown)
 	}()
 	ver, sha := buildLabel(version, commit)
-	slog.Info("listening", "addr", cfg.listen, "questions", len(bank), "version", ver, "commit", sha)
+	slog.Info("listening", "addr", cfg.listen, "questions", len(cat.byID), "version", ver, "commit", sha)
 	if err = srv.ListenAndServe(); !errors.Is(err, http.ErrServerClosed) {
 		return err
 	}
@@ -200,6 +188,7 @@ func (s *server) routes() http.Handler {
 	mux.HandleFunc("GET /auth/callback", s.auth.callback)
 	mux.Handle("POST /auth/logout", s.sameOrigin(http.HandlerFunc(s.auth.logout)))
 	mux.Handle("GET /api/me", s.api(s.me))
+	mux.Handle("PUT /api/state", s.api(s.setState))
 	mux.Handle("POST /api/exams", s.api(s.createExam))
 	mux.Handle("GET /api/exams/{id}", s.api(s.getExam))
 	mux.Handle("DELETE /api/exams/{id}", s.api(s.deleteExam))
@@ -294,26 +283,49 @@ func writeJSON(w http.ResponseWriter, status int, v any) {
 	json.NewEncoder(w).Encode(v)
 }
 
+func decodeBody(r *http.Request, v any) error {
+	if err := json.NewDecoder(r.Body).Decode(v); err != nil {
+		return errBadRequest
+	}
+	return nil
+}
+
 func (s *server) me(w http.ResponseWriter, r *http.Request, u user) error {
-	active, err := s.st.activeExam(r.Context(), u.Sub)
+	b, err := s.catalog.requested("", u)
+	if err != nil {
+		return err
+	}
+	active, err := s.st.activeExam(r.Context(), u.Sub, b.Code)
 	if err != nil {
 		return err
 	}
 	ver, sha := buildLabel(version, commit)
 	writeJSON(w, http.StatusOK, map[string]any{
-		"name": firstName(u.Name), "active_exam": active, "lengths": s.lengths(),
+		"name": firstName(u.Name), "active_exam": active, "lengths": b.lengths(),
+		"state": b.Code, "states": s.catalog.states,
 		"pass_percent": passPercent, "version": ver, "commit": sha,
 	})
 	return nil
 }
 
+// sourceView says where an answer comes from, and for questions copied from an official quiz, where
+// the question itself comes from. It is only sent once the question is answered.
 type sourceView struct {
-	URL   string `json:"source_url,omitempty"`
-	Label string `json:"source_label,omitempty"`
+	URL         string `json:"source_url,omitempty"`
+	Label       string `json:"source_label,omitempty"`
+	Quote       string `json:"source_quote,omitempty"`
+	OriginURL   string `json:"origin_url,omitempty"`
+	OriginLabel string `json:"origin_label,omitempty"`
+}
+
+func sourceOf(q question) sourceView {
+	return sourceView{URL: q.SourceURL, Label: q.SourceLabel, Quote: q.SourceQuote, OriginURL: q.OriginURL, OriginLabel: q.OriginLabel}
 }
 
 type questionView struct {
 	questionPublic
+	// State is set on single-question practice, where no exam says which state it is.
+	State        string `json:"state,omitempty"`
 	Pos          int    `json:"pos"`
 	Chosen       *int   `json:"chosen,omitempty"`
 	CorrectIndex *int   `json:"correct_index,omitempty"`
@@ -325,6 +337,7 @@ type questionView struct {
 
 type examView struct {
 	ID         string         `json:"id"`
+	State      string         `json:"state"`
 	Total      int            `json:"total"`
 	Topic      string         `json:"topic,omitempty"`
 	Mastery    *examMastery   `json:"mastery,omitempty"`
@@ -341,14 +354,14 @@ func publicQuestion(q question) questionPublic {
 
 // viewExam hides the answer and explanation of every question that has not been answered yet.
 func viewExam(e *exam) examView {
-	v := examView{ID: e.ID, Topic: e.Topic, Total: e.Total, PassNeeded: passNeeded(e.Total), Correct: e.Correct,
+	v := examView{ID: e.ID, State: e.State, Topic: e.Topic, Total: e.Total, PassNeeded: passNeeded(e.Total), Correct: e.Correct,
 		Finished: e.FinishedAt != nil, FinishedAt: e.FinishedAt}
 	for i, q := range e.Questions {
 		qv := questionView{questionPublic: publicQuestion(q), Pos: i}
 		if a, ok := e.Answers[i]; ok {
 			chosen, correct := a.Chosen, q.Answer
 			qv.Chosen, qv.CorrectIndex, qv.Explanation = &chosen, &correct, q.Explanation
-			qv.sourceView = sourceView{URL: q.SourceURL, Label: q.SourceLabel}
+			qv.sourceView = sourceOf(q)
 			qv.ExplainImage, qv.ExplainImageAlt = q.ExplainImage, q.ExplainImageAlt
 		}
 		v.Questions = append(v.Questions, qv)
@@ -366,15 +379,20 @@ func (s *server) createExam(w http.ResponseWriter, r *http.Request, u user) erro
 	var body struct {
 		Length int    `json:"length"`
 		Topic  string `json:"topic"`
+		State  string `json:"state"`
 	}
-	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
-		return errBadRequest
+	if err := decodeBody(r, &body); err != nil {
+		return err
 	}
-	pool, length := s.bank, body.Length
+	b, err := s.catalog.requested(body.State, u)
+	if err != nil {
+		return err
+	}
+	pool, length := b.questions, body.Length
 	if body.Topic != "" {
 		// A focused test: quick-test length, drawn only from the chosen category.
 		pool, length = nil, quickExamLength
-		for _, q := range s.bank {
+		for _, q := range b.questions {
 			if q.Topic == body.Topic {
 				pool = append(pool, q)
 			}
@@ -382,14 +400,14 @@ func (s *server) createExam(w http.ResponseWriter, r *http.Request, u user) erro
 		if len(pool) == 0 {
 			return errBadRequest
 		}
-	} else if !slices.Contains(s.lengths(), length) {
+	} else if !slices.Contains(b.lengths(), length) {
 		return errBadRequest
 	}
-	seen, err := s.st.latestAnswers(r.Context(), u.Sub)
+	seen, err := s.st.latestAnswers(r.Context(), u.Sub, b.Code)
 	if err != nil {
 		return err
 	}
-	id, err := s.st.createExam(r.Context(), u.Sub, buildExamFor(pool, length, seen), body.Topic)
+	id, err := s.st.createExam(r.Context(), u.Sub, buildExamFor(pool, length, seen), body.Topic, b.Code)
 	if err != nil {
 		return err
 	}
@@ -408,7 +426,7 @@ type examMastery struct {
 	NewTopics []string `json:"new_topics,omitempty"`
 }
 
-func (s *server) examMastery(ctx context.Context, sub, examID string) (*examMastery, error) {
+func (s *server) examMastery(ctx context.Context, b *stateBank, sub, examID string) (*examMastery, error) {
 	beforeAnswers, err := s.st.masteryAsOf(ctx, sub, examID, false)
 	if err != nil {
 		return nil, err
@@ -417,7 +435,7 @@ func (s *server) examMastery(ctx context.Context, sub, examID string) (*examMast
 	if err != nil {
 		return nil, err
 	}
-	before, after := s.mastery(beforeAnswers), s.mastery(afterAnswers)
+	before, after := b.mastery(beforeAnswers), b.mastery(afterAnswers)
 	m := &examMastery{BeforePct: before.Mastered * 100 / max(before.Total, 1), AfterPct: after.Mastered * 100 / max(after.Total, 1)}
 	was := map[string]bool{}
 	for _, t := range before.Topics {
@@ -438,7 +456,11 @@ func (s *server) getExam(w http.ResponseWriter, r *http.Request, u user) error {
 	}
 	v := viewExam(e)
 	if v.Finished {
-		if v.Mastery, err = s.examMastery(r.Context(), u.Sub, e.ID); err != nil {
+		b, ok := s.catalog.state(e.State)
+		if !ok {
+			return errNotFound
+		}
+		if v.Mastery, err = s.examMastery(r.Context(), b, u.Sub, e.ID); err != nil {
 			return err
 		}
 	}
@@ -462,21 +484,25 @@ func (s *server) answer(w http.ResponseWriter, r *http.Request, u user) error {
 }
 
 func (s *server) stats(w http.ResponseWriter, r *http.Request, u user) error {
-	exams, topics, err := s.st.stats(r.Context(), u.Sub)
+	b, err := s.catalog.requested(r.URL.Query().Get("state"), u)
 	if err != nil {
 		return err
 	}
-	latest, err := s.st.latestAnswers(r.Context(), u.Sub)
+	exams, topics, err := s.st.stats(r.Context(), u.Sub, b.Code)
+	if err != nil {
+		return err
+	}
+	latest, err := s.st.latestAnswers(r.Context(), u.Sub, b.Code)
 	if err != nil {
 		return err
 	}
 	writeJSON(w, http.StatusOK, map[string]any{
-		"exams": exams, "topics": topics, "pass_percent": passPercent, "mastery": s.mastery(latest),
+		"state": b.Code, "exams": exams, "topics": topics, "pass_percent": passPercent, "mastery": b.mastery(latest),
 	})
 	return nil
 }
 
-// The leaderboard is an unlinked page that any signed-in user can open. Users are identified in its
+// The leaderboard is a page, one per state, that any signed-in user can open. Users are identified in its
 // URLs by a hash of their OIDC subject, never the subject itself, and no test ids are ever returned,
 // so another user's individual tests cannot be opened.
 
@@ -519,21 +545,25 @@ type boardUser struct {
 }
 
 func (s *server) leaderboard(w http.ResponseWriter, r *http.Request, u user) error {
-	rows, err := s.st.leaderboardRows(r.Context())
+	b, err := s.catalog.requested(r.URL.Query().Get("state"), u)
+	if err != nil {
+		return err
+	}
+	rows, err := s.st.leaderboardRows(r.Context(), b.Code)
 	if err != nil {
 		return err
 	}
 	users := []boardUser{}
 	for _, row := range rows {
-		latest, err := s.st.latestAnswers(r.Context(), row.Sub)
+		latest, err := s.st.latestAnswers(r.Context(), row.Sub, b.Code)
 		if err != nil {
 			return err
 		}
-		avg, err := s.st.avgRecentScore(r.Context(), row.Sub, 5)
+		avg, err := s.st.avgRecentScore(r.Context(), row.Sub, b.Code, 5)
 		if err != nil {
 			return err
 		}
-		m := s.mastery(latest)
+		m := b.mastery(latest)
 		users = append(users, boardUser{
 			Ref: boardRef(row.Sub), Name: firstName(row.Name), You: row.Sub == u.Sub, AvgPct: avg,
 			MasteryPct: m.Mastered * 100 / max(m.Total, 1), Mastered: m.Mastered, Total: m.Total,
@@ -541,7 +571,7 @@ func (s *server) leaderboard(w http.ResponseWriter, r *http.Request, u user) err
 		})
 	}
 	slices.SortStableFunc(users, func(a, b boardUser) int { return b.AvgPct - a.AvgPct })
-	writeJSON(w, http.StatusOK, map[string]any{"users": users})
+	writeJSON(w, http.StatusOK, map[string]any{"state": b.Code, "states": s.catalog.states, "users": users})
 	return nil
 }
 
@@ -555,7 +585,11 @@ type boardExam struct {
 }
 
 func (s *server) leaderboardUser(w http.ResponseWriter, r *http.Request, u user) error {
-	rows, err := s.st.leaderboardRows(r.Context())
+	b, err := s.catalog.requested(r.URL.Query().Get("state"), u)
+	if err != nil {
+		return err
+	}
+	rows, err := s.st.leaderboardRows(r.Context(), b.Code)
 	if err != nil {
 		return err
 	}
@@ -568,11 +602,11 @@ func (s *server) leaderboardUser(w http.ResponseWriter, r *http.Request, u user)
 	if target == nil {
 		return errNotFound
 	}
-	exams, topics, err := s.st.stats(r.Context(), target.Sub)
+	exams, topics, err := s.st.stats(r.Context(), target.Sub, b.Code)
 	if err != nil {
 		return err
 	}
-	latest, err := s.st.latestAnswers(r.Context(), target.Sub)
+	latest, err := s.st.latestAnswers(r.Context(), target.Sub, b.Code)
 	if err != nil {
 		return err
 	}
@@ -582,7 +616,7 @@ func (s *server) leaderboardUser(w http.ResponseWriter, r *http.Request, u user)
 	}
 	writeJSON(w, http.StatusOK, map[string]any{
 		"name": firstName(target.Name), "you": target.Sub == u.Sub, "exams": public, "topics": topics,
-		"pass_percent": passPercent, "mastery": s.mastery(latest),
+		"state": b.Code, "pass_percent": passPercent, "mastery": b.mastery(latest),
 	})
 	return nil
 }
@@ -605,10 +639,12 @@ type masteryView struct {
 // correct answers (a missed question needs masteryStreak right answers in a row), as missed while
 // it still owes some, and as unseen when they have not answered it. Questions no longer in the
 // bank are ignored.
-func (s *server) mastery(latest progress) masteryView {
-	v := masteryView{Total: len(s.bank)}
+func (b *stateBank) mastery(latest progress) masteryView {
+	v := masteryView{Total: len(b.questions)}
 	perTopic := map[string]*topicMastery{}
-	for _, q := range s.bank {
+	topicOf := map[string]string{}
+	for _, q := range b.questions {
+		topicOf[q.ID] = q.Topic
 		t, ok := perTopic[q.Topic]
 		if !ok {
 			t = &topicMastery{Topic: q.Topic}
@@ -617,13 +653,13 @@ func (s *server) mastery(latest progress) masteryView {
 		t.Total++
 	}
 	for qid, left := range latest {
-		q, inBank := s.byID[qid]
+		topic, inBank := topicOf[qid]
 		if !inBank {
 			continue
 		}
 		if left == 0 {
 			v.Mastered++
-			perTopic[q.Topic].Mastered++
+			perTopic[topic].Mastered++
 		} else {
 			v.Missed++
 		}
@@ -647,17 +683,17 @@ func (s *server) deleteExam(w http.ResponseWriter, r *http.Request, u user) erro
 // Single-question practice, reachable by link (#/q/<id>). Nothing here is recorded in exam stats.
 
 func (s *server) getQuestion(w http.ResponseWriter, r *http.Request, u user) error {
-	q, ok := s.byID[r.PathValue("id")]
+	q, ok := s.catalog.byID[r.PathValue("id")]
 	if !ok {
 		return errNotFound
 	}
-	writeJSON(w, http.StatusOK, questionView{questionPublic: publicQuestion(shuffledCopy(q))})
+	writeJSON(w, http.StatusOK, questionView{questionPublic: publicQuestion(shuffledCopy(q)), State: s.catalog.stateOf[q.ID]})
 	return nil
 }
 
 // checkQuestion takes the option text the user picked, so the shuffled order needs no server state.
 func (s *server) checkQuestion(w http.ResponseWriter, r *http.Request, u user) error {
-	q, ok := s.byID[r.PathValue("id")]
+	q, ok := s.catalog.byID[r.PathValue("id")]
 	if !ok {
 		return errNotFound
 	}
@@ -667,11 +703,14 @@ func (s *server) checkQuestion(w http.ResponseWriter, r *http.Request, u user) e
 	if err := json.NewDecoder(r.Body).Decode(&body); err != nil || !slices.Contains(q.Options, body.Answer) {
 		return errBadRequest
 	}
-	writeJSON(w, http.StatusOK, map[string]any{
-		"correct": body.Answer == q.Options[q.Answer], "correct_answer": q.Options[q.Answer], "explanation": q.Explanation,
-		"source_url": q.SourceURL, "source_label": q.SourceLabel,
-		"explain_image": q.ExplainImage, "explain_image_alt": q.ExplainImageAlt,
-	})
+	writeJSON(w, http.StatusOK, struct {
+		Correct         bool   `json:"correct"`
+		CorrectAnswer   string `json:"correct_answer"`
+		Explanation     string `json:"explanation"`
+		ExplainImage    string `json:"explain_image"`
+		ExplainImageAlt string `json:"explain_image_alt"`
+		sourceView
+	}{body.Answer == q.Options[q.Answer], q.Options[q.Answer], q.Explanation, q.ExplainImage, q.ExplainImageAlt, sourceOf(q)})
 	return nil
 }
 

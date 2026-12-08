@@ -17,6 +17,7 @@ const TOPICS = {
 const topicName = (t) => TOPICS[t] || t;
 
 const app = document.getElementById("app");
+const menubar = document.getElementById("menubar");
 
 // Sign images were once cached for 24 hours under fixed names. The server now revalidates them with
 // ETags, but this query string makes every device fetch the revised artwork once, right away.
@@ -107,7 +108,7 @@ function show(...nodes) {
 function showError(err) {
   show(h("div", { class: "card stack" },
     h("p", {}, "Something went wrong. ", err && err.message ? err.message : ""),
-    h("button", { onclick: () => route() }, "Try again")));
+    h("button", { onclick: () => navigate() }, "Try again")));
 }
 
 const pct = (c, t) => (t ? Math.round((100 * c) / t) : 0);
@@ -263,10 +264,13 @@ const navLink = (text, href) => h("a", { class: "navlink", href }, text);
 const navButton = (text, onclick) => h("button", { class: "navlink", onclick }, text);
 const homeLink = () => navLink("Home", "#/");
 
-// questionLinks is a small expander under a question: its handbook source (once the answer is
-// revealed) and a link to the question that copies itself when clicked. state needs source_url and
-// source_label.
-function questionLinks(qid, state, revealed) {
+const externalLink = (url, text) => h("a", { href: url, target: "_blank", rel: "noopener noreferrer" }, text);
+const isHttps = (url) => !!url && url.startsWith("https://");
+
+// questionLinks is a small expander under a question: its sources (once the answer is revealed) and
+// a link to the question that copies itself when clicked. src holds the server's source_* and
+// origin_* fields.
+function questionLinks(qid, src, revealed) {
   const url = `${location.origin}/#/q/${qid}`;
   const link = h("a", { href: url }, "Link to this question");
   const status = h("span", {});
@@ -281,19 +285,53 @@ function questionLinks(qid, state, revealed) {
   });
   const parts = [];
   if (revealed) {
-    parts.push(state.source_url && state.source_url.startsWith("https://")
-      ? h("span", {}, "Source: ", h("a", { href: state.source_url, target: "_blank", rel: "noopener noreferrer" }, state.source_label || "Driver Handbook"))
+    parts.push(isHttps(src.source_url)
+      ? h("span", {}, "Source: ", externalLink(src.source_url, src.source_label || "Driver Handbook"))
       : h("span", {}, "No handbook source found"));
+    if (isHttps(src.origin_url)) parts.push(h("span", {}, "Question from: ", externalLink(src.origin_url, src.origin_label || src.origin_url)));
   }
   parts.push(h("span", {}, link, status));
   return h("details", { class: "linkbox" }, h("summary", {}, "Source and link"),
+    revealed && src.source_quote ? h("blockquote", {}, src.source_quote) : null,
     h("p", {}, parts.flatMap((x, i) => (i ? [" · ", x] : [x]))));
+}
+
+// ---------- State switching ----------
+
+// The signed-in user's name, state and the list of states, as last returned by /api/me.
+let session = null;
+
+async function loadSession() {
+  session = await api("/api/me");
+  drawMenubar();
+  return session;
+}
+
+const stateName = (states, code) => states.find((s) => s.code === code)?.name || code.toUpperCase();
+
+function stateButtons(states, current, onPick) {
+  return h("div", { class: "segmented", role: "group", "aria-label": "State" }, states.map((s) =>
+    h("button", { "aria-pressed": String(s.code === current), onclick: () => s.code !== current && onPick(s.code) }, s.name)));
+}
+
+function drawMenubar() {
+  if (!session) return;
+  menubar.replaceChildren(stateButtons(session.states, session.state, (code) => switchState(code).catch(showError)));
+}
+
+async function switchState(code) {
+  await send("PUT", "/api/state", { state: code });
+  await loadSession();
+  // A test or question belongs to one state, so leave it; Home and My stats just redraw.
+  if (["", "#/", "#/progress"].includes(location.hash)) navigate();
+  else location.hash = "#/";
 }
 
 // ---------- Home ----------
 
 async function home() {
-  const [me, stats] = await Promise.all([api("/api/me"), api("/api/stats")]);
+  const [me, stats] = await Promise.all([loadSession(), api("/api/stats")]);
+  const state = me.states.find((s) => s.code === me.state);
   const exams = stats.exams;
   const last5 = exams.slice(-5);
   const avg = last5.length ? Math.round(last5.reduce((s, e) => s + pct(e.correct, e.total), 0) / last5.length) : null;
@@ -308,7 +346,7 @@ async function home() {
 
   show(
     h("div", { class: "topbar" },
-      h("div", {}, h("h1", {}, "CA DMV practice"), h("span", { class: "muted" }, `Hi, ${me.name}`)),
+      h("div", {}, h("h1", {}, "DMV practice"), h("span", { class: "muted" }, `Hi, ${me.name}`)),
       navButton("Sign out", logout)),
     active && h("div", { class: "card stack" },
       h("strong", {}, "Exam in progress"),
@@ -317,7 +355,9 @@ async function home() {
     h("div", { class: "card stack" },
       h("button", { onclick: () => start(full).catch(showError) }, `Full practice exam (${full} questions)`),
       h("button", { class: "secondary", onclick: () => start(quick).catch(showError) }, `Quick quiz (${quick} questions)`),
-      h("p", { class: "muted center" }, `The DMV pass mark is ${me.pass_percent}%. The number of questions on the real test may differ from this practice exam.`)),
+      h("p", { class: "muted center" }, `The ${state.name} DMV pass mark is ${me.pass_percent}%. ` + (state.length_published
+        ? `The DMV publishes ${state.full_length} questions for the real test.`
+        : "The number of questions on the real test may differ from this practice exam."))),
     streakCard(exams),
     h("div", { class: "card stack" },
       h("div", { class: "stats" },
@@ -328,8 +368,9 @@ async function home() {
         h("a", { class: "btn secondary", href: "#/progress" }, "My stats"),
         h("a", { class: "btn secondary", href: "#/leaderboard" }, "Leaderboard"))),
     h("p", { class: "footer muted center" }, [me.version, me.commit].filter(Boolean).join(" · ")),
-    h("p", { class: "footer muted center" }, "Handbook illustrations: California Driver's Handbook, California Department of Motor Vehicles, licensed under ",
-      h("a", { href: "https://creativecommons.org/licenses/by-nc/4.0/", target: "_blank", rel: "noopener noreferrer" }, "CC BY-NC 4.0"), "."),
+    h("p", { class: "footer muted center" }, `Unofficial study aid, not affiliated with the ${state.name} DMV.`),
+    state.code === "ca" && h("p", { class: "footer muted center" }, "Handbook illustrations: California Driver's Handbook, California Department of Motor Vehicles, licensed under ",
+      externalLink("https://creativecommons.org/licenses/by-nc/4.0/", "CC BY-NC 4.0"), "."),
   );
 }
 
@@ -425,11 +466,12 @@ function drawQuestion(view, pos, answered, onNext) {
 // ---------- Results ----------
 
 async function results(id) {
-  const [view, stats] = await Promise.all([api(`/api/exams/${id}`), api("/api/stats")]);
+  const view = await api(`/api/exams/${id}`);
   if (!view.finished) {
     location.hash = `#/exam/${id}`;
     return;
   }
+  const stats = await api(`/api/stats?state=${view.state}`);
   const passed = view.correct >= view.pass_needed;
   const perfect = view.correct === view.total;
   const byTopic = {};
@@ -441,7 +483,7 @@ async function results(id) {
   const missed = view.questions.filter((q) => q.chosen !== q.correct_index);
   const chips = achievements(view, stats.exams);
   const again = async (length) => {
-    const e = await api("/api/exams", { length });
+    const e = await api("/api/exams", { length, state: view.state });
     location.hash = `#/exam/${e.id}`;
   };
 
@@ -457,13 +499,14 @@ async function results(id) {
     h("div", { class: "stack" },
       h("button", { onclick: () => again(view.total).catch(showError) }, "Take another one"),
       h("button", { class: "secondary", onclick: () => (location.hash = "#/progress") }, "My stats")),
+    session && view.state !== session.state && h("p", { class: "muted center" }, `This was a ${stateName(session.states, view.state)} test.`),
     h("h2", {}, "By topic"),
     Object.entries(byTopic).sort((a, b) => a[1].c / a[1].n - b[1].c / b[1].n).map(([t, s]) =>
       h("div", { class: "topic" },
         h("div", { class: "row" },
           h("span", { class: "grow" }, topicName(t)),
           h("span", { class: "muted" }, `${s.c}/${s.n}`),
-          s.c < s.n ? h("button", { class: "secondary small", onclick: () => startTopicTest(t).catch(showError) }, "Focused test") : null),
+          s.c < s.n ? h("button", { class: "secondary small", onclick: () => startTopicTest(t, view.state).catch(showError) }, "Focused test") : null),
         bar(pct(s.c, s.n), accuracyClass(pct(s.c, s.n))))),
     missed.length > 0 && h("h2", {}, `Review missed questions (${missed.length})`),
     missed.map((q) =>
@@ -530,43 +573,48 @@ const BOARD_SORTS = {
   name: ["Name", (a, b) => a.name.localeCompare(b.name)],
 };
 
-async function leaderboard(sort) {
-  const { users } = await api("/api/leaderboard");
+// The board is for one state at a time; viewing another does not change the user's own state.
+const boardPath = (state, ...rest) => ["#/leaderboard", state, ...rest].join("/");
+
+async function leaderboard(code, sort) {
+  const { users, states, state } = await api(`/api/leaderboard${code ? `?state=${encodeURIComponent(code)}` : ""}`);
   const key = BOARD_SORTS[sort] ? sort : "avg";
   const rows = [...users].sort((a, b) => BOARD_SORTS[key][1](a, b) || a.name.localeCompare(b.name));
   show(
     h("div", { class: "topbar" }, h("h1", {}, "Leaderboard"), homeLink()),
+    stateButtons(states, state, (next) => (location.hash = boardPath(next, key))),
     h("div", { class: "sorts" }, Object.entries(BOARD_SORTS).map(([k, [label]]) =>
-      h("a", { class: k === key ? "chip on" : "chip", href: `#/leaderboard/sort/${k}`, "aria-current": k === key ? "true" : null }, label))),
+      h("a", { class: k === key ? "chip on" : "chip", href: boardPath(state, k), "aria-current": k === key ? "true" : null }, label))),
     rows.length ? h("div", { class: "list" }, rows.map((u, i) =>
-      h("a", { href: `#/leaderboard/${u.ref}` },
+      h("a", { href: boardPath(state, "user", u.ref) },
         h("span", { class: "when" }, `${i + 1}. ${u.name}${u.you ? " (you)" : ""}`,
           h("span", { class: "muted sub" }, `${u.tests} ${u.tests === 1 ? "test" : "tests"} · last ${fmtDate(u.last_at)}`)),
         h("span", { class: "result" }, `${u.avg_pct}% avg`,
           h("span", { class: "muted sub" }, `${u.mastery_pct}% mastered`))))) :
-      h("div", { class: "card" }, h("p", {}, "Nobody has finished a test yet.")),
+      h("div", { class: "card" }, h("p", {}, `Nobody has finished a ${stateName(states, state)} test yet.`)),
   );
 }
 
-async function leaderboardUser(ref) {
-  const d = await api(`/api/leaderboard/${encodeURIComponent(ref)}`);
+async function leaderboardUser(code, ref) {
+  const d = await api(`/api/leaderboard/${encodeURIComponent(ref)}?state=${encodeURIComponent(code)}`);
   const title = d.you ? `${d.name} (you)` : d.name;
   show(
-    h("div", { class: "topbar" }, h("h1", {}, title), navLink("← Leaderboard", "#/leaderboard")),
+    h("div", { class: "topbar" }, h("h1", {}, title), navLink("← Leaderboard", boardPath(d.state))),
+    h("p", { class: "muted" }, session ? `${stateName(session.states, d.state)} results` : null),
     ...progressBody({ exams: d.exams, mastery: d.mastery, passPercent: d.pass_percent }, () => null, d.you ? "you" : "they"),
   );
 }
 
 // The question's category, with a way to practice that whole category instead of just this question.
-async function startTopicTest(topic) {
-  const exam = await api("/api/exams", { topic });
+async function startTopicTest(topic, state) {
+  const exam = await api("/api/exams", { topic, state });
   location.hash = `#/exam/${exam.id}`;
 }
 
-function categoryBlock(topic) {
+function categoryBlock(topic, state) {
   return h("div", { class: "stack" },
     h("p", { class: "muted" }, `Category: ${topicName(topic)}`),
-    h("button", { class: "secondary", onclick: () => startTopicTest(topic).catch(showError) }, `Take a focused test on ${topicName(topic)}`));
+    h("button", { class: "secondary", onclick: () => startTopicTest(topic, state).catch(showError) }, `Take a focused test on ${topicName(topic)}`));
 }
 
 // A question counts as mastered when it was answered right first time, or 3 times in a row after a miss.
@@ -612,7 +660,7 @@ async function signedOut() {
   show(
     h("div", { class: "card stack center" },
       h("h1", {}, "Signed out"),
-      h("p", { class: "muted" }, "You are signed out of CA DMV practice. Your other apps stay signed in."),
+      h("p", { class: "muted" }, "You are signed out of DMV practice. Your other apps stay signed in."),
       h("a", { class: "btn", href: "/auth/login?prompt=select_account" }, "Sign in again"),
       h("p", { class: "muted" }, "You can pick a different account when you sign in.")),
   );
@@ -662,10 +710,8 @@ async function deleteTest(id) {
 async function practice(id) {
   const q = await api(`/api/questions/${id}`);
   const draw = (res, picked) => {
-    if (res) {
-      q.source_url = res.source_url;
-      q.source_label = res.source_label;
-    }
+    // The check response carries the sources, which the question itself does not until answered.
+    const src = res || {};
     const buttons = q.options.map((text) => {
       let cls = "opt";
       if (res) cls += text === res.correct_answer ? " right" : text === picked ? " wrong" : " dim";
@@ -683,7 +729,7 @@ async function practice(id) {
     });
     show(
       h("div", { class: "topbar" }, navButton("← Back", () => history.back()), homeLink()),
-      h("div", { class: "meta" }, h("span", {}, "Practice one question"), h("span", {}, topicName(q.topic))),
+      h("div", { class: "meta" }, h("span", {}, session ? `Practice one ${stateName(session.states, q.state)} question` : "Practice one question"), h("span", {}, topicName(q.topic))),
       q.image && signImg(q.image, q.image_alt),
       h("p", { class: "q" }, q.text),
       buttons,
@@ -691,8 +737,8 @@ async function practice(id) {
         h("strong", {}, res.correct ? "Correct" : "Not quite"),
         h("span", {}, res.explanation),
         explainFigure(res.explain_image, res.explain_image_alt)),
-      res && categoryBlock(q.topic),
-      questionLinks(q.id, q, !!res),
+      res && categoryBlock(q.topic, q.state),
+      questionLinks(q.id, src, !!res),
     );
   };
   draw(null, null);
@@ -700,19 +746,22 @@ async function practice(id) {
 
 // ---------- Router ----------
 
-function route() {
-  const [, page, id, action] = location.hash.split("/");
+async function route() {
+  const [, page, id, action, extra] = location.hash.split("/");
+  // The leaderboard has its own state switcher, and the signed-out screen must not call the API.
+  menubar.hidden = page === "signed-out" || page === "leaderboard";
+  if (page !== "signed-out" && !session) await loadSession();
   const screens = {
     exam: () => id && exam(id),
     results: () => id && (action === "delete" ? deleteTest(id) : results(id)),
     q: () => id && practice(id),
     "signed-out": () => signedOut(),
     progress: () => progress(),
-    leaderboard: () => (id === "sort" ? leaderboard(action) : id ? leaderboardUser(id) : leaderboard()),
+    leaderboard: () => (action === "user" ? leaderboardUser(id, extra) : leaderboard(id, action)),
   };
-  const run = (screens[page] && screens[page]()) || home();
-  run.catch(showError);
+  await ((screens[page] && screens[page]()) || home());
 }
 
-window.addEventListener("hashchange", route);
-route();
+const navigate = () => route().catch(showError);
+window.addEventListener("hashchange", navigate);
+navigate();

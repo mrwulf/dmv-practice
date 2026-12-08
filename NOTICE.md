@@ -1,6 +1,6 @@
 # Third-party content
 
-The question bank in `questions/ca/questions.json` and the images in `web/signs/` combine the following sources.
+The question banks in `questions/` and the images in `web/signs/` combine the following sources.
 
 ## MIT licensed
 
@@ -25,7 +25,11 @@ Question and answer-option text for the questions with source `dmv-sample-1` to 
 [sample Class C knowledge tests](https://www.dmv.ca.gov/portal/driver-education-and-safety/educational-materials/sample-driver-license-dl-knowledge-tests/),
 © State of California. The answers and explanations for those questions were written for this project from the California Driver Handbook, with a link to the supporting handbook section where there is one, not taken from the DMV.
 
+## Nevada sources
+
+The Nevada questions with source `nv-dmv-quiz` copy the question and option text and the answers of the Nevada Department of Motor Vehicles' [practice Class C quiz](https://dmv.nv.gov/dlquiz.htm), © State of Nevada. The other Nevada questions were written for this project from the [Nevada Driver Handbook](https://dmv.nv.gov/pdfforms/dlbook.pdf), © 2024 Nevada Department of Motor Vehicles, and the [Nevada Revised Statutes](https://www.leg.state.nv.us/NRS/). Short quotes from them are shown to cite the source of each answer. Neither DMV publication states a reuse license, and no Nevada pictures are copied.
+
 ## Disclaimer
 
-This is an unofficial study aid and is not affiliated with or endorsed by the California DMV. Laws change; check the current
+This is an unofficial study aid and is not affiliated with or endorsed by the California or Nevada DMV. Laws change; check the current [Nevada Driver Handbook](https://dmv.nv.gov/pdfforms/dlbook.pdf) or
 [California Driver Handbook](https://www.dmv.ca.gov/portal/handbook/california-driver-handbook/) before your test.

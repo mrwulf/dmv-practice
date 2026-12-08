@@ -25,7 +25,8 @@ const schema = `
 CREATE TABLE IF NOT EXISTS users (
   sub TEXT PRIMARY KEY,
   name TEXT NOT NULL,
-  created_at INTEGER NOT NULL
+  created_at INTEGER NOT NULL,
+  state TEXT NOT NULL DEFAULT 'ca'
 );
 CREATE TABLE IF NOT EXISTS sessions (
   token_hash TEXT PRIMARY KEY,
@@ -46,6 +47,7 @@ CREATE TABLE IF NOT EXISTS exams (
   finished_at INTEGER,
   deleted_at INTEGER,
   topic TEXT NOT NULL DEFAULT '',
+  state TEXT NOT NULL DEFAULT 'ca',
   total INTEGER NOT NULL,
   correct INTEGER NOT NULL DEFAULT 0,
   questions TEXT NOT NULL
@@ -92,6 +94,12 @@ func migrate(db *sql.DB) error {
 	}
 	if err := addColumn(db, "exams", "topic", "TEXT NOT NULL DEFAULT ''"); err != nil {
 		return err
+	}
+	// Everything recorded before state support was California.
+	for _, table := range []string{"users", "exams"} {
+		if err := addColumn(db, table, "state", "TEXT NOT NULL DEFAULT '"+defaultState+"'"); err != nil {
+			return err
+		}
 	}
 	// Question flags were removed; their data goes with the feature.
 	_, err := db.Exec(`DROP TABLE IF EXISTS flags`)
@@ -177,12 +185,17 @@ func (s *store) createSession(ctx context.Context, sub, name, idToken string, tt
 	return token, tx.Commit()
 }
 
-type user struct{ Sub, Name string }
+type user struct{ Sub, Name, State string }
+
+func (s *store) setState(ctx context.Context, sub, state string) error {
+	_, err := s.db.ExecContext(ctx, `UPDATE users SET state=? WHERE sub=?`, state, sub)
+	return err
+}
 
 func (s *store) sessionUser(ctx context.Context, token string) (user, error) {
 	var u user
-	err := s.db.QueryRowContext(ctx, `SELECT u.sub, u.name FROM sessions s JOIN users u ON u.sub = s.sub
-		WHERE s.token_hash=? AND s.expires_at > ?`, hashToken(token), time.Now().Unix()).Scan(&u.Sub, &u.Name)
+	err := s.db.QueryRowContext(ctx, `SELECT u.sub, u.name, u.state FROM sessions s JOIN users u ON u.sub = s.sub
+		WHERE s.token_hash=? AND s.expires_at > ?`, hashToken(token), time.Now().Unix()).Scan(&u.Sub, &u.Name, &u.State)
 	if errors.Is(err, sql.ErrNoRows) {
 		return u, errNotFound
 	}
@@ -226,6 +239,7 @@ type answer struct {
 type exam struct {
 	Topic      string // set for a focused test on one category, empty otherwise
 	ID         string
+	State      string
 	CreatedAt  int64
 	FinishedAt *int64
 	Total      int
@@ -234,8 +248,8 @@ type exam struct {
 	Answers    map[int]answer
 }
 
-// createExam replaces any unfinished exam of the user with a new one built from qs.
-func (s *store) createExam(ctx context.Context, sub string, qs []question, topic string) (string, error) {
+// createExam replaces the user's unfinished exam for that state, if any, with a new one built from qs.
+func (s *store) createExam(ctx context.Context, sub string, qs []question, topic, state string) (string, error) {
 	raw, err := json.Marshal(qs)
 	if err != nil {
 		return "", err
@@ -246,11 +260,11 @@ func (s *store) createExam(ctx context.Context, sub string, qs []question, topic
 		return "", err
 	}
 	defer tx.Rollback()
-	if _, err = tx.ExecContext(ctx, `UPDATE exams SET deleted_at=? WHERE sub=? AND finished_at IS NULL AND deleted_at IS NULL`, time.Now().Unix(), sub); err != nil {
+	if _, err = tx.ExecContext(ctx, `UPDATE exams SET deleted_at=? WHERE sub=? AND state=? AND finished_at IS NULL AND deleted_at IS NULL`, time.Now().Unix(), sub, state); err != nil {
 		return "", err
 	}
-	if _, err = tx.ExecContext(ctx, `INSERT INTO exams(id, sub, created_at, total, questions, topic) VALUES (?,?,?,?,?,?)`,
-		id, sub, time.Now().Unix(), len(qs), string(raw), topic); err != nil {
+	if _, err = tx.ExecContext(ctx, `INSERT INTO exams(id, sub, created_at, total, questions, topic, state) VALUES (?,?,?,?,?,?,?)`,
+		id, sub, time.Now().Unix(), len(qs), string(raw), topic, state); err != nil {
 		return "", err
 	}
 	return id, tx.Commit()
@@ -265,8 +279,8 @@ func loadExam(ctx context.Context, q queryer, sub, id string) (*exam, error) {
 	e := &exam{ID: id, Answers: map[int]answer{}}
 	var raw string
 	var fin sql.NullInt64
-	err := q.QueryRowContext(ctx, `SELECT created_at, finished_at, total, correct, questions, topic FROM exams WHERE id=? AND sub=? AND deleted_at IS NULL`, id, sub).
-		Scan(&e.CreatedAt, &fin, &e.Total, &e.Correct, &raw, &e.Topic)
+	err := q.QueryRowContext(ctx, `SELECT created_at, finished_at, total, correct, questions, topic, state FROM exams WHERE id=? AND sub=? AND deleted_at IS NULL`, id, sub).
+		Scan(&e.CreatedAt, &fin, &e.Total, &e.Correct, &raw, &e.Topic, &e.State)
 	if errors.Is(err, sql.ErrNoRows) {
 		return nil, errNotFound
 	} else if err != nil {
@@ -350,10 +364,10 @@ type activeExam struct {
 	Total    int    `json:"total"`
 }
 
-func (s *store) activeExam(ctx context.Context, sub string) (*activeExam, error) {
+func (s *store) activeExam(ctx context.Context, sub, state string) (*activeExam, error) {
 	var a activeExam
 	err := s.db.QueryRowContext(ctx, `SELECT e.id, e.total, (SELECT COUNT(*) FROM answers WHERE exam_id=e.id)
-		FROM exams e WHERE e.sub=? AND e.finished_at IS NULL AND e.deleted_at IS NULL ORDER BY e.created_at DESC LIMIT 1`, sub).Scan(&a.ID, &a.Total, &a.Answered)
+		FROM exams e WHERE e.sub=? AND e.state=? AND e.finished_at IS NULL AND e.deleted_at IS NULL ORDER BY e.created_at DESC LIMIT 1`, sub, state).Scan(&a.ID, &a.Total, &a.Answered)
 	if errors.Is(err, sql.ErrNoRows) {
 		return nil, nil
 	}
@@ -378,10 +392,10 @@ type topicStat struct {
 }
 
 // stats returns up to 200 finished exams in chronological order plus per-topic accuracy.
-func (s *store) stats(ctx context.Context, sub string) ([]examSummary, []topicStat, error) {
+func (s *store) stats(ctx context.Context, sub, state string) ([]examSummary, []topicStat, error) {
 	exams := []examSummary{}
 	rows, err := s.db.QueryContext(ctx, `SELECT id, finished_at, correct, total, topic FROM exams
-		WHERE sub=? AND finished_at IS NOT NULL AND deleted_at IS NULL ORDER BY finished_at DESC LIMIT 200`, sub)
+		WHERE sub=? AND state=? AND finished_at IS NOT NULL AND deleted_at IS NULL ORDER BY finished_at DESC LIMIT 200`, sub, state)
 	if err != nil {
 		return nil, nil, err
 	}
@@ -399,7 +413,7 @@ func (s *store) stats(ctx context.Context, sub string) ([]examSummary, []topicSt
 	}
 	topics := []topicStat{}
 	trows, err := s.db.QueryContext(ctx, `SELECT a.topic, SUM(a.is_correct), COUNT(*) FROM answers a
-		JOIN exams e ON e.id = a.exam_id WHERE e.sub=? AND e.finished_at IS NOT NULL AND e.deleted_at IS NULL GROUP BY a.topic`, sub)
+		JOIN exams e ON e.id = a.exam_id WHERE e.sub=? AND e.state=? AND e.finished_at IS NOT NULL AND e.deleted_at IS NULL GROUP BY a.topic`, sub, state)
 	if err != nil {
 		return nil, nil, err
 	}
@@ -434,8 +448,9 @@ func (s *store) deleteExam(ctx context.Context, sub, id string) error {
 // so comparing the two shows what that exam changed.
 func (s *store) masteryAsOf(ctx context.Context, sub, examID string, includeSelf bool) (progress, error) {
 	var finished, rowid int64
-	err := s.db.QueryRowContext(ctx, `SELECT finished_at, rowid FROM exams
-		WHERE id=? AND sub=? AND finished_at IS NOT NULL AND deleted_at IS NULL`, examID, sub).Scan(&finished, &rowid)
+	var state string
+	err := s.db.QueryRowContext(ctx, `SELECT finished_at, rowid, state FROM exams
+		WHERE id=? AND sub=? AND finished_at IS NOT NULL AND deleted_at IS NULL`, examID, sub).Scan(&finished, &rowid, &state)
 	if errors.Is(err, sql.ErrNoRows) {
 		return nil, errNotFound
 	} else if err != nil {
@@ -446,9 +461,9 @@ func (s *store) masteryAsOf(ctx context.Context, sub, examID string, includeSelf
 		cmp = "<="
 	}
 	rows, err := s.db.QueryContext(ctx, `SELECT a.qid, a.is_correct FROM answers a JOIN exams e ON e.id = a.exam_id
-		WHERE e.sub=? AND e.finished_at IS NOT NULL AND e.deleted_at IS NULL
+		WHERE e.sub=? AND e.state=? AND e.finished_at IS NOT NULL AND e.deleted_at IS NULL
 		AND (e.finished_at < ? OR (e.finished_at = ? AND e.rowid `+cmp+` ?))
-		ORDER BY e.finished_at, e.rowid, a.pos`, sub, finished, finished, rowid)
+		ORDER BY e.finished_at, e.rowid, a.pos`, sub, state, finished, finished, rowid)
 	if err != nil {
 		return nil, err
 	}
@@ -471,11 +486,11 @@ type boardRow struct {
 	LastAt    int64
 }
 
-// leaderboardRows lists every user who has at least one finished, non-deleted test.
-func (s *store) leaderboardRows(ctx context.Context) ([]boardRow, error) {
+// leaderboardRows lists every user who has at least one finished, non-deleted test for the state.
+func (s *store) leaderboardRows(ctx context.Context, state string) ([]boardRow, error) {
 	rows, err := s.db.QueryContext(ctx, `SELECT u.sub, u.name, COUNT(e.id), MAX(e.finished_at)
-		FROM users u JOIN exams e ON e.sub = u.sub AND e.finished_at IS NOT NULL AND e.deleted_at IS NULL
-		GROUP BY u.sub ORDER BY u.name`)
+		FROM users u JOIN exams e ON e.sub = u.sub AND e.state=? AND e.finished_at IS NOT NULL AND e.deleted_at IS NULL
+		GROUP BY u.sub ORDER BY u.name`, state)
 	if err != nil {
 		return nil, err
 	}
@@ -493,10 +508,10 @@ func (s *store) leaderboardRows(ctx context.Context) ([]boardRow, error) {
 
 // avgRecentScore is the mean of the per-test score percentages of the user's last n finished,
 // non-deleted tests, rounded to a whole percent, the same figure the home screen shows as "avg, last 5".
-func (s *store) avgRecentScore(ctx context.Context, sub string, n int) (int, error) {
+func (s *store) avgRecentScore(ctx context.Context, sub, state string, n int) (int, error) {
 	rows, err := s.db.QueryContext(ctx, `SELECT correct, total FROM exams
-		WHERE sub=? AND finished_at IS NOT NULL AND deleted_at IS NULL AND total > 0
-		ORDER BY finished_at DESC, rowid DESC LIMIT ?`, sub, n)
+		WHERE sub=? AND state=? AND finished_at IS NOT NULL AND deleted_at IS NULL AND total > 0
+		ORDER BY finished_at DESC, rowid DESC LIMIT ?`, sub, state, n)
 	if err != nil {
 		return 0, err
 	}
@@ -518,9 +533,9 @@ func (s *store) avgRecentScore(ctx context.Context, sub string, n int) (int, err
 
 // latestAnswers replays the user's answers, oldest first, over their finished exams that are not
 // deleted, and returns their progress on every question they have answered.
-func (s *store) latestAnswers(ctx context.Context, sub string) (progress, error) {
+func (s *store) latestAnswers(ctx context.Context, sub, state string) (progress, error) {
 	rows, err := s.db.QueryContext(ctx, `SELECT a.qid, a.is_correct FROM answers a JOIN exams e ON e.id = a.exam_id
-		WHERE e.sub=? AND e.finished_at IS NOT NULL AND e.deleted_at IS NULL ORDER BY e.finished_at, e.rowid, a.pos`, sub)
+		WHERE e.sub=? AND e.state=? AND e.finished_at IS NOT NULL AND e.deleted_at IS NULL ORDER BY e.finished_at, e.rowid, a.pos`, sub, state)
 	if err != nil {
 		return nil, err
 	}
