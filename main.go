@@ -28,7 +28,7 @@ import (
 //go:embed web
 var webFS embed.FS
 
-//go:embed questions/questions.json
+//go:embed questions/ca/questions.json
 var questionsJSON []byte
 
 // Set at build time with -ldflags "-X main.version=... -X main.commit=...". A plain `go build` inside

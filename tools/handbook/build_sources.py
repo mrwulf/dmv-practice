@@ -1,4 +1,4 @@
-"""Turn reviewed decisions into questions/sources.json. Run with python3 -I.
+"""Turn reviewed decisions into questions/ca/sources.json. Run with python3 -I.
 
 Usage: python3 -I build_sources.py <scratch> <repo>
 
@@ -71,5 +71,5 @@ for n, r in enumerate(rows):
     if (s["page"], h) in FRAGMENTS:
         entry["fragment"] = FRAGMENTS[(s["page"], h)]
     out[r["id"]] = entry
-json.dump(out, open(f"{repo}/questions/sources.json", "w"), indent=1, sort_keys=True)
+json.dump(out, open(f"{repo}/questions/ca/sources.json", "w"), indent=1, sort_keys=True)
 print(f"{len(out)} sourced, {none} without a handbook source, of {len(rows)}")

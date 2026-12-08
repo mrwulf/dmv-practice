@@ -20,11 +20,11 @@ Check a new repo's `license` field with `gh api repos/OWNER/REPO --jq .license.s
 
 ## Handbook pictures
 
-`questions/handbook-images.json` maps question id to pictures from the Driver Handbook (CC BY-NC 4.0, see `NOTICE.md`): `image` is shown with the question and `explainImage` appears with the explanation only after the question is answered (parking, turns, passing, and similar situations). The merge script applies it. To redo it, download the handbook pages, list the `<img>` elements under `.handbook-page-content` with their nearest heading, and pair each question with the pictures under its source heading in `questions/sources.json`. Then review each pair: use a picture only when it shows what the question is about. Skip big data tables that are unreadable on a phone (the blood-alcohol chart), and skip a heading's picture for a question it does not illustrate. Keep only the files that are used; `TestSignImages` fails on unused files, missing alt text, or a missing credit line (`TestHandbookCredit`). Pictures that give the answer away are fine: more repetition is more practice. The handbook's traffic signal GIFs are about 60 px wide and blur badly, so the signal faces are redrawn vectors (`web/signs/signal-*.svg`) instead.
+`questions/ca/handbook-images.json` maps question id to pictures from the Driver Handbook (CC BY-NC 4.0, see `NOTICE.md`): `image` is shown with the question and `explainImage` appears with the explanation only after the question is answered (parking, turns, passing, and similar situations). The merge script applies it. To redo it, download the handbook pages, list the `<img>` elements under `.handbook-page-content` with their nearest heading, and pair each question with the pictures under its source heading in `questions/ca/sources.json`. Then review each pair: use a picture only when it shows what the question is about. Skip big data tables that are unreadable on a phone (the blood-alcohol chart), and skip a heading's picture for a question it does not illustrate. Keep only the files that are used; `TestSignImages` fails on unused files, missing alt text, or a missing credit line (`TestHandbookCredit`). Pictures that give the answer away are fine: more repetition is more practice. The handbook's traffic signal GIFs are about 60 px wide and blur badly, so the signal faces are redrawn vectors (`web/signs/signal-*.svg`) instead.
 
 ## Handbook sources
 
-Each question links to the Driver Handbook section that supports its answer (shown in the "Think this is wrong?" expander and under the explanation). `questions/sources.json` maps question id to `{page, num, heading[, fragment]}`; `merge-questions.ts` turns it into a link with a text fragment (`#:~:text=`) that highlights the heading in browsers that support it. About 89% of questions have a source. The rest have no supporting text in the handbook (for example sign colors and shapes, which the handbook shows only as pictures) and the app says so.
+Each question links to the Driver Handbook section that supports its answer (shown in the "Think this is wrong?" expander and under the explanation). `questions/ca/sources.json` maps question id to `{page, num, heading[, fragment]}`; `merge-questions.ts` turns it into a link with a text fragment (`#:~:text=`) that highlights the heading in browsers that support it. About 89% of questions have a source. The rest have no supporting text in the handbook (for example sign colors and shapes, which the handbook shows only as pictures) and the app says so.
 
 To redo the mapping (about 45 minutes of review for ~450 questions):
 
@@ -32,7 +32,7 @@ To redo the mapping (about 45 minutes of review for ~450 questions):
 2. `python3 -I tools/handbook/parse_handbook.py <scratch>` indexes them into headed sections.
 3. `python3 -I tools/handbook/match.py <scratch> <repo>` ranks the three best sections per question.
 4. Review in batches with `python3 -I tools/handbook/show.py <scratch> <repo> <start> <count>`. It prints each question with its candidates and the best supporting sentence. Accept the top candidate by default; record overrides with `decide.py <scratch> "row:section row:x ..."` (`x` means no handbook support). Use `g.py <scratch> <regex>` to search the handbook text for a claim.
-5. `python3 -I tools/handbook/build_sources.py <scratch> <repo>` writes `questions/sources.json`, then re-run the merge and `python3 -I tools/handbook/check_links.py <scratch> <repo>`.
+5. `python3 -I tools/handbook/build_sources.py <scratch> <repo>` writes `questions/ca/sources.json`, then re-run the merge and `python3 -I tools/handbook/check_links.py <scratch> <repo>`.
 
 Only count a section as the source if its text states the answer. A section that merely covers the topic is not enough, and the Caltrans sign charts page is not a source for sign colors (it does not state them).
 
@@ -48,13 +48,13 @@ While doing this the review found answers the current handbook contradicts. They
    - the sign SVGs into `signs/`, then copy new ones to `web/signs/` after checking they have no `<script>` or external `href`
    - fetch with `gh api repos/OWNER/REPO/contents/PATH --jq .content | base64 -d`
 2. If a source's format changed, adapt its loader in `tools/merge-questions.ts`.
-3. Run `bun tools/merge-questions.ts <scratch> questions/questions.json`. It normalizes topics to the 12 in `web/app.js`, drops minor-only and order-dependent ("all of the above") questions, de-duplicates by normalized text, validates, and assigns stable ids.
+3. Run `bun tools/merge-questions.ts <scratch> questions/ca/questions.json`. It normalizes topics to the 12 in `web/app.js`, drops minor-only and order-dependent ("all of the above") questions, de-duplicates by normalized text, validates, and assigns stable ids.
 4. Run `go test ./...`. The startup validator rejects bad answers, duplicate options, and missing explanations.
 5. Question ids are a hash of the normalized question text, so they stay the same across runs unless a question is reworded. Flags and links (`/#/q/<id>`) keep working for unchanged questions. In-progress exams are unaffected (each exam stores a snapshot).
 
 ## Prompt for a future Claude session
 
-> Refresh the question bank in `questions/questions.json` following `questions/REGENERATE.md`.
+> Refresh the question bank in `questions/ca/questions.json` following `questions/ca/REGENERATE.md`.
 > 1. Check the license of every source; use only MIT/Apache/CC0/public-domain text and keep `NOTICE.md` in sync.
 > 2. Download sources into a scratch dir, never into the repo, and re-run `tools/merge-questions.ts`.
 > 3. Verify each DMV-sample answer and its `SRC` link against the current California Driver Handbook (dmv.ca.gov) and the Vehicle Code; fix explanations and links that no longer match.

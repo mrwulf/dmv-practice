@@ -1,6 +1,6 @@
 # Third-party content
 
-The question bank in `questions/questions.json` and the images in `web/signs/` combine the following sources.
+The question bank in `questions/ca/questions.json` and the images in `web/signs/` combine the following sources.
 
 ## MIT licensed
 

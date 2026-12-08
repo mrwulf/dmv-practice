@@ -1,5 +1,5 @@
-// Merge the question sources into questions/questions.json.
-// Usage: bun tools/merge-questions.ts <scratch> <out>   (see questions/REGENERATE.md for the scratch layout)
+// Merge the question sources into questions/ca/questions.json.
+// Usage: bun tools/merge-questions.ts <scratch> <out>   (see questions/ca/REGENERATE.md for the scratch layout)
 import vm from "node:vm";
 import { readFileSync, writeFileSync } from "node:fs";
 import { createHash } from "node:crypto";
@@ -43,7 +43,7 @@ for (const q of JSON.parse(readFileSync(`${scratch}/jedi/questions.json`, "utf8"
 }
 
 // DMV published sample tests. Answers and explanations were written from the Driver Handbook; the source
-// link for every question comes from questions/sources.json (see tools/handbook/).
+// link for every question comes from questions/ca/sources.json (see tools/handbook/).
 const D = (topic: string, question: string, options: string[], answer: number, explanation: string, n: number) =>
   all.push({ id: "", topic, question, options, answer, explanation, source: `dmv-sample-${n}` });
 
@@ -221,7 +221,7 @@ for (const x of EXTERNAL_SOURCES) {
   q.sourceUrl = x.url;
   q.sourceLabel = x.label;
 }
-// Handbook pictures (CC BY-NC 4.0): questions/handbook-images.json maps question id to a picture shown
+// Handbook pictures (CC BY-NC 4.0): questions/ca/handbook-images.json maps question id to a picture shown
 // with the question (image) and/or with its explanation after answering (explainImage).
 const pictures: Record<string, { image?: string; imageAlt?: string; explainImage?: string; explainImageAlt?: string }> =
   JSON.parse(readFileSync(out.replace(/[^/]*$/, "handbook-images.json"), "utf8"));

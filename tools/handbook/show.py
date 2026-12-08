@@ -7,7 +7,7 @@ scratch, repo, start, count = sys.argv[1], sys.argv[2], int(sys.argv[3]), int(sy
 exec(open(f"{scratch}/build/match_lib.py").read())
 secs = json.load(open(f"{scratch}/hb/sections.json"))
 rows = json.load(open(f"{scratch}/hb/matches.json"))
-bank = json.load(open(f"{repo}/questions/questions.json"))
+bank = json.load(open(f"{repo}/questions/ca/questions.json"))
 for n in range(start, min(start + count, len(rows))):
     r, q = rows[n], bank[n]
     print(f"#{n} {q['source'][:6]}{'*' if q.get('sourceUrl') else ''} Q: {q['question'][:110]}")

@@ -1,7 +1,7 @@
 """Check that every handbook link's text fragment exists on its page and does not first match the site
 header or menu. Run with python3 -I. Usage: python3 -I check_links.py <scratch> <repo>
 
-Needs the pages downloaded into <scratch>/hb/<page>.html (see questions/REGENERATE.md).
+Needs the pages downloaded into <scratch>/hb/<page>.html (see questions/ca/REGENERATE.md).
 """
 import html
 import json
@@ -11,7 +11,7 @@ import urllib.parse
 from collections import defaultdict
 
 scratch, repo = sys.argv[1], sys.argv[2]
-bank = json.load(open(f"{repo}/questions/questions.json"))
+bank = json.load(open(f"{repo}/questions/ca/questions.json"))
 pairs = defaultdict(set)
 for q in bank:
     if q.get("sourceUrl"):
