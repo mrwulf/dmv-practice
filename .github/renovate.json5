@@ -1,0 +1,12 @@
+{
+  $schema: "https://docs.renovatebot.com/renovate-schema.json",
+  extends: [
+    "config:recommended",
+    ":semanticCommits",
+    "docker:pinDigests",
+    "helpers:pinGitHubActionDigests",
+  ],
+  // Give a bad release time to be noticed and pulled before adopting it.
+  minimumReleaseAge: "3 days",
+  postUpdateOptions: ["gomodTidy", "gomodUpdateImportPaths"],
+}
