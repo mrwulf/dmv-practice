@@ -1,18 +1,19 @@
-# CA DMV practice
+# DMV practice
 
-A small, phone-first practice app for the California Class C written knowledge test.
+A small, phone-first practice app for the Class C written knowledge test, currently for California and Nevada.
 
-- Exams from a bank of about 450 questions: a full practice exam (36 questions by default) or a quick 10. The pass mark is 80%, the figure the DMV publishes.
-- The right answer and an explanation appear right after each answer. A "Source and link" expander below it links to the Driver Handbook section the answer comes from, where the handbook states it.
+- Each user picks a state with the buttons in the menu bar. The choice is saved with their account.
+- Exams from that state's bank (California about 450 questions, Nevada 250): a full practice exam (California 36 by default, Nevada 25) or a quick 10. The pass mark is 80% in both, the figure each DMV publishes.
+- The right answer and an explanation appear right after each answer. A "Source and link" expander below it links to the source of the answer. Nevada questions also show the supporting quote and, for the DMV quiz questions, a link to the quiz.
 - A "🔥 N in a row" streak during a test, and confetti when a test is passed (more for a perfect score; skipped if the device asks for reduced motion).
-- Official illustrations from the Driver Handbook: traffic signals and signs with their questions, and parking, turning, and passing diagrams with the explanation after you answer.
+- California questions use official illustrations from its Driver Handbook: traffic signals and signs with their questions, and parking, turning, and passing diagrams with the explanation after you answer.
 - On the results page, each topic with a missed question has a "Focused test" button on its bar (10 questions from that category only). The single-question practice page still offers one too.
-- Under each answer, a "Source and link" expander shows the handbook source and copies a link that opens that question directly (`/#/q/<id>`).
+- Under each answer, a "Source and link" expander shows the source and copies a link that opens that question directly (`/#/q/<id>`).
 - Per-user history: score over time, a mastery bar across all questions, per-topic accuracy (weakest first), and a review of missed questions.
 - Sign in with any OpenID Connect provider (built for Pocket ID). The app keeps only the OIDC subject and display name.
 - One static Go binary, SQLite storage, rootless distroless image.
 
-Unofficial study aid. Not affiliated with the California DMV. See [NOTICE.md](NOTICE.md) for question sources and licenses.
+Unofficial study aid. Not affiliated with the California or Nevada DMV. See [NOTICE.md](NOTICE.md) for question sources and licenses.
 
 ## Configuration
 
@@ -24,28 +25,32 @@ All settings are environment variables.
 | `OIDC_ISSUER_URL` | yes | | Provider issuer; discovery runs at `/.well-known/openid-configuration` |
 | `OIDC_CLIENT_ID` | yes | | |
 | `OIDC_CLIENT_SECRET` | no | | Leave empty for a public client (PKCE is always used) |
-| `DB_PATH` | no | `/data/ca-dmv.db` | Needs a writable directory (SQLite WAL) |
+| `DB_PATH` | no | `/data/dmv-practice.db` | Needs a writable directory (SQLite WAL). When unset, an existing `/data/ca-dmv.db` is used if there is no new file |
 | `LISTEN_ADDR` | no | `:8080` | |
 | `OIDC_LOGOUT_PROVIDER` | no | `false` | Set to `true` to also end the provider session on sign-out (see below) |
-| `FULL_EXAM_LENGTH` | no | `36` | Questions in the full practice exam. The DMV does not currently publish the real test's length, so adjust to taste |
+| `FULL_EXAM_LENGTH` | no | `36` | Questions in the California full practice exam. The California DMV does not currently publish the real test's length, so adjust to taste. Nevada is fixed at the 25 its DMV publishes |
 
 In the provider, register the redirect URI `${BASE_URL}/auth/callback` and the scopes `openid profile email`. Access control is whatever your provider enforces (for Pocket ID, restrict the client to a user group); the app has no roles.
 
 **Signing out** ends only this app's session and shows a signed-out screen. The provider session stays, so the user's other apps stay signed in. The "Sign in again" button asks the provider for `prompt=select_account` (when it advertises that value), so the provider asks which account to use and a different user can sign in on the same phone. To also end the provider session, which signs the user out of every app that uses it, set `OIDC_LOGOUT_PROVIDER=true` and register `${BASE_URL}/` as a post-logout redirect URI; the browser is then sent to the provider's `end_session_endpoint` (found through discovery) with the ID token.
 
+## Upgrading from ca-dmv
+
+The app was called `ca-dmv`. Point the deployment at the new image, `ghcr.io/mrwulf/dmv-practice`, and keep the same `/data` volume. History carries over: users and tests are marked California, and the old database file is picked up. If you set `DB_PATH` yourself, keep it as it is. The binary in the image is now `/dmv-practice`. `BASE_URL` and the OIDC client do not need to change.
+
 ## Run
 
 ```sh
-docker run -d --name ca-dmv -p 8080:8080 -v ca-dmv-data:/data \
+docker run -d --name dmv-practice -p 8080:8080 -v dmv-practice-data:/data \
   -e BASE_URL=https://dmv.example.com \
   -e OIDC_ISSUER_URL=https://id.example.com \
   -e OIDC_CLIENT_ID=... \
-  ghcr.io/mrwulf/ca-dmv:edge
+  ghcr.io/mrwulf/dmv-practice:edge
 ```
 
 Kubernetes notes: run as non-root (uid/gid 65532), `readOnlyRootFilesystem: true` works, mount a PVC at `/data` with `fsGroup: 65532`, use `/healthz` for probes, and keep **one replica** (SQLite). Back up the PVC if you care about history.
 
-Images are published to `ghcr.io/mrwulf/ca-dmv` for `linux/amd64` and `linux/arm64`: `edge` follows `main`, and a `vX.Y.Z` tag publishes `X.Y.Z` and `X.Y`.
+Images are published to `ghcr.io/mrwulf/dmv-practice` for `linux/amd64` and `linux/arm64`: `edge` follows `main`, and a `vX.Y.Z` tag publishes `X.Y.Z` and `X.Y`.
 
 ## Develop
 
@@ -60,8 +65,15 @@ How it works:
 
 - An exam is created server-side with random questions and shuffled options, and stored as a snapshot. Answers and explanations are only sent to the browser after a question is answered.
 - Sessions are random tokens stored hashed in SQLite (30 days, `HttpOnly`, `SameSite=Lax`). Login uses the authorization code flow with PKCE, a nonce, and a state cookie bound to the browser.
-- Starting a new exam marks the user's unfinished one as deleted.
+- Starting a new exam marks the user's unfinished one for the same state as deleted.
+- Exams, stats, mastery, streaks and the leaderboard are kept per state. A database from before state support is treated as California.
 - Question ids are a hash of the question text and are stable across regeneration unless the wording changes.
+
+## States
+
+Switching state changes which questions you get and which history Home and My stats show. Nothing is lost when switching: each state keeps its own tests, including one unfinished test.
+
+To add a state, put its bank in `questions/<code>/questions.json` and add it to the list in `loadCatalog` (`states.go`).
 
 ## Mastery
 
@@ -83,7 +95,7 @@ New tests, including focused ones, pick questions by weighted chance: unseen que
 
 ## Leaderboard
 
-The Leaderboard button on the home screen (`/#/leaderboard`) is open to any signed-in user. It lists everyone who has finished at least one test, sorted by the average score of their last 5 tests by default (buttons switch to mastery, tests taken, last practiced, or name); each row shows both the average and the mastery. Selecting a user shows their progress page: score chart, mastery, topic bars, and a list of their tests with the date, time and percentage.
+The Leaderboard button on the home screen (`/#/leaderboard`) is open to any signed-in user. It has its own state switcher, which starts on your state and does not change it. It lists everyone who has finished at least one test in that state, sorted by the average score of their last 5 tests by default (buttons switch to mastery, tests taken, last practiced, or name); each row shows both the average and the mastery. Selecting a user shows their progress page: score chart, mastery, topic bars, and a list of their tests with the date, time and percentage.
 
 Only first names are shown, everywhere in the app: the first word of the name the identity provider sends, or the first word of the local part when it only sends an email address. Two people with the same first name are told apart by their results only.
 
@@ -111,7 +123,8 @@ The home screen footer shows the release tag and short git SHA. The image build 
 
 ## Questions
 
-`questions/questions.json` is generated by `tools/merge-questions.ts` from MIT-licensed GitHub banks and the DMV's published sample tests. See [questions/REGENERATE.md](questions/REGENERATE.md) to refresh or extend it, including a ready-to-use prompt for a future Claude session.
+- California: `questions/ca/questions.json` is generated by `tools/merge-questions.ts` from MIT-licensed GitHub banks and the DMV's published sample tests. See [questions/ca/REGENERATE.md](questions/ca/REGENERATE.md), including a ready-to-use prompt for a future Claude session.
+- Nevada: `questions/nv/questions.json` is generated by `tools/nevada/build.py` from the official Driver Handbook, DMV practice quiz and state statutes. See [questions/nv/REGENERATE.md](questions/nv/REGENERATE.md).
 
 ## License
 

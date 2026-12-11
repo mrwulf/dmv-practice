@@ -1,4 +1,4 @@
-module github.com/mrwulf/ca-dmv
+module github.com/mrwulf/dmv-practice
 
 go 1.27
 

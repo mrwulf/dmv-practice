@@ -19,8 +19,15 @@ type question struct {
 	Source      string   `json:"source"`
 	SourceURL   string   `json:"sourceUrl,omitempty"`
 	SourceLabel string   `json:"sourceLabel,omitempty"`
-	Image       string   `json:"image,omitempty"`
-	ImageAlt    string   `json:"imageAlt,omitempty"`
+	// SourceQuote is the passage of the source that supports the answer.
+	SourceQuote string `json:"sourceQuote,omitempty"`
+	// OriginURL and OriginLabel cite where an officially published question was copied from.
+	OriginURL   string `json:"originUrl,omitempty"`
+	OriginLabel string `json:"originLabel,omitempty"`
+	// FixedOrder keeps the options as written, for choices such as "All of the above".
+	FixedOrder bool   `json:"fixedOrder,omitempty"`
+	Image      string `json:"image,omitempty"`
+	ImageAlt   string `json:"imageAlt,omitempty"`
 	// ExplainImage is a picture shown with the explanation, only after the question is answered.
 	ExplainImage    string `json:"explainImage,omitempty"`
 	ExplainImageAlt string `json:"explainImageAlt,omitempty"`
@@ -43,9 +50,13 @@ type questionPublic struct {
 	ImageAlt string   `json:"image_alt,omitempty"`
 }
 
-// shuffledCopy returns a copy of q with its options in random order and Answer updated to match.
+// shuffledCopy returns a copy of q with its options in random order and Answer updated to match,
+// unless the question's options have a fixed order.
 func shuffledCopy(q question) question {
 	q.Options = slices.Clone(q.Options)
+	if q.FixedOrder {
+		return q
+	}
 	correct := q.Options[q.Answer]
 	rand.Shuffle(len(q.Options), func(a, b int) { q.Options[a], q.Options[b] = q.Options[b], q.Options[a] })
 	q.Answer = slices.Index(q.Options, correct)

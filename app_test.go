@@ -15,10 +15,7 @@ import (
 )
 
 func TestBankIsValid(t *testing.T) {
-	bank, err := loadBank(questionsJSON)
-	if err != nil {
-		t.Fatal(err)
-	}
+	bank := bankOf(t, "ca")
 	if len(bank) < 46 {
 		t.Fatalf("bank has %d questions, need at least 46", len(bank))
 	}
@@ -29,6 +26,34 @@ func TestBankIsValid(t *testing.T) {
 	}
 }
 
+func testCatalog(t *testing.T) *catalog {
+	t.Helper()
+	c, err := loadCatalog(defaultFullExamLength)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return c
+}
+
+func bankOf(t *testing.T, code string) []question {
+	t.Helper()
+	b, ok := testCatalog(t).state(code)
+	if !ok {
+		t.Fatalf("no state %q", code)
+	}
+	return b.questions
+}
+
+// allQuestions is every state's bank together.
+func allQuestions(t *testing.T) []question {
+	t.Helper()
+	var all []question
+	for _, b := range testCatalog(t).states {
+		all = append(all, b.questions...)
+	}
+	return all
+}
+
 // TopicNames must match TOPICS in web/app.js.
 var TopicNames = map[string]bool{
 	"signs": true, "speed": true, "right-of-way": true, "lanes": true, "parking": true, "sharing-road": true,
@@ -36,7 +61,7 @@ var TopicNames = map[string]bool{
 }
 
 func TestBuildExamKeepsCorrectAnswer(t *testing.T) {
-	bank, _ := loadBank(questionsJSON)
+	bank := bankOf(t, "ca")
 	byID := map[string]question{}
 	for _, q := range bank {
 		byID[q.ID] = q
@@ -81,8 +106,8 @@ func TestExamFlow(t *testing.T) {
 	if _, err := st.createSession(ctx, "user-1", "Pat", "", sessionTTL); err != nil {
 		t.Fatal(err)
 	}
-	bank, _ := loadBank(questionsJSON)
-	id, err := st.createExam(ctx, "user-1", buildExam(bank, 3), "")
+	bank := bankOf(t, "ca")
+	id, err := st.createExam(ctx, "user-1", buildExam(bank, 3), "", "ca")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -120,7 +145,7 @@ func TestExamFlow(t *testing.T) {
 		t.Fatalf("exam not finished correctly: finished=%v correct=%d", e.FinishedAt != nil, e.Correct)
 	}
 
-	exams, topics, err := st.stats(ctx, "user-1")
+	exams, topics, err := st.stats(ctx, "user-1", "ca")
 	if err != nil || len(exams) != 1 || exams[0].Correct != 1 || exams[0].Total != 3 {
 		t.Fatalf("stats: %v %+v", err, exams)
 	}
@@ -137,13 +162,13 @@ func TestNewExamReplacesUnfinished(t *testing.T) {
 	ctx := context.Background()
 	st := newTestStore(t)
 	st.createSession(ctx, "u", "U", "", sessionTTL)
-	bank, _ := loadBank(questionsJSON)
-	first, _ := st.createExam(ctx, "u", buildExam(bank, 3), "")
-	second, _ := st.createExam(ctx, "u", buildExam(bank, 3), "")
+	bank := bankOf(t, "ca")
+	first, _ := st.createExam(ctx, "u", buildExam(bank, 3), "", "ca")
+	second, _ := st.createExam(ctx, "u", buildExam(bank, 3), "", "ca")
 	if _, err := st.getExam(ctx, "u", first); err != errNotFound {
 		t.Fatal("unfinished exam should be replaced")
 	}
-	if a, _ := st.activeExam(ctx, "u"); a == nil || a.ID != second {
+	if a, _ := st.activeExam(ctx, "u", "ca"); a == nil || a.ID != second {
 		t.Fatal("active exam should be the newest")
 	}
 }
@@ -230,15 +255,8 @@ type apiClient struct {
 func newAPIClient(t *testing.T) *apiClient {
 	t.Helper()
 	st := newTestStore(t)
-	bank, err := loadBank(questionsJSON)
-	if err != nil {
-		t.Fatal(err)
-	}
 	cfg := config{baseURL: "http://localhost", fullLength: defaultFullExamLength}
-	s := &server{cfg: cfg, st: st, auth: &authn{cfg: cfg, st: st}, bank: bank, byID: map[string]question{}}
-	for _, q := range bank {
-		s.byID[q.ID] = q
-	}
+	s := &server{cfg: cfg, st: st, auth: &authn{cfg: cfg, st: st}, catalog: testCatalog(t)}
 	tok, err := st.createSession(context.Background(), "user-1", "Pat", "", sessionTTL)
 	if err != nil {
 		t.Fatal(err)
@@ -267,7 +285,7 @@ func (c *apiClient) do(method, path string, body any, out any) int {
 
 func TestSingleQuestion(t *testing.T) {
 	c := newAPIClient(t)
-	bank, _ := loadBank(questionsJSON)
+	bank := bankOf(t, "ca")
 	q := bank[0]
 	path := "/api/questions/" + q.ID
 
@@ -337,7 +355,7 @@ func TestExamEndpointsAndSource(t *testing.T) {
 }
 
 func TestSourceLinks(t *testing.T) {
-	bank, _ := loadBank(questionsJSON)
+	bank := bankOf(t, "ca")
 	const prefix = "https://www.dmv.ca.gov/portal/handbook/california-driver-handbook/"
 	linked := 0
 	for _, q := range bank {
@@ -360,7 +378,7 @@ func TestSourceLinks(t *testing.T) {
 
 // These answers were out of date or wrong against the current Driver Handbook and were corrected.
 func TestCorrectedAnswers(t *testing.T) {
-	bank, _ := loadBank(questionsJSON)
+	bank := bankOf(t, "ca")
 	want := map[string]string{
 		"California's minimum liability insurance requirement for bodily injury per person is:": "$30,000",
 		"California's minimum auto liability insurance for property damage is:":                 "$15,000",
@@ -383,7 +401,7 @@ func TestCorrectedAnswers(t *testing.T) {
 // The bank stores the correct answer by index and many questions list it first, so exams must
 // shuffle. Over many exams the correct answer should land in every position about equally often.
 func TestShuffleSpreadsCorrectAnswer(t *testing.T) {
-	bank, _ := loadBank(questionsJSON)
+	bank := bankOf(t, "ca")
 	var four []question
 	for _, q := range bank {
 		if len(q.Options) == 4 {
@@ -409,7 +427,7 @@ func TestShuffleSpreadsCorrectAnswer(t *testing.T) {
 func finishExam(t *testing.T, st *store, sub string, qs []question, pick func(q question) int) string {
 	t.Helper()
 	ctx := context.Background()
-	id, err := st.createExam(ctx, sub, qs, "")
+	id, err := st.createExam(ctx, sub, qs, "", "ca")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -427,7 +445,7 @@ func wrongAnswer(q question) int { return (q.Answer + 1) % len(q.Options) }
 func TestDeleteExamIsSoft(t *testing.T) {
 	c := newAPIClient(t)
 	ctx := context.Background()
-	bank, _ := loadBank(questionsJSON)
+	bank := bankOf(t, "ca")
 	id := finishExam(t, c.st, "user-1", buildExam(bank, 5), wrongAnswer)
 
 	var stats struct {
@@ -468,7 +486,7 @@ func TestDeleteExamIsSoft(t *testing.T) {
 func TestDeleteExamOwnershipAndOrigin(t *testing.T) {
 	c := newAPIClient(t)
 	ctx := context.Background()
-	bank, _ := loadBank(questionsJSON)
+	bank := bankOf(t, "ca")
 	id := finishExam(t, c.st, "user-1", buildExam(bank, 3), rightAnswer)
 	if err := c.st.deleteExam(ctx, "someone-else", id); err != errNotFound {
 		t.Fatalf("other user deleted the exam: %v", err)
@@ -488,7 +506,7 @@ func TestDeleteExamOwnershipAndOrigin(t *testing.T) {
 
 func TestMasteryUsesLatestAnswer(t *testing.T) {
 	c := newAPIClient(t)
-	bank, _ := loadBank(questionsJSON)
+	bank := bankOf(t, "ca")
 	qs := bank[:4]
 	// First exam gets q0,q1 right and q2,q3 wrong; the second flips q1 and q2.
 	finishExam(t, c.st, "user-1", qs, func(q question) int {
@@ -575,7 +593,7 @@ func TestMeReportsVersion(t *testing.T) {
 
 func TestFocusedTest(t *testing.T) {
 	c := newAPIClient(t)
-	bank, _ := loadBank(questionsJSON)
+	bank := bankOf(t, "ca")
 	inTopic := map[string]bool{}
 	for _, q := range bank {
 		if q.Topic == "parking" {
@@ -614,14 +632,14 @@ func TestFocusedTest(t *testing.T) {
 
 func TestFocusedTestTopicShowsInStats(t *testing.T) {
 	c := newAPIClient(t)
-	bank, _ := loadBank(questionsJSON)
+	bank := bankOf(t, "ca")
 	var qs []question
 	for _, q := range bank {
 		if q.Topic == "signs" && len(qs) < 3 {
 			qs = append(qs, q)
 		}
 	}
-	id, err := c.st.createExam(context.Background(), "user-1", qs, "signs")
+	id, err := c.st.createExam(context.Background(), "user-1", qs, "signs", "ca")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -637,7 +655,7 @@ func TestFocusedTestTopicShowsInStats(t *testing.T) {
 
 func TestExamMasteryAndNewTopics(t *testing.T) {
 	c := newAPIClient(t)
-	bank, _ := loadBank(questionsJSON)
+	bank := bankOf(t, "ca")
 	var freeway []question
 	for _, q := range bank {
 		if q.Topic == "freeway" {
@@ -695,7 +713,7 @@ func TestMasteryAsOfOrdering(t *testing.T) {
 	st := newTestStore(t)
 	ctx := context.Background()
 	st.createSession(ctx, "u", "U", "", sessionTTL)
-	bank, _ := loadBank(questionsJSON)
+	bank := bankOf(t, "ca")
 	qs := bank[:2]
 	wrong := finishExam(t, st, "u", qs, wrongAnswer)
 	right := finishExam(t, st, "u", qs, rightAnswer)
@@ -721,7 +739,7 @@ func TestMasteryAsOfOrdering(t *testing.T) {
 // Every picture a question points at must ship with the app. SVGs must be plain and safe; raster
 // pictures must be real images.
 func TestSignImages(t *testing.T) {
-	bank, _ := loadBank(questionsJSON)
+	bank := allQuestions(t)
 	seen := map[string]bool{}
 	check := func(id, image, alt string) {
 		if image == "" || seen[image] {
@@ -783,7 +801,7 @@ func TestSignImages(t *testing.T) {
 // NOTICE.md and shown in the app whenever any handbook picture is used.
 func TestHandbookCredit(t *testing.T) {
 	const credit = "California Driver's Handbook, California Department of Motor Vehicles, licensed under CC BY-NC 4.0."
-	bank, _ := loadBank(questionsJSON)
+	bank := bankOf(t, "ca")
 	used := false
 	for _, q := range bank {
 		used = used || strings.HasPrefix(q.Image, "handbook/") || strings.HasPrefix(q.ExplainImage, "handbook/") || strings.Contains(q.Image, "hand-signal-")
@@ -804,7 +822,7 @@ func TestHandbookCredit(t *testing.T) {
 // The picture that goes with an explanation must not reach the browser until the question is answered.
 func TestExplainImageHiddenUntilAnswered(t *testing.T) {
 	c := newAPIClient(t)
-	bank, _ := loadBank(questionsJSON)
+	bank := bankOf(t, "ca")
 	var qs []question
 	for _, q := range bank {
 		if q.ExplainImage != "" && len(qs) < 3 {
@@ -814,7 +832,7 @@ func TestExplainImageHiddenUntilAnswered(t *testing.T) {
 	if len(qs) < 3 {
 		t.Fatalf("expected questions with explanation pictures, found %d", len(qs))
 	}
-	id, err := c.st.createExam(context.Background(), "user-1", qs, "")
+	id, err := c.st.createExam(context.Background(), "user-1", qs, "", "ca")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -886,7 +904,7 @@ func (c *apiClient) asUser(t *testing.T, sub, name string) *apiClient {
 
 func TestLeaderboard(t *testing.T) {
 	c := newAPIClient(t) // user-1, "Pat"
-	bank, _ := loadBank(questionsJSON)
+	bank := bankOf(t, "ca")
 	sam := c.asUser(t, "user-2-sub", "Sam Chen")
 	c.asUser(t, "user-3-sub", "Lurker") // signed in, never finished a test
 
@@ -1032,7 +1050,7 @@ func TestMeShowsFirstNameOnly(t *testing.T) {
 // and deleted ones do not count, and the list is ordered by it.
 func TestLeaderboardAverageOfLastFiveTests(t *testing.T) {
 	c := newAPIClient(t)
-	bank, _ := loadBank(questionsJSON)
+	bank := bankOf(t, "ca")
 	qs := bank[:4]
 	ace := c.asUser(t, "ace-sub", "Ace")
 	finishExam(t, c.st, "ace-sub", qs, wrongAnswer) // sixth most recent: outside the window
@@ -1086,7 +1104,7 @@ func TestMasteryNeedsStreakAfterMiss(t *testing.T) {
 }
 
 func TestBuildExamWeights(t *testing.T) {
-	bank, _ := loadBank(questionsJSON)
+	bank := bankOf(t, "ca")
 	p := progress{}
 	for i, q := range bank[:100] {
 		if i < 50 {

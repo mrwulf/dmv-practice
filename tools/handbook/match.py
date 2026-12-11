@@ -7,7 +7,7 @@ from collections import Counter
 
 scratch, repo = sys.argv[1], sys.argv[2]
 secs = json.load(open(f"{scratch}/hb/sections.json"))
-bank = json.load(open(f"{repo}/questions/questions.json"))
+bank = json.load(open(f"{repo}/questions/ca/questions.json"))
 
 STOP = set("a an and are as at be by can do does for from has have how if in is it its of on or that the their them then there these they this to up was were what when where which who why will with you your must should may not no yes any all than into out so such per each about over after before while".split())
 
