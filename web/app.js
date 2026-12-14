@@ -17,7 +17,6 @@ const TOPICS = {
 const topicName = (t) => TOPICS[t] || t;
 
 const app = document.getElementById("app");
-const menubar = document.getElementById("menubar");
 
 // Sign images were once cached for 24 hours under fixed names. The server now revalidates them with
 // ETags, but this query string makes every device fetch the revised artwork once, right away.
@@ -303,21 +302,55 @@ let session = null;
 
 async function loadSession() {
   session = await api("/api/me");
-  drawMenubar();
   return session;
 }
 
 const stateName = (states, code) => states.find((s) => s.code === code)?.name || code.toUpperCase();
 
-function stateButtons(states, current, onPick) {
-  return h("div", { class: "segmented", role: "group", "aria-label": "State" }, states.map((s) =>
-    h("button", { "aria-pressed": String(s.code === current), onclick: () => s.code !== current && onPick(s.code) }, s.name)));
+// The flag of a state is /flags/<code>.svg; a new state needs only that file next to its question bank.
+const stateFlag = (code) => h("img", { class: "flag", src: `/flags/${code}.svg`, alt: "", width: 30, height: 20 });
+
+// A button showing the current state's flag that drops down the list of states. onPick gets a code.
+function stateMenu(states, current, onPick) {
+  const items = h("ul", { class: "statelist", role: "menu", "aria-label": "State", hidden: true });
+  const button = h("button", { class: "navlink statebtn", "aria-haspopup": "menu", "aria-expanded": "false",
+    "aria-label": `State: ${stateName(states, current)}. Change state` }, stateFlag(current), h("span", { "aria-hidden": "true" }, "▾"));
+  const wrap = h("div", { class: "statemenu" }, button, items);
+  const close = (refocus) => {
+    items.hidden = true;
+    button.setAttribute("aria-expanded", "false");
+    document.removeEventListener("click", outside);
+    if (refocus) button.focus();
+  };
+  const outside = (ev) => { if (!wrap.contains(ev.target)) close(false); };
+  for (const s of states) {
+    items.append(h("li", { role: "none" }, h("button", {
+      class: "stateitem", role: "menuitemradio", "aria-checked": String(s.code === current),
+      onclick: () => { close(true); if (s.code !== current) onPick(s.code); },
+    }, stateFlag(s.code), s.name)));
+  }
+  button.addEventListener("click", () => {
+    if (!items.hidden) return close(true);
+    items.hidden = false;
+    button.setAttribute("aria-expanded", "true");
+    document.addEventListener("click", outside);
+    items.querySelector('[aria-checked="true"]')?.focus();
+  });
+  wrap.addEventListener("keydown", (ev) => {
+    if (ev.key === "Escape" && !items.hidden) { ev.stopPropagation(); close(true); return; }
+    if (ev.key !== "ArrowDown" && ev.key !== "ArrowUp") return;
+    const all = [...items.querySelectorAll("button")];
+    if (items.hidden || !all.length) return;
+    ev.preventDefault();
+    const next = all.indexOf(document.activeElement) + (ev.key === "ArrowDown" ? 1 : -1);
+    all[(next + all.length) % all.length].focus();
+  });
+  return wrap;
 }
 
-function drawMenubar() {
-  if (!session) return;
-  menubar.replaceChildren(stateButtons(session.states, session.state, (code) => switchState(code).catch(showError)));
-}
+// The top-right controls of a screen: the state menu beside its Home or Sign out link.
+const navActions = (link) => h("div", { class: "navactions" },
+  session && stateMenu(session.states, session.state, (code) => switchState(code).catch(showError)), link);
 
 async function switchState(code) {
   await send("PUT", "/api/state", { state: code });
@@ -347,7 +380,7 @@ async function home() {
   show(
     h("div", { class: "topbar" },
       h("div", {}, h("h1", {}, "DMV practice"), h("span", { class: "muted" }, `Hi, ${me.name}`)),
-      navButton("Sign out", logout)),
+      navActions(navButton("Sign out", logout))),
     active && h("div", { class: "card stack" },
       h("strong", {}, "Exam in progress"),
       h("span", { class: "muted" }, `${active.answered} of ${active.total} answered`),
@@ -488,7 +521,7 @@ async function results(id) {
   };
 
   show(
-    h("div", { class: "topbar" }, h("h1", {}, "Results"), homeLink()),
+    h("div", { class: "topbar" }, h("h1", {}, "Results"), navActions(homeLink())),
     h("div", { class: "card center" },
       h("div", { class: `score ${passed ? "pass" : "fail"}` }, `${view.correct} / ${view.total}`),
       h("strong", { class: passed ? "pass" : "fail" }, perfect ? "🎉 Perfect score!" : passed ? "🎉 Passed!" : "Not yet"),
@@ -526,7 +559,7 @@ const accuracyClass = (p) => (p >= 80 ? "good" : p >= 65 ? "warn" : "bad");
 
 async function progress() {
   const { exams, mastery, pass_percent: passPercent } = await api("/api/stats");
-  const nodes = [h("div", { class: "topbar" }, h("h1", {}, "My stats"), homeLink())];
+  const nodes = [h("div", { class: "topbar" }, h("h1", {}, "My stats"), navActions(homeLink()))];
   if (exams.length) {
     nodes.push(...progressBody({ exams, mastery, passPercent }, (e) => `#/results/${e.id}`));
   } else {
@@ -581,8 +614,8 @@ async function leaderboard(code, sort) {
   const key = BOARD_SORTS[sort] ? sort : "avg";
   const rows = [...users].sort((a, b) => BOARD_SORTS[key][1](a, b) || a.name.localeCompare(b.name));
   show(
-    h("div", { class: "topbar" }, h("h1", {}, "Leaderboard"), homeLink()),
-    stateButtons(states, state, (next) => (location.hash = boardPath(next, key))),
+    h("div", { class: "topbar" }, h("h1", {}, "Leaderboard"),
+      h("div", { class: "navactions" }, stateMenu(states, state, (next) => (location.hash = boardPath(next, key))), homeLink())),
     h("div", { class: "sorts" }, Object.entries(BOARD_SORTS).map(([k, [label]]) =>
       h("a", { class: k === key ? "chip on" : "chip", href: boardPath(state, k), "aria-current": k === key ? "true" : null }, label))),
     rows.length ? h("div", { class: "list" }, rows.map((u, i) =>
@@ -728,7 +761,7 @@ async function practice(id) {
       }, text);
     });
     show(
-      h("div", { class: "topbar" }, navButton("← Back", () => history.back()), homeLink()),
+      h("div", { class: "topbar" }, navButton("← Back", () => history.back()), navActions(homeLink())),
       h("div", { class: "meta" }, h("span", {}, session ? `Practice one ${stateName(session.states, q.state)} question` : "Practice one question"), h("span", {}, topicName(q.topic))),
       q.image && signImg(q.image, q.image_alt),
       h("p", { class: "q" }, q.text),
@@ -748,8 +781,7 @@ async function practice(id) {
 
 async function route() {
   const [, page, id, action, extra] = location.hash.split("/");
-  // The leaderboard has its own state switcher, and the signed-out screen must not call the API.
-  menubar.hidden = page === "signed-out" || page === "leaderboard";
+  // The signed-out screen must not call the API.
   if (page !== "signed-out" && !session) await loadSession();
   const screens = {
     exam: () => id && exam(id),

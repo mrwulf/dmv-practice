@@ -2,7 +2,7 @@
 
 A small, phone-first practice app for the Class C written knowledge test, currently for California and Nevada.
 
-- Each user picks a state with the buttons in the menu bar. The choice is saved with their account.
+- Each user picks a state from the flag menu beside Home or Sign out. The choice is saved with their account.
 - Exams from that state's bank (California about 450 questions, Nevada 250): a full practice exam (California 36 by default, Nevada 25) or a quick 10. The pass mark is 80% in both, the figure each DMV publishes.
 - The right answer and an explanation appear right after each answer. A "Source and link" expander below it links to the source of the answer. Nevada questions also show the supporting quote and, for the DMV quiz questions, a link to the quiz.
 - A "🔥 N in a row" streak during a test, and confetti when a test is passed (more for a perfect score; skipped if the device asks for reduced motion).
@@ -73,7 +73,7 @@ How it works:
 
 Switching state changes which questions you get and which history Home and My stats show. Nothing is lost when switching: each state keeps its own tests, including one unfinished test.
 
-To add a state, put its bank in `questions/<code>/questions.json` and add it to the list in `loadCatalog` (`states.go`).
+To add a state, put its bank in `questions/<code>/questions.json` and add it to the list in `loadCatalog` (`states.go`) and put its flag at `web/flags/<code>.svg`.
 
 ## Mastery
 
@@ -95,7 +95,7 @@ New tests, including focused ones, pick questions by weighted chance: unseen que
 
 ## Leaderboard
 
-The Leaderboard button on the home screen (`/#/leaderboard`) is open to any signed-in user. It has its own state switcher, which starts on your state and does not change it. It lists everyone who has finished at least one test in that state, sorted by the average score of their last 5 tests by default (buttons switch to mastery, tests taken, last practiced, or name); each row shows both the average and the mastery. Selecting a user shows their progress page: score chart, mastery, topic bars, and a list of their tests with the date, time and percentage.
+The Leaderboard button on the home screen (`/#/leaderboard`) is open to any signed-in user. It has its own state menu, which starts on your state and does not change it. It lists everyone who has finished at least one test in that state, sorted by the average score of their last 5 tests by default (buttons switch to mastery, tests taken, last practiced, or name); each row shows both the average and the mastery. Selecting a user shows their progress page: score chart, mastery, topic bars, and a list of their tests with the date, time and percentage.
 
 Only first names are shown, everywhere in the app: the first word of the name the identity provider sends, or the first word of the local part when it only sends an email address. Two people with the same first name are told apart by their results only.
 

@@ -15,6 +15,10 @@ Most sign images in `web/signs/` are the official US Manual on Uniform Traffic C
 
 The traffic signal faces (`signal-*.svg`) and the two-way left-turn lane diagram were drawn for this project (MIT, like the code), because the handbook's own signal pictures are only about 60 pixels wide and blur when enlarged. The curb, lane-marking, lane-control, park, and freeway guide pictures come from the MIT-licensed bank above; captions that gave away the answer were removed.
 
+## State flags
+
+`web/flags/ca.svg` and `web/flags/nv.svg` are the Wikimedia Commons files `Flag of California.svg` and `Flag of Nevada.svg`, both marked public domain there (state insignia). The Nevada file had a `viewBox` added so it scales.
+
 ## Driver Handbook illustrations
 
 The pictures in `web/handbook/` and the three hand-signal pictures (`web/signs/hand-signal-*.png`) are illustrations from the California Driver's Handbook. They are the turn, parking, passing, and similar diagrams shown with a question's explanation after answering, plus a few shown with the question. The handbook states: "This publication is licensed under the Creative Commons Attribution-NonCommercial 4.0 International License." Credit line required by the DMV: **California Driver's Handbook, California Department of Motor Vehicles, licensed under CC BY-NC 4.0.** That license allows copying and adapting with credit for non-commercial use only, and the DMV states that commercial use needs its prior written permission. This app is free and non-commercial; if that ever changes, remove or replace this material first. The credit line is shown on the app's home screen.
